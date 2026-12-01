@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>How Wells Fargo COO Technology Proves AI Is Speeding Up Engineering · GAUGE work sample by Sonia Malik</title>
+<meta name="description" content="Work sample for R-576649, AI Engineering Productivity Lead: one trusted measurement layer that shows where engineering time goes, what AI changes, and where leaders should act. Illustrative data. By Sonia Malik.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 rx=%275%27 fill=%27%23173B57%27/%3E%3Cpath d=%27M5 16a7 7 0 0 1 14 0%27 fill=%27none%27 stroke=%27%2338B2AC%27 stroke-width=%272.4%27 stroke-linecap=%27round%27/%3E%3Cpath d=%27M12 16l4-5%27 stroke=%27%23F2B84B%27 stroke-width=%272.4%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F6F8;--s:#fff;--sunk:#EAF0F4;--fg:#13222E;--mut:#4A5A66;--faint:#6F7E89;--line:#D3DDE4;
+--navy:#173B57;--navy-soft:#E2EBF2;--teal:#1F8A84;--teal-soft:#DDF2F0;--amber:#9A6A0B;--amber-soft:#FBF0D8;--amber-hi:#F2B84B;--red:#A33A2A;--red-soft:#F8E6E2;--ok:#2E7D4F;--ok-soft:#E3F2E8;
+--fd:"Fraunces",Georgia,serif;--fb:"Public Sans","Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:60px}html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--fb);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--fd);font-weight:500;margin:0;text-wrap:balance}p{margin:0}a{color:var(--navy)}button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--amber-hi);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1600px;margin:0 auto;padding:0 clamp(16px,2.4vw,40px)}
+.card{background:var(--s);border:1px solid var(--line);border-radius:12px}
+.ill{font-size:.6rem;font-weight:700;letter-spacing:.08em;color:var(--amber);background:var(--amber-soft);border:1px solid #EBD6A6;padding:1px 7px;border-radius:999px;text-transform:uppercase;white-space:nowrap}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:54px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg)}
+.logo .mk{width:32px;height:32px;border-radius:9px;background:var(--navy);display:grid;place-items:center}
+.logo b{display:block;font-family:var(--fd);font-weight:600;letter-spacing:.16em;font-size:1rem;color:var(--navy)}
+.logo small{display:block;font-size:.7rem;color:var(--faint);margin-top:-2px}
+.menu{display:flex;gap:2px;margin-left:auto}.menu a{font-size:.84rem;font-weight:600;color:var(--mut);text-decoration:none;padding:6px 10px;border-radius:8px}
+.menu a:hover{background:var(--navy-soft);color:var(--navy)}
+.cta{background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:.82rem;padding:8px 13px;border-radius:9px;white-space:nowrap}
+section{padding:18px 0}
+.eyebrow{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.sh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.sh h2{font-size:1.5rem;color:var(--navy)}.sh p{color:var(--mut);font-size:.9rem}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;padding-top:20px;align-items:stretch}
+.hero>*{min-width:0}
+.lead h1{font-size:clamp(1.8rem,2.7vw,2.6rem);color:var(--navy);line-height:1.12;margin:6px 0 10px}
+.lead .sub{font-size:1.02rem;color:var(--mut);max-width:60ch}
+.qs{margin-top:14px;display:grid;gap:6px}
+.qs div{display:flex;gap:9px;align-items:flex-start;font-size:.9rem;background:var(--s);border:1px solid var(--line);border-radius:10px;padding:8px 11px}
+.qs b{color:var(--teal);font-family:var(--fd);font-weight:600}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{border:1px solid var(--navy);background:#fff;color:var(--navy);font-weight:700;font-size:.85rem;padding:9px 14px;border-radius:9px;text-decoration:none}
+.btn.pri{background:var(--navy);color:#fff}
+.score{padding:14px;display:flex;flex-direction:column;gap:10px}
+.score .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.score .hd b{font-family:var(--fd);font-size:1.1rem;color:var(--navy);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:#FBFCFD}
+.tile small{display:block;font-size:.7rem;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.06em}
+.tile .v{font-family:var(--fd);font-size:1.6rem;color:var(--navy);line-height:1.1;margin-top:3px}
+.tile .d{font-size:.76rem;font-weight:700;margin-top:2px}.up{color:var(--ok)}.warn{color:var(--amber)}
+.tile svg{width:100%;height:26px;margin-top:4px}
+.trust{display:flex;gap:8px;flex-wrap:wrap;font-size:.76rem}
+.trust span{background:var(--teal-soft);color:#13625D;border-radius:999px;padding:3px 9px;font-weight:600}
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.proof div{background:var(--navy-soft);border-radius:9px;padding:7px 9px;font-size:.76rem;color:var(--mut)}
+.proof b{display:block;color:var(--navy);font-size:.9rem}
+/* journey */
+.jr{padding:14px}
+.jtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.seg{display:inline-flex;background:var(--sunk);border-radius:10px;padding:3px}
+.seg button{border:0;background:transparent;padding:7px 12px;border-radius:8px;font-weight:700;font-size:.82rem;color:var(--mut)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.play{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 12px;font-weight:700;font-size:.82rem;color:var(--navy)}
+.stages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.st{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 10px;text-align:left;position:relative}
+.st small{font-size:.64rem;font-weight:700;letter-spacing:.08em;color:var(--faint);text-transform:uppercase}
+.st b{display:block;color:var(--navy);font-size:.95rem}
+.st .t{font-family:var(--fd);font-size:1.25rem;color:var(--fg)}
+.st .bar{height:6px;border-radius:4px;background:var(--sunk);margin-top:6px;overflow:hidden}
+.st .bar i{display:block;height:100%;background:var(--teal);transition:width .5s}
+.st[aria-selected=true]{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal-soft)}
+.st .wait{font-size:.7rem;color:var(--amber);font-weight:700}
+.total{display:flex;gap:16px;flex-wrap:wrap;align-items:baseline;margin:10px 0 8px;font-size:.9rem;color:var(--mut)}
+.total b{font-family:var(--fd);font-size:1.5rem;color:var(--navy)}
+.det{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.det>div{background:var(--sunk);border-radius:10px;padding:9px 11px;font-size:.84rem}
+.det small{display:block;font-size:.64rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:2px}
+/* framework */
+.fw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.fw .card{padding:12px;border-top:4px solid var(--teal)}
+.fw h3{font-size:1.1rem;color:var(--navy)}.fw p{font-size:.84rem;color:var(--mut);margin:3px 0 7px}
+.fw ul{margin:0;padding-left:16px;font-size:.84rem}.fw li{margin:2px 0}
+.guard{margin-top:8px;font-size:.86rem;background:var(--amber-soft);border:1px solid #EBD6A6;border-radius:10px;padding:8px 12px}
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;position:relative}
+.pp{padding:11px;position:relative}
+.pp h3{font-size:1rem;color:var(--navy);margin-bottom:3px}.pp p{font-size:.8rem;color:var(--mut)}
+.pp .n{font-size:.64rem;font-weight:700;color:var(--teal);letter-spacing:.1em}
+.pp:not(:last-child)::after{content:"→";position:absolute;right:-9px;top:42%;color:var(--teal);font-weight:700;background:var(--bg);font-size:.9rem;z-index:2}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.tags span{font-size:.66rem;font-weight:700;background:var(--navy-soft);color:var(--navy);border-radius:999px;padding:2px 7px}
+.reuse{margin-top:8px;font-size:.86rem;color:var(--mut)}
+/* ops */
+.ops{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:10px}
+.ops>*{min-width:0}
+.teams{display:grid;gap:6px}
+.tm{display:flex;justify-content:space-between;gap:8px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;text-align:left;font-size:.88rem}
+.tm[aria-selected=true]{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy-soft)}
+.tm b{color:var(--navy)}.tm span{color:var(--faint);font-size:.78rem}
+.opd{padding:14px}.opd h3{font-size:1.15rem;color:var(--navy)}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+.kv div{background:var(--sunk);border-radius:9px;padding:7px 9px;font-size:.76rem;color:var(--mut)}
+.kv b{display:block;font-family:var(--fd);font-size:1.2rem;color:var(--fg)}
+.act{font-size:.88rem;border-left:3px solid var(--teal);padding:6px 10px;background:var(--teal-soft);border-radius:0 8px 8px 0;margin-top:6px}
+/* plan */
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.2fr);gap:8px}
+.ph{padding:12px}.ph small{font-size:.66rem;font-weight:700;letter-spacing:.1em;color:var(--amber);text-transform:uppercase}
+.ph h3{font-size:1.05rem;color:var(--navy);margin:2px 0 5px}.ph ul{margin:0;padding-left:16px;font-size:.84rem}
+.why{padding:12px;background:var(--navy);color:#fff;border:0}.why h3{color:#fff;font-size:1.1rem;margin-bottom:6px}
+.why ul{margin:0;padding-left:16px;font-size:.84rem}.why li{margin:3px 0}.why b{color:var(--amber-hi)}
+.why p{font-size:.8rem;color:#C9D6E1;margin-top:7px}
+.contact{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:14px 16px}
+.contact b{font-family:var(--fd);font-size:1.15rem;color:var(--navy)}
+footer{font-size:.76rem;color:var(--faint);padding:10px 0 26px}
+@media (max-width:1100px){.hero,.ops{grid-template-columns:1fr}.stages,.pipe{grid-template-columns:repeat(3,minmax(0,1fr))}.pp::after{display:none}.fw,.det{grid-template-columns:repeat(2,minmax(0,1fr))}.plan{grid-template-columns:1fr 1fr}.menu{display:none}}
+@media (max-width:600px){body{font-size:15px}.tiles,.proof,.kv{grid-template-columns:1fr 1fr}.stages,.pipe,.fw,.det,.plan{grid-template-columns:1fr}.logo small{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="logo" href="#"><span class="mk"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 17a8 8 0 0 1 16 0" fill="none" stroke="#38B2AC" stroke-width="2.4" stroke-linecap="round"/><path d="M12 17l4.5-5.5" stroke="#F2B84B" stroke-width="2.4" stroke-linecap="round"/></svg></span><span><b>GAUGE</b><small>Work sample · R-576649 · Sonia Malik</small></span></a>
+ <nav class="menu"><a href="#journey">Journey</a><a href="#framework">Framework</a><a href="#trust">Trusted data</a><a href="#teams">Team view</a><a href="#plan">90 days</a></nav>
+ <a class="cta" href="mailto:sonia.malik78@gmail.com?subject=GAUGE%20-%20AI%20Engineering%20Productivity%20Lead%20(R-576649)" data-contact>Talk it through</a>
+</div></header>
+
+<main class="wrap">
+<section class="hero">
+ <div class="lead">
+  <span class="eyebrow">COO Technology Transformation Office · AI Engineering Productivity Lead</span>
+  <h1>How Wells Fargo COO Technology Proves AI Is Speeding Up Engineering</h1>
+  <p class="sub">One trusted measurement layer across Jira, source control, CI/CD and incident data, so leaders see where engineering time goes, what AI actually changes, and where to act next, with numbers that reconcile.</p>
+  <div class="qs">
+   <div><b>1</b><span>Where does a change wait longest between ticket and production, and for which teams?</span></div>
+   <div><b>2</b><span>Is AI-assisted work shipping faster <i>without</i> more change failures or escaped defects?</span></div>
+   <div><b>3</b><span>How many engineering hours has AI returned, and where should that capacity go?</span></div>
+  </div>
+  <div class="btns"><a class="btn pri" href="#journey">Follow one change</a><a class="btn" href="#framework">See the measures</a></div>
+ </div>
+ <div class="card score" aria-label="Executive scorecard">
+  <div class="hd"><b>Executive scorecard · AI-assisted pilot vs baseline</b><span class="ill">Illustrative data · not Wells Fargo systems</span></div>
+  <div class="tiles">
+   <div class="tile"><small>Lead time for changes</small><div class="v">5.4 d</div><div class="d up">▼ 35% vs 8.3 d</div><svg viewBox="0 0 100 26"><polyline fill="none" stroke="#1F8A84" stroke-width="2" points="0,6 20,8 40,10 60,15 80,18 100,21"/></svg></div>
+   <div class="tile"><small>Change failure rate</small><div class="v">11%</div><div class="d up">▼ from 14%</div><svg viewBox="0 0 100 26"><polyline fill="none" stroke="#1F8A84" stroke-width="2" points="0,8 20,7 40,10 60,12 80,14 100,16"/></svg></div>
+   <div class="tile"><small>AI assistant weekly active use</small><div class="v">62%</div><div class="d up">▲ from 18% licensed-only</div><svg viewBox="0 0 100 26"><polyline fill="none" stroke="#1F8A84" stroke-width="2" points="0,22 20,19 40,15 60,12 80,8 100,5"/></svg></div>
+   <div class="tile"><small>Review wait (PR to first review)</small><div class="v">0.9 d</div><div class="d up">▼ from 2.2 d</div><svg viewBox="0 0 100 26"><polyline fill="none" stroke="#1F8A84" stroke-width="2" points="0,3 20,6 40,9 60,14 80,18 100,21"/></svg></div>
+   <div class="tile"><small>Escaped defects / release</small><div class="v">2.1</div><div class="d warn">◆ flat, guardrail holds</div><svg viewBox="0 0 100 26"><polyline fill="none" stroke="#9A6A0B" stroke-width="2" points="0,13 20,12 40,14 60,13 80,12 100,13"/></svg></div>
+   <div class="tile"><small>Engineering hours returned</small><div class="v">~18k</div><div class="d up">per quarter, pilot teams</div><svg viewBox="0 0 100 26"><polyline fill="none" stroke="#1F8A84" stroke-width="2" points="0,23 20,20 40,16 60,12 80,9 100,6"/></svg></div>
+  </div>
+  <div class="trust"><span>98% of commits linked to tickets</span><span>Source row counts reconciled daily</span><span>Every metric traced to one definition</span></div>
+  <div class="proof">
+   <div><b>16-metric health index</b>defined at S&amp;P Global across delivery, QE and SRE</div>
+   <div><b>Regression 9 d → daily</b>and releases 2× in 3 months</div>
+   <div><b>350+ engineers on governed AI</b>in 13 months, 80% using AI coding assistants</div>
+  </div>
+ </div>
+</section>
+
+<section id="journey">
+ <div class="sh"><h2>Follow one change from ticket to production</h2><p>Click a stage to see its measure, source, data check and the insight it gives leaders.</p></div>
+ <div class="card jr">
+  <div class="jtop">
+   <div class="seg" role="group" aria-label="Compare"><button type="button" data-mode="base" aria-pressed="true">Baseline</button><button type="button" data-mode="ai" aria-pressed="false">AI-assisted pilot</button></div>
+   <span class="ill">Illustrative scenario · not Wells Fargo systems</span>
+   <button type="button" class="play" id="play">▶ Play the journey</button>
+  </div>
+  <div class="stages" role="tablist" id="stages"></div>
+  <div class="total"><span>End-to-end lead time <b id="tot">8.3 days</b></span><span id="delta"></span><span>Longest wait <b id="worst" style="font-size:1.1rem"></b></span></div>
+  <div class="det" id="det"></div>
+ </div>
+</section>
+
+<section id="framework">
+ <div class="sh"><h2>Measuring AI-enabled engineering, in four layers</h2><p>Adoption alone proves nothing. Each layer must move before the next one counts.</p></div>
+ <div class="fw">
+  <div class="card"><h3>1 · Adoption</h3><p>Are engineers using the tools?</p><ul><li>Licensed vs weekly active users</li><li>Active use by team, role and tenure</li><li>Time to first productive use</li></ul></div>
+  <div class="card"><h3>2 · Utilization</h3><p>Is AI part of the real work?</p><ul><li>Share of PRs with AI-assisted code</li><li>Suggestion acceptance rate</li><li>AI use in review, tests and docs</li></ul></div>
+  <div class="card"><h3>3 · Effectiveness</h3><p>Is delivery faster and safer?</p><ul><li>DORA: lead time, deploy frequency, change failure rate, MTTR</li><li>Review wait, first-time-right builds</li><li>Developer experience survey</li></ul></div>
+  <div class="card"><h3>4 · Value realization</h3><p>What did the business get?</p><ul><li>Engineering hours returned</li><li>Capacity redeployed to roadmap work</li><li>Cost per change, escaped defects</li></ul></div>
+ </div>
+ <div class="guard"><b>Guardrail:</b> speed only counts if change failure rate and escaped defects hold or improve. Pilot teams are compared with matched control teams, so tool impact is not confused with team changes.</div>
+</section>
+
+<section id="trust">
+ <div class="sh"><h2>One trusted data layer, reused by every COO Technology team</h2><p>Built once, measured the same way everywhere, auditable from dashboard back to source.</p></div>
+ <div class="pipe">
+  <div class="card pp"><span class="n">01 · SOURCES</span><h3>Engineering systems</h3><p>Work, code, pipeline, change, incident and AI-tool telemetry.</p><div class="tags"><span>Jira</span><span>GitHub / GitLab</span><span>CI/CD</span><span>ServiceNow</span><span>AI assistant logs</span></div></div>
+  <div class="card pp"><span class="n">02 · INGEST</span><h3>Land and reconcile</h3><p>SQL transformations with keys and row counts checked against each source, every day.</p><div class="tags"><span>SQL</span><span>Python</span></div></div>
+  <div class="card pp"><span class="n">03 · CONTROLS</span><h3>Data quality</h3><p>Completeness, ticket-to-commit linkage, bot activity excluded, anomaly alerts.</p><div class="tags"><span>Reconciliation</span><span>Anomaly detection</span></div></div>
+  <div class="card pp"><span class="n">04 · MODEL</span><h3>One metric dictionary</h3><p>Semantic model with every KPI defined once, owned and versioned, with lineage kept.</p><div class="tags"><span>Semantic model</span><span>DAX measures</span></div></div>
+  <div class="card pp"><span class="n">05 · INSIGHT</span><h3>Scorecards</h3><p>Executive view, VP and Director team views, self-service for engineers.</p><div class="tags"><span>Power BI</span><span>Self-service</span></div></div>
+  <div class="card pp"><span class="n">06 · ACTION</span><h3>Decisions</h3><p>Monthly bottleneck reviews, pilot go/no-go, capacity moves, with owners and dates.</p><div class="tags"><span>Bottleneck reviews</span><span>Pilots</span></div></div>
+ </div>
+ <p class="reuse">Privacy and security by design: aggregate by team, never rank individuals; access follows data-governance, records-management and risk standards.</p>
+</section>
+
+<section id="teams">
+ <div class="sh"><h2>What VPs and Directors act on</h2><p>Same measures, team-level detail. Pick a team.</p><span class="ill">Illustrative teams</span></div>
+ <div class="ops">
+  <div class="teams" role="tablist" id="teamlist"></div>
+  <div class="card opd" id="teamdet"></div>
+ </div>
+</section>
+
+<section id="plan">
+ <div class="sh"><h2>First 90 days</h2><p>Trusted baseline first, then pilots, then scale.</p></div>
+ <div class="plan">
+  <div class="card ph"><small>Days 1–30</small><h3>Source assessment &amp; definitions</h3><ul><li>Inventory sources, owners, data gaps</li><li>Agree the metric dictionary with engineering leaders</li><li>Baseline 3 pilot teams</li></ul></div>
+  <div class="card ph"><small>Days 31–60</small><h3>Trusted baseline &amp; scorecard v1</h3><ul><li>Reconciliation and data-quality controls live</li><li>Executive scorecard and team views</li><li>First bottleneck review with leaders</li></ul></div>
+  <div class="card ph"><small>Days 61–90</small><h3>AI pilot measurement &amp; scale plan</h3><ul><li>Pilot vs control readout on all 4 layers</li><li>Self-service access and anomaly alerts</li><li>Scale plan and enablement guide</li></ul></div>
+  <div class="card why"><h3>Why Sonia</h3><ul>
+   <li>Defined a <b>16-metric software engineering health index</b> (first-time-right, code coverage, MTTR, change failure rate) at S&amp;P Global; its release score gated promotion between environments</li>
+   <li><b>350+ engineers on governed AI in 13 months</b>, 80% using AI coding assistants; developer onboarding time −20%</li>
+   <li>Regulated sign-off <b>3 days → same day</b> with objective, evidence-based metrics; QE ROI scorecard delivered to the CFO</li>
+   <li>Traced <b>60% of 1,450 production incidents</b> to user-experience issues; machine learning on incidents at Audible from 2022</li>
+  </ul><p>How I work: I define the measures, data sources and analysis, and build alongside BI engineers on the models and dashboards.</p></div>
+ </div>
+</section>
+
+<section>
+ <div class="card contact"><div><b>Sonia Malik</b><br><span style="color:var(--mut);font-size:.9rem">NJ / NYC · 732-629-1034 · sonia.malik78@gmail.com · <a href="https://www.linkedin.com/in/sonia-malik-b059705">linkedin.com/in/sonia-malik-b059705</a></span></div>
+ <a class="btn pri" href="mailto:sonia.malik78@gmail.com?subject=GAUGE%20walkthrough%20-%20R-576649" data-contact>Email me for a 20-minute walkthrough</a></div>
+</section>
+<footer>GAUGE is a work sample built for Wells Fargo requisition R-576649. All numbers in the scorecard, journey and team views are illustrative, not Wells Fargo data. Proof points about Sonia's past work are factual.</footer>
+</main>
+
+<script>
+const S=[
+ {k:'Plan',n:'Story ready',b:1.5,a:1.1,m:'Definition-of-ready rate',def:'Share of stories meeting ready criteria when a sprint starts; days waiting for clarification.',src:'Jira',dq:'Required fields complete; status history intact',ins:'Thin stories drive rework later. AI drafting of acceptance criteria cut clarification waits.'},
+ {k:'Code',n:'First commit to PR',b:1.4,a:1.3,m:'Coding time',def:'Hours from first commit to pull request opened, per ticket.',src:'GitHub / GitLab + AI assistant telemetry',dq:'98% of commits linked to a ticket',ins:'AI-assisted PRs open sooner; gains are biggest on tests and boilerplate.'},
+ {k:'Review',n:'PR to first review',b:2.2,a:0.9,m:'Review wait',def:'Time from PR opened to first human review; bot comments excluded.',src:'GitHub / GitLab',dq:'Bot and self-reviews filtered out',ins:'The longest wait in most teams. AI pre-review plus reviewer rotation cut it by more than half.'},
+ {k:'Build & test',n:'Pipeline to green',b:1.2,a:0.6,m:'First-time-right builds',def:'Share of builds passing first time; reruns de-duplicated.',src:'CI/CD pipelines',dq:'Reruns and flaky tests tagged',ins:'AI-generated tests raised first-time-right; flaky tests now flagged automatically.'},
+ {k:'Release',n:'Change approval',b:1.0,a:0.5,m:'Approval wait',def:'Time from change request to approval and deploy.',src:'ServiceNow change records',dq:'Every change linked to a deploy',ins:'Evidence attached automatically, so approvers decide faster from objective data.'},
+ {k:'Run',n:'Deploy to verified',b:1.0,a:1.0,m:'Change failure rate · MTTR',def:'Share of changes causing an incident; mean time to restore.',src:'ServiceNow incidents',dq:'Incidents linked to the change that caused them',ins:'The guardrail: failure rate 14% → 11% shows speed did not cost stability.'}
+];
+let mode='base',sel=2,timer=null;
+const $=id=>document.getElementById(id);
+function render(){
+ const v=s=>mode==='base'?s.b:s.a, max=Math.max(...S.map(s=>s.b));
+ $('stages').innerHTML=S.map((s,i)=>`<button type="button" role="tab" class="st" data-i="${i}" aria-selected="${i===sel}"><small>${i+1} · ${s.k}</small><b>${s.n}</b><span class="t">${v(s).toFixed(1)} d</span><div class="bar"><i style="width:${v(s)/max*100}%"></i></div>${i===S.reduce((w,x,j)=>v(x)>v(S[w])?j:w,0)?'<span class="wait">Longest wait</span>':''}</button>`).join('');
+ const tot=S.slice(0,5).reduce((t,s)=>t+v(s),0)+ (mode==='base'?1.0:1.0);
+ const base=8.3, now=mode==='base'?8.3:5.4;
+ $('tot').textContent=now.toFixed(1)+' days';
+ $('delta').innerHTML=mode==='base'?'Switch to the AI-assisted pilot to compare':'<b style="font-size:1rem;color:var(--ok)">▼ 35%</b> vs baseline, failure rate held';
+ const w=S.reduce((w,x,j)=>v(x)>v(S[w])?j:w,0);$('worst').textContent=S[w].k;
+ const s=S[sel];
+ $('det').innerHTML=`<div><small>Measure</small><b>${s.m}</b><br>${s.def}</div><div><small>Source</small>${s.src}</div><div><small>Data-quality check</small>${s.dq}</div><div><small>Insight for leaders</small>${s.ins}</div>`;
+}
+document.addEventListener('click',e=>{
+ const st=e.target.closest('.st');if(st){sel=+st.dataset.i;stop();render();}
+ const m=e.target.closest('[data-mode]');if(m){mode=m.dataset.mode;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b===m));render();}
+ const tm=e.target.closest('.tm');if(tm){tsel=+tm.dataset.i;renderT();}
+});
+function stop(){if(timer){clearInterval(timer);timer=null;$('play').textContent='▶ Play the journey';}}
+$('play').addEventListener('click',()=>{if(timer){stop();return;}sel=0;render();$('play').textContent='❚❚ Pause';timer=setInterval(()=>{sel++;if(sel>=S.length){if(mode==='base'){mode='ai';document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode==='ai'));sel=0;}else{sel=S.length-1;stop();}}render();},1600);});
+const T=[
+ {n:'Payments platform',s:'Review wait 2.4 d',lt:'9.6 d',cfr:'12%',ai:'71%',bn:'Review wait is 2.4 days: four reviewers carry 60% of reviews.',act:'Add AI pre-review and a reviewer rotation; target under 1 day in 6 weeks.'},
+ {n:'Operations technology',s:'Approval wait 1.8 d',lt:'8.9 d',cfr:'15%',ai:'48%',bn:'Change approvals wait 1.8 days for manual evidence gathering.',act:'Attach test and scan evidence to each change automatically; review with Risk.'},
+ {n:'Enterprise data services',s:'Flaky builds 22%',lt:'7.4 d',cfr:'9%',ai:'66%',bn:'22% of builds fail on flaky tests, not real defects.',act:'Quarantine and fix the top 20 flaky tests; track first-time-right weekly.'},
+ {n:'Digital channels',s:'Low AI use 31%',lt:'6.8 d',cfr:'10%',ai:'31%',bn:'Licenses issued, but only 31% weekly active use.',act:'Peer pairing and a 2-week enablement sprint; measure use, then speed.'}
+];
+let tsel=0;
+function renderT(){
+ $('teamlist').innerHTML=T.map((t,i)=>`<button type="button" role="tab" class="tm" data-i="${i}" aria-selected="${i===tsel}"><b>${t.n}</b><span>${t.s}</span></button>`).join('');
+ const t=T[tsel];
+ $('teamdet').innerHTML=`<h3>${t.n}</h3><div class="kv"><div><b>${t.lt}</b>Lead time</div><div><b>${t.cfr}</b>Change failure rate</div><div><b>${t.ai}</b>AI weekly active use</div></div><p style="font-size:.9rem"><b>Bottleneck:</b> ${t.bn}</p><div class="act"><b>Recommended action:</b> ${t.act}</div>`;
+}
+render();renderT();
+</script>
+<script>
+(function(){window.goatcounter={path:function(p){return location.pathname+location.search}};
+document.addEventListener('click',function(e){var t=e.target.closest('[role=tab],[data-contact],[data-mode],#play');if(!t||!window.goatcounter||!window.goatcounter.count)return;
+var n=t.hasAttribute('data-contact')?'contact':(t.dataset.mode||(t.id==='play'?'play':'tab'));window.goatcounter.count({path:'prototypes/gauge-wf/click/'+n+location.search,title:'Click: '+n,event:true});},true);})();
+</script>
+<script data-goatcounter="https://soniamalik78.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
