@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ASSAY · A 90-day blueprint for trusting agent-written code · Work sample by Sonia Malik for Anthropic Engineering Trust</title>
+<meta name="description" content="Interactive 90-day execution blueprint for Anthropic's Engineering Manager, Engineering Trust role: a trust scorecard for agent-written code and a go-faster or slow-down decision gate. All metrics illustrative. By Sonia Malik.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 rx=%275%27 fill=%27%231E2A33%27/%3E%3Cpath d=%27M6 12.5l4 4 8-9%27 fill=%27none%27 stroke=%27%23E0A15E%27 stroke-width=%272.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F4EF;--s:#fff;--sunk:#EEEBE3;--fg:#1B242C;--mut:#4B5862;--faint:#6E7A83;--line:#DCD7CC;
+--ink:#1E2A33;--ink-soft:#E4E8EB;--clay:#A4502C;--clay-soft:#F6E6DC;--teal:#1F7A72;--teal-soft:#DCEFEC;--amber:#8F640C;--amber-soft:#FBF0D8;--red:#A33A2A;--red-soft:#F8E4DF;--ok:#2E7D4F;--ok-soft:#E1F1E6;
+--fd:"Fraunces",Georgia,serif;--fb:"Public Sans","Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:62px}html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--fb);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--fd);font-weight:500;margin:0;text-wrap:balance}p{margin:0}a{color:var(--ink)}button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--clay);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 clamp(16px,2.4vw,36px)}
+.card{background:var(--s);border:1px solid var(--line);border-radius:12px}
+.ill{font-size:.62rem;font-weight:700;color:var(--amber);background:var(--amber-soft);border:1px solid #EBD6A6;padding:1px 7px;border-radius:999px;text-transform:uppercase;white-space:nowrap}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:54px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg)}
+.logo .mk{width:30px;height:30px;border-radius:8px;background:var(--ink);display:grid;place-items:center}
+.logo b{display:block;font-family:var(--fd);font-weight:600;font-size:1.05rem;color:var(--ink)}
+.logo small{display:block;font-size:.7rem;color:var(--faint);margin-top:-2px}
+.menu{display:flex;gap:2px;margin-left:auto}.menu a{font-size:.84rem;font-weight:600;color:var(--mut);text-decoration:none;padding:6px 10px;border-radius:8px}
+.menu a:hover{background:var(--ink-soft);color:var(--ink)}
+.cta{background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:.82rem;padding:8px 13px;border-radius:9px;white-space:nowrap}
+section{padding:18px 0}
+.eyebrow{font-size:.78rem;font-weight:700;color:var(--clay)}
+.sh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.sh h2{font-size:1.5rem;color:var(--ink)}.sh p{color:var(--mut);font-size:.92rem}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;padding-top:18px;align-items:stretch}
+.hero>*{min-width:0}
+.lead h1{font-size:clamp(1.75rem,2.6vw,2.45rem);color:var(--ink);line-height:1.12;margin:6px 0 8px}
+.lead .sub{font-size:1rem;color:var(--mut);max-width:62ch}
+.dlv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.dlv a{display:block;text-decoration:none;color:var(--fg);background:var(--s);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:10px;padding:9px 11px}
+.dlv a:hover{border-color:var(--teal)}
+.dlv small{display:block;font-size:.72rem;font-weight:700;color:var(--teal)}
+.dlv b{display:block;font-family:var(--fd);font-weight:600;font-size:1.12rem;color:var(--ink);line-height:1.2}
+.dlv span{display:block;font-size:.8rem;color:var(--mut);margin-top:2px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:1px solid var(--ink);background:#fff;color:var(--ink);font-weight:700;font-size:.85rem;padding:8px 13px;border-radius:9px;text-decoration:none}
+.btn.pri{background:var(--ink);color:#fff}
+.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+.proof div{background:var(--ink-soft);border-radius:9px;padding:7px 9px;font-size:.74rem;color:var(--mut);line-height:1.3}
+.proof b{display:block;color:var(--ink);font-family:var(--fd);font-size:1.05rem;font-weight:600}
+.proofcap{font-size:.72rem;color:var(--faint);margin-top:4px}
+/* scorecard */
+.score{padding:14px;display:flex;flex-direction:column;gap:10px}
+.score .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.score .hd b{font-family:var(--fd);font-size:1.12rem;color:var(--ink);font-weight:600}
+.step{font-size:.72rem;font-weight:700;color:var(--faint)}
+.seg{display:inline-flex;background:var(--sunk);border-radius:10px;padding:3px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:7px 11px;border-radius:8px;font-weight:700;font-size:.82rem;color:var(--mut)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.tile{border:1px solid var(--line);border-radius:10px;padding:8px 9px;background:#FCFBF8}
+.tile small{display:block;font-size:.68rem;font-weight:700;color:var(--faint);line-height:1.2;min-height:2.4em}
+.tile .v{font-family:var(--fd);font-size:1.5rem;color:var(--ink);line-height:1.1;margin-top:2px}
+.tile .d{font-size:.72rem;font-weight:700;margin-top:1px}.good{color:var(--ok)}.watch{color:var(--amber)}.bad{color:var(--red)}
+.verdict{border-radius:11px;padding:10px 12px;display:flex;gap:12px;align-items:center}
+.verdict .vv{font-family:var(--fd);font-size:1.35rem;font-weight:600;white-space:nowrap}
+.verdict p{font-size:.86rem}
+.v-go{background:var(--ok-soft);color:#1E5A37}.v-hold{background:var(--amber-soft);color:#6B4A07}.v-slow{background:var(--red-soft);color:#7C2A1D}
+.more{display:flex;gap:6px;flex-wrap:wrap}
+.more button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 11px;font-weight:700;font-size:.8rem;color:var(--ink)}
+.more button[aria-expanded=true]{border-color:var(--ink);background:var(--ink-soft)}
+.panel{background:var(--sunk);border-radius:10px;padding:9px 12px;font-size:.85rem}
+.panel ul{margin:0;padding-left:17px}.panel li{margin:2px 0}
+/* gate */
+.gate{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:12px}
+.gate>*{min-width:0}
+.sl{padding:14px;display:grid;gap:12px}
+.sl label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:.88rem;font-weight:600}
+.sl label span{font-family:var(--fd);font-size:1.05rem;color:var(--ink)}
+.sl label em{grid-column:1/-1;font-style:normal;font-size:.76rem;color:var(--faint);font-weight:400}
+.sl input{grid-column:1/-1;width:100%;accent-color:var(--teal)}
+.rules{padding:14px;font-size:.86rem}
+.rules table{width:100%;border-collapse:collapse;margin-top:6px}
+.rules td,.rules th{border-bottom:1px solid var(--line);padding:5px 4px;text-align:left;vertical-align:top}
+.rules th{font-size:.72rem;color:var(--faint)}
+.rules tr.hit td{background:var(--teal-soft)}
+/* signals */
+.sig{width:100%;border-collapse:separate;border-spacing:0;background:var(--s);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:.86rem}
+.sig th,.sig td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.sig th{background:var(--sunk);font-size:.74rem;color:var(--mut)}
+.sig tr:last-child td{border-bottom:0}.sig td b{color:var(--ink)}
+/* plan */
+.learn{background:var(--clay-soft);border:1px solid #E7C9B7;border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.learn h3{font-size:1.1rem;color:var(--clay);margin-bottom:4px}.learn ul{margin:0;padding-left:18px;font-size:.9rem}.learn li{margin:2px 0}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.plan .card{padding:12px 14px;border-top:4px solid var(--teal)}
+.plan small{font-size:.74rem;font-weight:700;color:var(--teal)}
+.plan h3{font-size:1.15rem;color:var(--ink);margin:2px 0 6px}
+.plan ul{margin:0;padding-left:17px;font-size:.86rem}.plan li{margin:3px 0}
+.plan .exit{margin-top:8px;font-size:.8rem;background:var(--sunk);border-radius:8px;padding:6px 9px}
+/* jd */
+.jd{display:grid;gap:6px}
+.jd .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:10px;background:var(--s);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:.86rem}
+.jd .row.h{background:transparent;border:0;padding:0 12px;font-size:.74rem;font-weight:700;color:var(--faint)}
+.jd q{font-style:italic;color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.facts .card{padding:12px 14px;font-size:.88rem}.facts h3{font-size:1.05rem;color:var(--ink);margin-bottom:4px}
+.facts ul{margin:0;padding-left:17px}.facts li{margin:3px 0}
+.contact{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px}
+footer{padding:12px 0 30px;font-size:.78rem;color:var(--faint)}
+@media (max-width:980px){.hero,.gate{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.plan,.facts{grid-template-columns:1fr}.menu{display:none}.jd .row{grid-template-columns:1fr}.proof{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.dlv{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="logo" href="#top"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="#E0A15E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>ASSAY</b><small>Trust for agent-written code · work sample</small></span></a>
+ <nav class="menu"><a href="#gate">Decision gate</a><a href="#signals">Signals</a><a href="#plan">90 days</a><a href="#jd">Role fit</a><a href="#proof">Proof</a></nav>
+ <a class="cta" href="mailto:sonia.malik78@gmail.com?subject=ASSAY%20walkthrough%20-%20Engineering%20Trust" data-contact>20-minute walkthrough</a>
+</div></header>
+
+<main id="top" class="wrap">
+<section class="hero">
+ <div class="lead">
+  <p class="eyebrow">Work sample for Anthropic's Engineering Trust team</p>
+  <h1>Know when to trust agent-written code, and when to slow down.</h1>
+  <p class="sub">A 90-day blueprint: measure trust per change, agree thresholds with the teams, and let the data decide when agents go faster and when they need more verification.</p>
+  <div class="dlv" aria-label="What I would deliver">
+   <a href="#plan" data-nav="d30"><small>By day 30</small><b>Baseline</b><span>Current trust signals for agent changes, with data quality checked</span></a>
+   <a href="#plan" data-nav="d60"><small>By day 60</small><b>Scorecard</b><span>Go-faster and slow-down thresholds agreed with the teams</span></a>
+   <a href="#plan" data-nav="d90"><small>By day 90</small><b>Pilot readout</b><span>One team on the gate: what changed and what to scale</span></a>
+  </div>
+  <div class="btns"><a class="btn pri" href="#gate" data-nav="gate">Try the decision gate</a><a class="btn" href="#plan" data-nav="plan">See the 90-day plan</a></div>
+  <div class="proof" aria-label="Proof from past work">
+   <div><b>350+</b>engineers on governed AI in 13 months</div>
+   <div><b>100+</b>scrum teams on one security testing framework</div>
+   <div><b>9 days → daily</b>regression, releases 2× in 3 months</div>
+   <div><b>3 days → same day</b>regulated sign-off with evidence-based metrics</div>
+  </div>
+  <p class="proofcap">Proof: Sonia's past results at S&amp;P Global (factual). Everything in the scorecard is illustrative.</p>
+ </div>
+
+ <div class="card score" aria-live="polite">
+  <div class="hd"><b>Trust scorecard · last 4 weeks of agent PRs</b><span class="ill">Illustrative data</span></div>
+  <div><p class="step">1 · Pick a change type</p>
+   <div class="seg" role="group" aria-label="Change type">
+    <button type="button" data-tier="0" aria-pressed="true">Tests &amp; docs</button>
+    <button type="button" data-tier="1" aria-pressed="false">Product code</button>
+    <button type="button" data-tier="2" aria-pressed="false">Security-sensitive</button>
+   </div></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="verdict" id="verdict"></div>
+  <div><p class="step">2 · Read why, 3 · see what happens next</p>
+   <div class="more"><button type="button" id="bWhy" aria-expanded="true" aria-controls="pWhy">Why this verdict?</button><button type="button" id="bAct" aria-expanded="false" aria-controls="pAct">What happens next?</button></div></div>
+  <div class="panel" id="pWhy"></div>
+  <div class="panel" id="pAct" hidden></div>
+ </div>
+</section>
+
+<section id="gate">
+ <div class="sh"><h2>Try the decision gate</h2><p>Move the signals and watch the call change. The rules are simple on purpose, so engineers can see why a change was slowed down.</p><span class="ill">Illustrative thresholds</span></div>
+ <div class="gate">
+  <div class="card sl">
+   <label>Verification coverage <span id="o_cov"></span><em>Share of agent changes whose changed lines are exercised by passing tests or formal checks</em><input type="range" id="cov" min="40" max="100" value="82"></label>
+   <label>Judge and human agreement <span id="o_agr"></span><em>How often the judge agent's pass or fail matches the human reviewer on sampled PRs</em><input type="range" id="agr" min="50" max="100" value="88"></label>
+   <label>Escape rate <span id="o_esc"></span><em>Defects found after merge, per 100 merged agent PRs</em><input type="range" id="esc" min="0" max="10" step="0.1" value="2.4"></label>
+   <label>Revert rate <span id="o_rev"></span><em>Share of merged agent PRs reverted or hot-fixed within 7 days</em><input type="range" id="rev" min="0" max="12" step="0.1" value="3.0"></label>
+  </div>
+  <div class="card rules">
+   <div class="verdict" id="gv"></div>
+   <table aria-label="Gate rules"><thead><tr><th>Call</th><th>When</th><th>What changes for engineers</th></tr></thead><tbody>
+    <tr id="r_go"><td><b>Go faster</b></td><td>Coverage ≥ 85%, agreement ≥ 90%, escapes ≤ 2, reverts ≤ 3%</td><td>One human reviewer; judge-agent pre-review; larger batches allowed</td></tr>
+    <tr id="r_hold"><td><b>Hold steady</b></td><td>In between</td><td>Keep current review rules; fix the weakest signal first</td></tr>
+    <tr id="r_slow"><td><b>Slow down</b></td><td>Coverage &lt; 70%, agreement &lt; 75%, escapes &gt; 5 or reverts &gt; 6%</td><td>Two reviewers, extra verification and smaller changes until signals recover</td></tr>
+   </tbody></table>
+   <p style="font-size:.8rem;color:var(--faint);margin-top:8px">Real thresholds would be set with the teams in weeks 5–8 and reviewed every month. The gate advises; humans stay accountable for the call.</p>
+  </div>
+ </div>
+</section>
+
+<section id="signals">
+ <div class="sh"><h2>Signals worth trusting</h2><p>Each one has a definition, a source and a data-quality check before anyone acts on it.</p><span class="ill">Proposed, to validate</span></div>
+ <table class="sig">
+  <thead><tr><th>Signal</th><th>Definition</th><th>Likely source</th><th>Data-quality check</th><th>Decision it informs</th></tr></thead>
+  <tbody>
+   <tr><td><b>Intent match</b></td><td>Does the change do what the task or spec asked? Scored by a judge agent against a rubric</td><td>Task intent + judge-agent output</td><td>Sampled weekly against human review</td><td>Whether to trust judge scores at all</td></tr>
+   <tr><td><b>Verification coverage</b></td><td>Changed lines exercised by passing tests, static analysis or formal checks</td><td>CI, coverage and analysis tools</td><td>Flaky tests tagged; generated tests reviewed</td><td>Where verification has gaps</td></tr>
+   <tr><td><b>Judge and human agreement</b></td><td>Share of sampled PRs where judge and reviewer reach the same call</td><td>Review records</td><td>Bot and self-reviews excluded</td><td>How much review can shift to agents</td></tr>
+   <tr><td><b>Review signal</b></td><td>Time to first human review; comments that changed the code</td><td>Code review system</td><td>Rubber-stamp approvals flagged</td><td>Where reviewers are a bottleneck or a formality</td></tr>
+   <tr><td><b>Escape rate</b></td><td>Defects found after merge per 100 agent PRs, by change type</td><td>Incidents and bug tracker</td><td>Each defect linked to its change</td><td>Go faster or slow down, per change type</td></tr>
+   <tr><td><b>Revert rate · MTTR</b></td><td>Reverts or hot-fixes within 7 days; time to restore</td><td>Version control, incidents</td><td>Reverts for unrelated reasons excluded</td><td>The guardrail: speed must not cost stability</td></tr>
+  </tbody>
+ </table>
+</section>
+
+<section id="plan">
+ <div class="sh"><h2>90-day execution blueprint</h2><p>Listen first, then measure, then pilot with one team before scaling.</p></div>
+ <div class="learn"><h3>What I'd learn first</h3><ul>
+  <li>How engineers decide today that an agent's change is ready, and which signals they already trust.</li>
+  <li>Where verification slows people down, and where it is a formality that adds risk.</li>
+  <li>What the existing assurance and intent-driven development work already covers, so I build on it rather than around it.</li>
+  <li>How researchers think about evaluating agent behavior, and what we can borrow for everyday engineering.</li>
+ </ul></div>
+ <div class="plan">
+  <div class="card" id="d30"><small>Days 1–30</small><h3>Listen and baseline</h3><ul>
+   <li>1:1s with every engineer on the team and the lead of each team we serve</li>
+   <li>Agree definitions for 5–6 trust signals; check the data behind each</li>
+   <li>Baseline the last 90 days of agent PRs by change type</li></ul>
+   <div class="exit"><b>Deliverable:</b> baseline report the team agrees is accurate</div></div>
+  <div class="card" id="d60"><small>Days 31–60</small><h3>Scorecard and thresholds</h3><ul>
+   <li>Ship the scorecard where engineers already work, not in a separate portal</li>
+   <li>Set go-faster and slow-down thresholds with the teams, per change type</li>
+   <li>Sample judge-agent calls against human review every week</li></ul>
+   <div class="exit"><b>Deliverable:</b> live scorecard and an agreed decision gate</div></div>
+  <div class="card" id="d90"><small>Days 61–90</small><h3>Pilot and readout</h3><ul>
+   <li>Run the gate with one volunteer team; adjust weekly from feedback</li>
+   <li>Track escapes and reverts as the guardrail</li>
+   <li>Roadmap for the next two quarters, with hiring needs</li></ul>
+   <div class="exit"><b>Deliverable:</b> pilot readout: what changed, what to scale, what to drop</div></div>
+ </div>
+</section>
+
+<section id="jd">
+ <div class="sh"><h2>How this maps to the role</h2><p>Lines from the job description, what I would do, and related past work.</p></div>
+ <div class="jd">
+  <div class="row h"><div>The role asks</div><div>In this blueprint</div><div>Related past work</div></div>
+  <div class="row"><div><q>Define how we measure quality and trust, and use that data to decide when to go faster and slower</q></div><div>Trust signals per change type and a transparent decision gate</div><div>16-metric software engineering health index at S&amp;P Global; CI/CD quality score that blocks promotion</div></div>
+  <div class="row"><div><q>Agents now write a large and growing share of Anthropic's code</q></div><div>Judge-agent scores checked against human review before they earn trust</div><div>Creator and judge agents scored work against configurable rubrics; engineer approvals fed back to improve the agents</div></div>
+  <div class="row"><div><q>Drive adoption with the engineers and teams you serve</q></div><div>Scorecard inside existing workflows; one volunteer team first</div><div>350+ engineers on governed AI in 13 months, 80% using AI coding assistants</div></div>
+  <div class="row"><div><q>Experience with code review, static analysis, testing, verification or software quality systems at scale</q></div><div>Verification coverage and review signal as core measures</div><div>4-stage security testing framework (SAST, DAST, penetration testing, ethical hacking) adopted by 100+ scrum teams</div></div>
+  <div class="row"><div><q>Hire, coach, and develop engineers</q></div><div>Hiring plan in the day-90 roadmap</div><div>17 promotions, including 2 to Director; 50+ of 150+ engineers reskilled into automation at Prudential</div></div>
+ </div>
+</section>
+
+<section id="proof">
+ <div class="sh"><h2>Proof from past work</h2><p>Factual results. Titles and dates are on the resume.</p></div>
+ <div class="facts">
+  <div class="card"><h3>Knowing when to slow down</h3><ul>
+   <li>Stopped a go-live that SAST had passed after hands-on negative testing exposed the server directory structure at runtime, in code that was part legacy and part AI-generated</li>
+   <li>Ran full DAST and shipped 2 days late; log scrubbing became a permanent pipeline check</li></ul></div>
+  <div class="card"><h3>Measuring speed and quality together</h3><ul>
+   <li>Regression 9 days → daily; releases 2× in 3 months</li>
+   <li>Production defects −20% in 6 months</li>
+   <li>Regulated sign-off 3 days → same day, with objective, evidence-based metrics for approvers</li></ul></div>
+  <div class="card"><h3>Adoption and people</h3><ul>
+   <li>Chaired the AI Governance Committee; reviewed 10+ AI tools under cybersecurity and controls</li>
+   <li>AI developer platform stood up in 6 months, designed to serve ~1,200 engineers</li>
+   <li>Machine learning on production incidents at Audible from 2022 to find repeat-causing patterns</li></ul></div>
+ </div>
+ <p style="font-size:.86rem;color:var(--mut);margin-top:10px">How I work: I set direction, define the measures and make the calls, and partner closely with the engineers who build. Currently building (since Nov 2026) an infrastructure AI lab to stay close to the tools; it is in progress.</p>
+</section>
+
+<section>
+ <div class="card contact"><div><b>Sonia Malik</b><br><span style="color:var(--mut);font-size:.9rem">NJ / NYC · 732-629-1034 · sonia.malik78@gmail.com · <a href="https://www.linkedin.com/in/sonia-malik-b059705">linkedin.com/in/sonia-malik-b059705</a></span></div>
+ <a class="btn pri" href="mailto:sonia.malik78@gmail.com?subject=ASSAY%20walkthrough%20-%20Engineering%20Trust" data-contact>Email me for a 20-minute walkthrough</a></div>
+</section>
+<footer>ASSAY is a work sample built for Anthropic's Engineering Manager, Engineering Trust role. All numbers in the scorecard, gate and plan are illustrative, not Anthropic data, and the signals are proposals to validate with the team. Proof points about Sonia's past work are factual.</footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const TIERS=[
+ {n:'Tests & docs',vol:'412 PRs',cov:91,agr:93,esc:0.9,rev:1.2,why:['Coverage 91% and judge agreement 93% both clear the go-faster bar','Only 0.9 escapes per 100 PRs; reverts 1.2%','Low blast radius: failures are caught in CI, not by users'],act:'Allow one human reviewer with judge-agent pre-review, and larger batches. Re-check in 2 weeks; any escape spike returns this type to Hold.'},
+ {n:'Product code',vol:'268 PRs',cov:78,agr:86,esc:3.1,rev:3.8,why:['Coverage 78% is the weakest signal: integration paths are thin','Judge agreement 86% is good but below the 90% bar','Escapes 3.1 per 100 PRs, most in UI flows'],act:'Keep current review rules. Add integration tests on the top 10 changed modules, then re-score. Target: coverage 85% within 4 weeks.'},
+ {n:'Security-sensitive',vol:'57 PRs',cov:66,agr:72,esc:5.6,rev:7.0,why:['Coverage 66% and agreement 72% are both under the slow-down line','Escapes 5.6 per 100 PRs; reverts 7%','A clean static scan is not enough here: runtime and negative tests are missing'],act:'Require two reviewers, one a security owner, plus dynamic and negative testing before merge. Smaller changes until two clean weeks.'}
+];
+function call(c,a,e,r){if(c<70||a<75||e>5||r>6)return 'slow';if(c>=85&&a>=90&&e<=2&&r<=3)return 'go';return 'hold';}
+const LABEL={go:['Go faster','v-go','Signals support less friction for this change type.'],hold:['Hold steady','v-hold','Keep current rules and fix the weakest signal.'],slow:['Slow down','v-slow','Add verification and review until signals recover.']};
+function cls(k,v){const g={cov:[85,70,1],agr:[90,75,1],esc:[2,5,-1],rev:[3,6,-1]}[k];return g[2]>0?(v>=g[0]?'good':v<g[1]?'bad':'watch'):(v<=g[0]?'good':v>g[1]?'bad':'watch');}
+let tier=0;
+function renderScore(){
+ const t=TIERS[tier],c=call(t.cov,t.agr,t.esc,t.rev),L=LABEL[c];
+ const tile=(lab,k,v,u)=>`<div class="tile"><small>${lab}</small><div class="v">${v}${u}</div><div class="d ${cls(k,v)}">${{good:'Healthy',watch:'Watch',bad:'Below bar'}[cls(k,v)]}</div></div>`;
+ $('tiles').innerHTML=tile('Verification coverage','cov',t.cov,'%')+tile('Judge and human agreement','agr',t.agr,'%')+tile('Escapes per 100 PRs','esc',t.esc,'')+tile('Revert rate','rev',t.rev,'%');
+ $('verdict').className='verdict '+L[1];$('verdict').innerHTML=`<span class="vv">${L[0]}</span><p>${t.n} · ${t.vol}. ${L[2]}</p>`;
+ $('pWhy').innerHTML='<ul>'+t.why.map(w=>`<li>${w}</li>`).join('')+'</ul>';
+ $('pAct').innerHTML=`<b>Next:</b> ${t.act}`;
+}
+document.querySelectorAll('[data-tier]').forEach(b=>b.addEventListener('click',()=>{tier=+b.dataset.tier;document.querySelectorAll('[data-tier]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderScore();}));
+function tog(btn,pan){const o=btn.getAttribute('aria-expanded')!=='true';btn.setAttribute('aria-expanded',o);$(pan).hidden=!o;}
+$('bWhy').addEventListener('click',()=>tog($('bWhy'),'pWhy'));$('bAct').addEventListener('click',()=>tog($('bAct'),'pAct'));
+function renderGate(){
+ const c=+$('cov').value,a=+$('agr').value,e=+$('esc').value,r=+$('rev').value;
+ $('o_cov').textContent=c+'%';$('o_agr').textContent=a+'%';$('o_esc').textContent=e.toFixed(1);$('o_rev').textContent=r.toFixed(1)+'%';
+ const k=call(c,a,e,r),L=LABEL[k];$('gv').className='verdict '+L[1];$('gv').innerHTML=`<span class="vv">${L[0]}</span><p>${L[2]}</p>`;
+ ['go','hold','slow'].forEach(x=>$('r_'+x).classList.toggle('hit',x===k));
+}
+['cov','agr','esc','rev'].forEach(id=>$(id).addEventListener('input',renderGate));
+renderScore();renderGate();
+</script>
+<script>
+(function(){var q=location.search;window.goatcounter={path:function(p){return location.pathname+q}};
+function ev(n){if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'prototypes/assay-anthropic/click/'+n+q,title:'Click: '+n,event:true});}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-tier],[data-contact],[data-nav],#bWhy,#bAct');if(!t)return;
+ev(t.hasAttribute('data-contact')?'contact':t.dataset.tier!==undefined?'tier-'+t.dataset.tier:t.dataset.nav?'nav-'+t.dataset.nav:t.id);},true);
+var moved=false;['cov','agr','esc','rev'].forEach(function(id){document.getElementById(id).addEventListener('change',function(){if(!moved){moved=true;ev('gate-slider');}});});})();
+</script>
+<!-- GoatCounter (soniamalik78). Source tags: ?src=anth-resume (resume), ?src=cl-anth (cover letter), ?src=anth-brief (2-page brief) -->
+<script data-goatcounter="https://soniamalik78.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
