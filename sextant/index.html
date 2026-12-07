@@ -894,6 +894,35 @@ body.onland main{padding-top:10px}
 @media (max-width:1100px){.sx-flow{grid-template-columns:1fr 1fr}.sx-flow li:nth-child(2)::after{display:none}.qx-ch{grid-template-columns:1fr 1fr}}
 @media (max-width:980px){.sx-two,.qx-top{grid-template-columns:1fr}}
 @media (max-width:760px){.sx-flow,.qx-co,.qx-ch,.sx-tl{grid-template-columns:1fr}.sx-flow li::after{display:none}.sx-log{flex-wrap:wrap}.h7-wb{flex-direction:row;gap:14px}.qx-bar{grid-template-columns:54px 1fr}.qx-bar i{width:11px}.qx-bar i.h{width:6px}}
+
+.jx{margin:14px 0 6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow-sm)}
+.jx-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.78rem;color:var(--muted);margin-bottom:10px}.jx-legend i{font-style:normal;margin-right:5px;color:var(--accent)}.jx-ill{margin-left:auto;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.68rem}
+.jx-flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) 28px;gap:6px;align-items:stretch}
+.jx-st{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 6px;border:1px solid var(--line);border-radius:10px;background:transparent;cursor:pointer;font:inherit;color:inherit;text-align:center}
+.jx-st b{font-size:.8rem;line-height:1.2}.jx-ic{font-size:1.05rem;color:var(--accent)}
+.jx-human .jx-ic{color:var(--violet)}.jx-legend i svg{vertical-align:-1px}.jx-legend .jx-a{color:var(--teal)}.jx-auto .jx-ic{color:var(--teal)}
+.jx-st:hover{border-color:var(--accent)}.jx-st[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 25%,transparent)}
+.jx-loop{align-self:center;text-align:center;font-size:1.3rem;color:var(--accent)}
+.jx-det{margin:10px 0 4px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:.82rem}.jx-det div{border-left:3px solid var(--accent);padding:2px 0 2px 9px}.jx-det b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.jx-row{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:.76rem}.jx-row b{margin-right:6px}.jx-row span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin:2px 3px 2px 0}
+.jx-props{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}.jx-props div{background:color-mix(in srgb,var(--accent) 7%,transparent);border-radius:10px;padding:8px 10px}.jx-props b{display:block;font-size:.86rem}.jx-props .jx-lead{background:color-mix(in srgb,var(--violet) 9%,transparent)}.jx-props span{font-size:.76rem;color:var(--muted);line-height:1.35}
+@media (max-width:1100px){.jx-props{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.jx-flow{grid-template-columns:repeat(4,minmax(0,1fr))}.jx-loop{display:none}.jx-det,.jx-props{grid-template-columns:1fr}}
+
+.mi-wrap{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:14px;margin:12px 0 4px;align-items:start}
+.mi{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 120px;grid-template-areas:"top loop" "stem loop" "bot loop" "found loop";grid-template-rows:auto auto auto auto;align-content:start;gap:0 10px}
+.mi-bar{grid-column:1;border-radius:10px;padding:8px 14px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:.8rem}
+.mi-bar b{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+.mi-top{grid-area:top;background:color-mix(in srgb,var(--teal) 14%,var(--surface));border:1px solid color-mix(in srgb,var(--teal) 45%,transparent)}
+.mi-bot{grid-area:bot;background:color-mix(in srgb,var(--accent) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}
+.mi-stem{grid-area:stem;margin:0 7%;border-left:3px solid var(--line);border-right:3px solid var(--line);background:var(--surface);padding:10px 12px}
+.mi-found{grid-area:found;margin:6px 0 0;border:1px dashed var(--line);border-radius:10px;padding:6px 14px;font-size:.76rem;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}.mi-found b{color:var(--text,inherit);font-size:.74rem;text-transform:uppercase;letter-spacing:.05em}
+.mi-loop{grid-area:loop;position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:1px solid color-mix(in srgb,var(--ok) 45%,transparent);background:color-mix(in srgb,var(--ok) 10%,var(--surface));border-radius:12px;padding:8px;font-size:.76rem;gap:4px}
+.mi-loop::before{content:"\2192";position:absolute;left:-16px;top:50%;transform:translateY(-50%);color:var(--ok);font-weight:700}.mi-loop b{font-size:.82rem}.mi-loop i{font-style:normal;color:var(--ok);font-weight:700}
+.mi-stem .jx-flow{grid-template-columns:repeat(7,minmax(0,1fr))}.mi-stem .jx-st{padding:7px 4px}.mi-stem .jx-st b{font-size:.74rem}
+.mi-stem .jx-legend{margin-bottom:8px;font-size:.72rem}
+.mi-left .jx-row{margin-top:12px}.mi-proof{display:flex;flex-direction:column;gap:6px}.mi-proof div{background:color-mix(in srgb,var(--accent) 7%,transparent);border-radius:10px;padding:7px 10px}.mi-proof .jx-lead{background:color-mix(in srgb,var(--violet) 9%,transparent)}.mi-proof b{display:block;font-size:.84rem}.mi-proof span{font-size:.74rem;color:var(--muted);line-height:1.3}
+@media (max-width:1000px){.mi-wrap{grid-template-columns:1fr}.mi{grid-template-columns:1fr;grid-template-areas:"top" "stem" "bot" "found" "loop"}.mi-loop{margin-top:6px}.mi-stem .jx-flow{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media print{#sec-security,#sec-qe{display:none!important}}
 </style>
 </head>
@@ -912,8 +941,29 @@ body.onland main{padding-top:10px}
 <main>
 <section class="slide land" data-name="Process">
   <div class="hero3 hero7" id="hero">
-    <div class="h7-r1"><span class="h3-eye">A proposal for LPL Financial &middot; AI-native PDLC</span><h1 class="h3-t">I&rsquo;ll listen first. I&rsquo;ve also brought a starting point.</h1></div>
-    <p class="h3-s">A proposed AI-native PDLC for LPL, shaped by what I learn from your teams, advisors and control partners, and proven at S&amp;P Global with 350+ engineers.</p>
+    <div class="h7-r1"><span class="h3-eye">A proposal for LPL Financial &middot; Head of Development Practices &amp; AI PDLC</span><h1 class="h3-t">Customer-centric by design. Powered by great developer experience.</h1></div>
+    <p class="h3-s">My operating model for transformation: advisor and investor journeys set the direction, engineering excellence and a strong developer experience make delivery fast and safe, and agents with human approval run every stage. Proven at S&amp;P Global with 350+ engineers.</p>
+    <div class="mi-wrap">
+      <div class="mi-left"><div class="mi" aria-label="Operating model: customer centricity on top, engineering excellence below, delivery in between">
+        <div class="mi-bar mi-top"><b>Customer centricity</b><span>Advisor and investor journeys, intent and KPIs come before requirements</span></div>
+        <div class="mi-stem">
+          <div class="jx-legend"><span><i class="jx-a"><svg viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="currentColor"/></svg></i>Autonomous agent</span><span><i><svg viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></i>Semi-autonomous, human approves</span><span><i>&#9995;</i>Human-in-the-loop gate</span><span class="jx-ill">Illustrative</span></div>
+          <ol class="jx-flow"><li><button type="button" class="jx-st jx-semi" data-i="0" aria-pressed="true"><span class="jx-ic" title="Semi-autonomous, human approves"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></span><b>Discovery</b></button></li><li><button type="button" class="jx-st jx-semi" data-i="1" aria-pressed="false"><span class="jx-ic" title="Semi-autonomous, human approves"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></span><b>Design</b></button></li><li><button type="button" class="jx-st jx-semi" data-i="2" aria-pressed="false"><span class="jx-ic" title="Semi-autonomous, human approves"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></span><b>Development</b></button></li><li><button type="button" class="jx-st jx-auto" data-i="3" aria-pressed="false"><span class="jx-ic" title="Autonomous agent"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="currentColor"/></svg></span><b>Testing</b></button></li><li><button type="button" class="jx-st jx-human" data-i="4" aria-pressed="false"><span class="jx-ic" title="Human-in-the-loop gate">&#9995;</span><b>Deployment</b></button></li><li><button type="button" class="jx-st jx-auto" data-i="5" aria-pressed="false"><span class="jx-ic" title="Autonomous agent"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="currentColor"/></svg></span><b>Operations</b></button></li><li><button type="button" class="jx-st jx-semi" data-i="6" aria-pressed="false"><span class="jx-ic" title="Semi-autonomous, human approves"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></span><b>Continuous improvement</b></button></li></ol>
+          <div class="jx-det" id="jxdet" aria-live="polite"></div>
+        </div>
+        <div class="mi-bar mi-bot"><b>Engineering excellence</b><span>Shared platforms, practices and quality gates: no score, no promotion</span></div>
+        <div class="mi-found"><b>Developer experience foundation</b><span>Happy engineers: skills and talent, AI tools, test environments, test data, engagement</span></div>
+        <div class="mi-loop" aria-hidden="false"><b>Production</b><span>Incidents &middot; NPS &middot; CSAT</span><i>&#8634; feed both bars</i></div>
+      </div>
+      <div class="jx-row"><div class="jx-int"><b>Integrates</b><span>People</span><span>Process</span><span>Platforms</span><span>AI</span></div><div class="jx-par"><b>Built with</b><span>Engineering</span><span>Product</span><span>Architecture</span><span>Data &amp; AI</span><span>Security</span><span>Risk</span><span>Legal</span><span>Compliance</span><span>Business</span></div></div></div>
+      <div class="mi-proof">
+        <div><b>Observable</b><span>16-metric health index across every team</span></div>
+        <div><b>Auditable</b><span>Every AI step traceable; sign-off 3 days &rarr; same day</span></div>
+        <div><b>Continuously improving</b><span>Approval gaps tune agents; defects &minus;20% in 6 months</span></div>
+        <div class="jx-lead"><b>Reimagined practices</b><span>350+ engineers on governed AI in 13 months</span></div>
+        <div class="jx-lead"><b>Empowered teams</b><span>17 promotions; engagement 85% &rarr; 95%</span></div>
+      </div>
+    </div>
     <div class="h7-why" aria-label="Why Sonia for LPL"><b class="h7-wl">Why Sonia for LPL</b><ul>
       <li><span class="h7-ico" aria-hidden="true">&#9670;</span>Reported to the CTO at Prudential, DoubleVerify and S&amp;P Global</li>
       <li><span class="h7-ico" aria-hidden="true">&#9670;</span>Chaired S&amp;P Global&rsquo;s AI Governance Committee with the CISO, Risk, Compliance and Legal</li>
@@ -1574,5 +1624,6 @@ body.onland main{padding-top:10px}
 })();
 </script>
 <script data-goatcounter="https://soniamalik78.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>(function(){var D=[{"n": "Discovery", "m": "Semi-autonomous, human approves", "a": "Journey agent drafts customer journeys and opportunities", "h": "Product owner approves the problem worth solving", "e": "Journey, intent and KPI on record"}, {"n": "Design", "m": "Semi-autonomous, human approves", "a": "Creator agents draft MVP, features and BDD stories; judge agents score them", "h": "Architect and product owner approve", "e": "Rubric scores and approval reasons logged"}, {"n": "Development", "m": "Semi-autonomous, human approves", "a": "Coding and code-review agents assist engineers", "h": "Engineer owns and approves every merge", "e": "Who wrote, who reviewed, which model"}, {"n": "Testing", "m": "Autonomous agent", "a": "Agents generate, run and triage tests; flaky tests flagged", "h": "QE lead reviews gaps the agents surface", "e": "Coverage, pass rate and security scans"}, {"n": "Deployment", "m": "Human-in-the-loop gate", "a": "Quality score computed for every promotion", "h": "A named human approves release, no score no promotion", "e": "Evidence pack per release"}, {"n": "Operations", "m": "Autonomous agent", "a": "Agents watch telemetry and spot incident patterns", "h": "On-call engineer decides the fix", "e": "Incidents linked to changes"}, {"n": "Continuous improvement", "m": "Semi-autonomous, human approves", "a": "Outcomes and approval gaps re-rank the backlog and tune agents", "h": "Leaders reprioritize with Product", "e": "Trend of quality, speed and CSAT"}],det=document.getElementById('jxdet'),bs=document.querySelectorAll('.jx-st');function show(i){var d=D[i];bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.i==i?'true':'false')});det.innerHTML='<div><b>'+d.n+' &middot; agents</b>'+d.a+'</div><div><b>People decide</b>'+d.h+'</div><div><b>Evidence</b>'+d.e+'</div>';}bs.forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.i)})});show(0);})();</script>
 </body>
 </html>
