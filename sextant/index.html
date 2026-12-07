@@ -64,7 +64,7 @@ input[type=range]{flex:1}.kpis{display:grid;grid-template-columns:repeat(auto-fi
 .y1g{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:4px}.y1g div{font-size:12px;color:#444}.y1g b{display:block;font-family:Georgia,serif;font-size:18px;color:var(--g)}
 .learn{background:#fffaf0;border:1px solid #ecd9a8;border-radius:8px;padding:8px 12px;margin:10px 0}.learn ul{margin:4px 0 0;padding-left:18px;font-size:14px}
 .illu{background:var(--a);color:#fff;font-weight:700;font-size:11px;letter-spacing:.08em;padding:3px 8px;border-radius:4px;opacity:1!important}
-@media(max-width:1359px){.ban{position:static}}@media(max-width:700px){.y1g{grid-template-columns:1fr 1fr}.ban .q{font-size:14px}}
+@media(max-width:1359px){.ban{position:static}}@media(max-width:700px){.y1g{grid-template-columns:1fr 1fr}.ban{padding:8px 14px}.ban .q{font-size:13px;margin:2px 0}#steps,.ban .chips{display:none}}
 </style></head><body>
 <div class="ban"><div class="in"><div class="lbl">PILOT CANDIDATE 1 OF 3 · ADVISOR ACCOUNT TRANSITIONS (ILLUSTRATIVE)</div><div class="q">“When will my clients’ accounts be ready?” An advisor joining LPL needs the transition to just work. The pilot team ships changes to that journey faster, with agents doing the toil, every change scored, and a named engineer approving before anything reaches an advisor.</div>
 <div class="chips" id="steps"></div><div class="chips" style="margin-top:8px"><span class="lbl">PILOT TARGETS (ILLUSTRATIVE)</span><span id="tg" class="chips"></span></div></div></div>
@@ -85,7 +85,7 @@ input[type=range]{flex:1}.kpis{display:grid;grid-template-columns:repeat(auto-fi
 <div class="row" data-go="jd-observable" data-ev="7"><div class="ask"><b>JD ·</b> “observable, auditable, continuously improving”</div><div class="got"><b>16-metric health index</b> across every team, including DORA metrics (MTTR, change failure rate); its release score gated promotion between environments.</div></div>
 <div class="row" data-go="jd-practices" data-ev="6"><div class="ask"><b>Role post ·</b> “reimagining engineering practices”</div><div class="got"><b>AI developer platform stood up in 6 months</b> by a 32+ engineer team, designed to serve ~1,200 engineers; 80% adoption of AI coding assistants; onboarding time −20%.</div></div>
 <div class="row" data-go="jd-empower" data-ev="3"><div class="ask"><b>Role post ·</b> “empowering teams”</div><div class="got"><b>Engagement 85% → 95%</b> in 3 quarters; 17 promotions, including 2 to Director.</div></div>
-<div class="row" data-go="jd-transform" data-ev="0"><div class="ask"><b>Role post ·</b> “a transformational technology leader”</div><div class="got"><b>Transformed a 350+ engineer organization into an AI-first PDLC</b> at S&amp;P Global; hired at seven firms, from TheMarkets.com to S&amp;P Global, to build or revitalize the function.</div></div>
+<div class="row" data-go="jd-transform" data-ev="0"><div class="ask"><b>Role post ·</b> “a transformational technology leader”</div><div class="got"><b>Transformed a 350+ engineer organization into an AI-first PDLC in 13 months</b> at S&amp;P Global; hired at seven firms, from TheMarkets.com to S&amp;P Global, to build or revitalize the function.</div></div>
 </aside><section class="play"><div class="hd"><b>Delivery console · advisor transitions</b><span class="illu">ILLUSTRATIVE DEMO</span></div><div id="feed"></div>
 <div class="ft"><div class="st2"><b id="clk">0:00</b><span id="lane">ready</span></div><button id="pp" class="pri">❚❚ Pause</button><button id="nx">Next ›</button><button id="rp">↻</button></div></section>
 <div class="body">
@@ -111,7 +111,7 @@ input[type=range]{flex:1}.kpis{display:grid;grid-template-columns:repeat(auto-fi
 <div class="pane" id="p4"><h2>Architecture &amp; developer experience</h2>
 <div class="layer"><b>Experience:</b> one developer portal: story, code, tests, scores and approvals in one place.</div>
 <div class="layer"><b>Creator agents:</b> journeys, MVPs and BDD stories, AI-assisted code, context-aware tests, release notes.</div>
-<div class="layer"><b>Judge agents:</b> score each change against a configurable rubric (accuracy, security, grounding); approval deltas feed back to tune the agents.</div>
+<div class="layer"><b>Judge agents:</b> at S&amp;P Global they scored MVPs, features, BDD stories and test cases against configurable rubrics, and approval deltas fed back to tune the agents. Proposed for LPL (design intent): extend the same rubric scoring to code changes.</div>
 <div class="layer"><b>Evaluation:</b> golden datasets, security scans, regression suites on every merge.</div>
 <div class="layer"><b>Governance:</b> risk tiers agreed with Risk, Compliance and Legal; approved-tool inventory; named approvers on regulated paths; evidence kept for audit.</div>
 <div class="layer"><b>Observability:</b> a health index of quality, speed and stability per team, visible to engineers and leaders alike.</div>
