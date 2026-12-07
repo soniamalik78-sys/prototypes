@@ -38,16 +38,51 @@ input[type=range]{flex:1}.kpis{display:grid;grid-template-columns:repeat(auto-fi
 #sdet{background:#fff;border-left:4px solid var(--g);border-radius:6px;padding:10px 12px;font-size:14px}#sdet div{margin:3px 0}
 .found{grid-column:1/4;margin-top:8px;border:1px dashed var(--n);border-radius:8px;padding:8px 12px;font-size:14px;text-align:center;color:var(--n)}
 @media(max-width:700px){.loop{grid-template-columns:1fr 1fr}h1{font-size:26px}.ishape{grid-template-columns:1fr}.bar,.found{grid-column:1}.stem{grid-column:1;margin:0 14%}.side.l{display:none}.side{grid-column:1;margin-top:8px}#sdet{order:10}.found{order:9}.ban{position:static}}
-@media(min-width:1000px){.cards,.kpis,.diff{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px}}@media(max-width:999px){.cards,.kpis,.diff{grid-template-columns:1fr!important}}</style></head><body>
+@media(min-width:1000px){.cards,.kpis,.diff{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px}}@media(max-width:999px){.cards,.kpis,.diff{grid-template-columns:1fr!important}}
+.page{max-width:1480px;margin:auto;padding:20px;display:grid;gap:20px;grid-template-columns:1fr;grid-template-areas:"head" "play" "jd" "body"}
+.head{grid-area:head;min-width:0}.body{grid-area:body;min-width:0}
+.jd{grid-area:jd;background:#fff;border:1px solid #dcd5c6;border-radius:10px;padding:12px 14px}
+.jd h3{margin:0 0 2px;font-size:18px}.jd .sub{font-size:12px;color:#666;margin-bottom:8px}
+.jd .row{border-top:1px solid #eee;padding:7px 0;cursor:pointer}.jd .row:first-of-type{border-top:0}
+.jd .ask{font-size:12px;color:#7a5200;font-style:italic}.jd .ask b{font-style:normal;color:#7a5200;font-size:10px;letter-spacing:.08em}
+.jd .got{font-size:13.5px;color:#1a1a2e}.jd .got b{color:var(--n)}.jd .row.on{background:#fbf6ea;margin:0 -14px;padding:7px 14px}
+.play{grid-area:play;background:#fff;border:1px solid #dcd5c6;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.play .hd{background:var(--n);color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}.play .hd b{font-size:15px}.play .hd span{font-size:11px;opacity:.8}
+#feed{padding:10px 12px;height:360px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.ev{display:grid;grid-template-columns:44px 1fr;gap:8px;animation:fi .35s ease}.ev .t{font-family:ui-monospace,monospace;font-size:12px;color:#666;padding-top:6px}
+.ev .bx{border:1px solid #e3e3ea;border-left:4px solid var(--n);border-radius:6px;padding:6px 9px;font-size:13px;background:#f8faff}
+.ev .ln{font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--n)}.ev .bf{font-size:11.5px;color:#555;margin-top:2px}
+.ev.auto .bx{border-left-color:var(--g)}.ev.gate .bx{border-left-color:var(--a);background:#fffaf0}.ev.cust .bx{border-left-color:#5b3fd6}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.play .ft{border-top:1px solid #eee;padding:8px 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.play .ft .st2{flex:1;font-size:12px;color:#555}.play .ft .st2 b{display:block;font-family:ui-monospace,monospace;font-size:15px;color:var(--n)}
+.play .ft button{background:#fff;border:1px solid var(--n);color:var(--n);border-radius:16px;padding:5px 12px;cursor:pointer;font-weight:600;font-size:13px}.play .ft button.pri{background:var(--n);color:#fff}
+.chip.on{background:var(--m);color:var(--n)}
+@media(min-width:1360px){.page{grid-template-columns:270px minmax(0,1fr) 370px;grid-template-areas:"jd head play" "jd body play";align-items:start}
+.jd,.play{position:sticky;top:228px}.jd{max-height:calc(100vh - 250px);overflow:auto}#feed{height:calc(100vh - 380px);min-height:260px}h1{font-size:30px}.ban .in{max-width:1440px}}
+</style></head><body>
 <div class="ban"><div class="in"><div class="lbl">PILOT JOURNEY · ADVISOR ACCOUNT TRANSITIONS</div><div class="q">“When will my clients’ accounts be ready?” An advisor joining LPL needs the transition to just work. The pilot team ships changes to that journey faster, with agents doing the toil, every change scored, and a named engineer approving before anything reaches an advisor.</div>
 <div class="chips" id="steps"></div><div class="chips" style="margin-top:8px"><span class="lbl">PILOT TARGETS (ILLUSTRATIVE)</span><span id="tg" class="chips"></span></div></div></div>
-<div class="wrap">
+<div class="page"><div class="head">
 <span class="badge">INTERACTIVE 90-DAY EXECUTION BLUEPRINT</span> <span style="font-size:12px;font-weight:700;color:#5b3fd6">SONIA MALIK · HEAD OF DEVELOPMENT PRACTICES &amp; AI PDLC</span>
 <h1>Proposing SEXTANT: how LPL reinvents how software is built at scale, customer-first and AI-native, with every change observable and auditable</h1>
 <div style="font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--n);margin-top:10px">PAINS THIS BLUEPRINT SOLVES (MY READ OF THE ROLE)</div>
 <div class="diff" style="display:grid;gap:8px;margin:10px 0"><div class="pain"><b>Pain 1:</b> Agentic AI adopted team by team, not as one delivery system</div><div class="pain"><b>Pain 2:</b> Developer friction slows delivery to advisors and investors</div><div class="pain"><b>Pain 3:</b> Risk, Compliance and Legal need evidence for every AI step</div></div>
 <div class="subh">One operating model: customer journeys set the direction, agents with human approval run every stage, and great developer experience makes it fast and safe.</div>
 <div class="diffbox"><div style="font-size:11px;letter-spacing:.1em;font-weight:700;opacity:.85">WHAT MAKES SONIA DIFFERENT</div><div class="diff"><div><b>Transformation at scale:</b> moved 350+ engineers at S&amp;P Global onto governed AI in 13 months, as Chair of its AI Governance Committee.</div><div><b>Empowered teams:</b> engagement 85% → 95% and 17 promotions, with customer obsession learned at Audible (an Amazon company).</div></div></div>
+</div>
+<aside class="jd"><h3>What LPL asks → what I've done</h3><div class="sub">The role's words on the left of each row, my record underneath. Click a row to see it in the demo.</div>
+<div class="row" data-go="jd-agents" data-ev="2"><div class="ask"><b>JD ·</b> “agentic workflows, autonomous and semi-autonomous agents”</div><div class="got"><b>Creator and judge agents at S&amp;P Global:</b> creator agents wrote 50–60% of test cases on two projects; engineers approved the output.</div></div>
+<div class="row" data-go="jd-governance" data-ev="5"><div class="ask"><b>JD ·</b> “human-in-the-loop governance”</div><div class="got"><b>Chaired the AI Governance Committee</b> with the CISO, Risk, Compliance and Legal; regulated sign-off 3 days → same day.</div></div>
+<div class="row" data-go="jd-lifecycle" data-ev="1"><div class="ask"><b>JD ·</b> “discovery … through continuous improvement”</div><div class="got"><b>Journey-to-MVP and BDD framework</b> across 10 scrum teams: features per PI +30%, NPS +5.</div></div>
+<div class="row" data-go="jd-partners" data-ev="4"><div class="ask"><b>JD ·</b> “across Engineering, Product, Architecture, Data &amp; AI, Security, Risk, Legal, Compliance”</div><div class="got"><b>4-stage OWASP security testing framework</b> adopted by 100+ scrum teams.</div></div>
+<div class="row" data-go="jd-observable" data-ev="7"><div class="ask"><b>JD ·</b> “observable, auditable, continuously improving”</div><div class="got"><b>16-metric health index</b> across every team; production defects −20% in 6 months.</div></div>
+<div class="row" data-go="jd-practices" data-ev="6"><div class="ask"><b>Billy’s post ·</b> “reimagining engineering practices”</div><div class="got"><b>350+ engineers onto governed AI in 13 months;</b> release cadence 2× in 3 months; Dev:QE 2.5:1 → 4:1.</div></div>
+<div class="row" data-go="jd-empower" data-ev="3"><div class="ask"><b>Billy’s post ·</b> “empowering teams”</div><div class="got"><b>Engagement 85% → 95%</b> in 3 quarters; 17 promotions, including 2 to Director.</div></div>
+<div class="row" data-go="jd-transform" data-ev="0"><div class="ask"><b>Billy’s post ·</b> “a transformational technology leader”</div><div class="got"><b>Hired to build or turn around</b> the quality and delivery function at seven firms, from Audible to S&amp;P Global.</div></div>
+</aside><section class="play"><div class="hd"><b>Delivery console · advisor transitions</b><span>Sample · illustrative</span></div><div id="feed"></div>
+<div class="ft"><div class="st2"><b id="clk">0:00</b><span id="lane">ready</span></div><button id="pp" class="pri">❚❚ Pause</button><button id="nx">Next ›</button><button id="rp">↻</button></div></section>
+<div class="body">
 <p class="note">Illustrative work sample based on public information; simulated data. Designed to build on LPL's existing platforms and AI tooling, not to replace them.</p>
 <div class="tabs" id="tabs"></div>
 <div class="pane on" id="p0"><h2>The operating model: click a stage</h2>
@@ -78,7 +113,7 @@ input[type=range]{flex:1}.kpis{display:grid;grid-template-columns:repeat(auto-fi
 <p class="note">Pace follows the evidence, LPL's priorities and talent readiness: we go faster where scores are strong and slow down where they are not.</p>
 <p><b>When we meet:</b> 15 minutes. We pick one delivery stream, and you leave with a one-page 90-day plan.</p></div>
 <p style="font-size:12px;color:#666;margin-bottom:40px">Illustrative work sample based on public information; simulated data. Not affiliated with or endorsed by LPL Financial. Full earlier version: <a href="v9.html">v9</a>.</p>
-</div><div class="wm">© 2026 Sonia Malik · Illustrative work sample based on public information; simulated data</div>
+</div></div><div class="wm">© 2026 Sonia Malik · Illustrative work sample based on public information; simulated data</div>
 <script>
 var D={"steps":["Advisor friction logged","Journey agent sets intent & KPI","Creator agents draft code & tests","Judge agents score the change","Engineer approves at the gate","Production signal feeds back"],
 "targets":["Idea to release: weeks → days","Every AI change traceable","Feedback <15 min","No score, no promotion"],
@@ -102,13 +137,36 @@ var sl=document.getElementById('m');sl.oninput=function(){draw(+sl.value)};draw(
 var tm=null;document.getElementById('play').onclick=function(){if(tm){clearInterval(tm);tm=null;return}sl.value=0;draw(0);tm=setInterval(function(){if(+sl.value>=12){clearInterval(tm);tm=null;return}sl.value=+sl.value+1;draw(+sl.value)},500)};
 var ch=document.getElementById('chain');D.chain.forEach(function(c,i){var b=document.createElement('button');b.textContent=c[0];b.setAttribute('data-go','chain-'+c[0].toLowerCase());b.onclick=function(){[].forEach.call(ch.children,function(x){x.className=''});b.className='on';document.getElementById('det').innerHTML='<b>'+c[0]+':</b> '+c[1]};ch.appendChild(b);if(i<D.chain.length-1){var s=document.createElement('span');s.className='arr';s.textContent='→';ch.appendChild(s)}});
 ch.children[0].click();
+
+var EV=[["0:00","cust","Advisor","“When will my clients’ accounts be ready?” A transfer was rejected for a missing field.","Signal: rejected transfers per transition",0],
+["0:02","semi","Journey agent","Maps the friction to the transition journey: intent, KPI and opportunity drafted.","Product owner approves the problem worth solving",1],
+["0:05","semi","Creator agents","Draft the story with BDD scenarios, then the code change and tests for the new custodian format.","Engineer owns every merge",2],
+["0:09","auto","Test agents","Generate and run 140 tests; flag one flaky test and a security scan finding.","Feedback in minutes, not a review queue",3],
+["0:12","semi","Judge agent","Rubric score 62: a required client-field validation was dropped. Below the gate.","No score, no promotion",2],
+["0:15","gate","Named approver","Fix lands, score 91. Approver signs the same day; evidence pack attached.","Prompt, model, tests and approver logged",4],
+["0:18","auto","Operations agent","Watches the release: transfer rejections fall; no new incidents linked to the change.","Incidents linked to changes",5],
+["0:21","semi","Continuous improvement","The dropped-validation pattern becomes a new judge rule and a golden test for every team.","The next team starts safer",6]];
+var fe=document.getElementById('feed'),ei=0,pt=null,chips=document.querySelectorAll('#steps .chip');
+function addEv(i){var e=EV[i];var d=document.createElement('div');d.className='ev '+e[1];d.innerHTML='<div class="t">'+e[0]+'</div><div class="bx"><div class="ln">'+e[2].toUpperCase()+'</div>'+e[3]+'<div class="bf">'+e[4]+'</div></div>';fe.appendChild(d);fe.scrollTop=fe.scrollHeight;
+document.getElementById('clk').textContent=e[0];document.getElementById('lane').textContent=e[2];
+var sb=document.querySelectorAll('#stem button')[e[5]];if(sb){window._auto=1;sb.click();window._auto=0}
+[].forEach.call(document.querySelectorAll('.jd .row'),function(r){r.classList.toggle('on',+r.getAttribute('data-ev')==i)});}
+function step(){if(ei>=EV.length){fe.innerHTML='';ei=0}addEv(ei++)}
+function playOn(){if(pt)return;pt=setInterval(step,2600);document.getElementById('pp').innerHTML='❚❚ Pause'}
+function playOff(){clearInterval(pt);pt=null;document.getElementById('pp').innerHTML='▶ Play'}
+document.getElementById('pp').onclick=function(){pt?playOff():playOn()};
+document.getElementById('nx').onclick=function(){playOff();step()};
+document.getElementById('rp').onclick=function(){fe.innerHTML='';ei=0;step();playOn()};
+function jump(n){playOff();fe.innerHTML='';for(ei=0;ei<=n;ei++)addEv(ei)}
+[].forEach.call(document.querySelectorAll('.jd .row'),function(r){r.onclick=function(){jump(+r.getAttribute('data-ev'))}});
+step();playOn();
 </script>
 <script>
 (function(){var s=new URLSearchParams(location.search).get('src')||'';
 var base=location.pathname.replace(/\/(index|full)\.html$/,'/').replace(/\/$/,'');
 window.goatcounter={path:function(p){return location.pathname+(s?'?src='+s:'')}};
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[role="tab"],[data-go],[data-contact]');
-if(!t||!window.goatcounter||!window.goatcounter.count)return;
+if(window._auto||!t||!window.goatcounter||!window.goatcounter.count)return;
 var n=t.getAttribute('data-tab')||t.getAttribute('data-go')||(t.textContent||'').trim().slice(0,40);
 window.goatcounter.count({path:base+'/tab/'+n+(s?'?src='+s:''),title:'Tab: '+n,event:true});},true);})();
 </script>
