@@ -1,0 +1,1633 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SEXTANT · AI-native PDLC for LPL Financial</title>
+<meta name="description" content="Model I: one operating model for an AI-native PDLC at LPL. Customer outcomes in, proven releases out. By Sonia Malik.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F5F7; --surface:#FFFFFF; --sunk:#E8EAEE; --fg:#1C1F24; --muted:#555B63; --faint:#7A8089;
+  --line:#D9DCE1; --accent:#0A3D91; --accent-soft:#E3EAF6; --teal:#0F5259; --violet:#5B3E9E; --violet-soft:#F1ECF9;
+  --ok:#2E7D4F; --ok-bg:#E3F2E8; --warn:#8F5E00; --warn-bg:#FBF0D9; --gold:#B8860B; --gold-soft:#FCF3DF;
+  --f-display:"Fraunces", Georgia, serif; --f-body:"Public Sans","Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#111418; --surface:#181C21; --sunk:#20252B; --fg:#E6E8EB; --muted:#A8AEB6; --faint:#7F8690; --line:#2C3239;
+  --accent:#8FB0E6; --accent-soft:#16243A; --teal:#5FB3BA; --violet:#B9A2EA; --violet-soft:#241D33;
+  --ok:#6CCB8F; --ok-bg:#183326; --warn:#E5B24E; --warn-bg:#352A12; --gold:#E5B24E; --gold-soft:#2E2614; color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --bg:#111418; --surface:#181C21; --sunk:#20252B; --fg:#E6E8EB; --muted:#A8AEB6; --faint:#7F8690; --line:#2C3239;
+  --accent:#8FB0E6; --accent-soft:#16243A; --teal:#5FB3BA; --violet:#B9A2EA; --violet-soft:#241D33;
+  --ok:#6CCB8F; --ok-bg:#183326; --warn:#E5B24E; --warn-bg:#352A12; --gold:#E5B24E; --gold-soft:#2E2614; color-scheme:dark; }
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-display);font-weight:500;margin:0;text-wrap:balance}
+p{margin:0}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.top{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.top .in{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:.06em;font-size:.8rem;color:var(--accent);white-space:nowrap}
+.brand small{color:var(--faint);font-weight:500;letter-spacing:0;margin-left:6px}
+nav{display:flex;gap:6px;flex-wrap:wrap;flex:1;justify-content:flex-end}
+nav button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:5px 11px;font-size:.8rem;font-weight:600}
+nav button[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) nav button[aria-current="true"]{color:#0b1220} }
+main{max-width:1120px;margin:0 auto;padding:22px 16px 90px}
+.slide{display:none;animation:fade .25s ease}
+.slide.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.slide{animation:none}}
+.kick{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+.slide h2{font-size:clamp(1.5rem,3.2vw,2.2rem);line-height:1.15;margin-bottom:6px}
+.sub{color:var(--muted);font-size:1.02rem;margin-bottom:18px;max-width:70ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.proof{display:inline-flex;gap:8px;align-items:center;margin-top:14px;font-size:.88rem;color:var(--muted);background:var(--ok-bg);border-radius:8px;padding:8px 12px}
+.proof b{color:var(--ok)}
+/* Value */
+.vp{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:16px;align-items:stretch}
+@media (max-width:880px){.vp{grid-template-columns:1fr}}
+.mi-fig{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;overflow-x:auto}
+.mi-fig svg{display:block;width:100%;min-width:560px;height:auto}
+.mi-fig text{font-family:"Public Sans","Segoe UI",Arial,sans-serif}
+.mi-fig .hit{cursor:pointer}.mi-fig .hit:hover rect.k,.mi-fig .hit.on rect.k{stroke:#C98A1A;stroke-width:3}
+.stats{display:grid;gap:10px;align-content:start}
+.stat{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font-family:var(--f-display);font-size:1.7rem;line-height:1.1;color:var(--accent)}
+.stat span{font-size:.86rem;color:var(--muted)}
+.tip{min-height:64px;font-size:.9rem;color:var(--muted);background:var(--accent-soft);border-radius:10px;padding:10px 12px}
+.tip b{display:block;color:var(--fg);font-size:.92rem}
+/* Scenario */
+.scen{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+@media (max-width:820px){.scen{grid-template-columns:1fr}}
+.big{font-family:var(--f-display);font-size:clamp(1.3rem,2.6vw,1.75rem);line-height:1.25}
+.targets{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.targets div{background:var(--sunk);border-radius:10px;padding:12px;text-align:center}
+.targets b{display:block;font-family:var(--f-display);font-size:1.6rem;color:var(--teal)}
+.targets span{font-size:.8rem;color:var(--muted)}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.person{display:flex;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;flex:none}
+.person .av{color:#fff;font-size:.95rem}.person b{display:block;font-size:.92rem}.person span{font-size:.8rem;color:var(--muted)}
+/* Journey */
+.jrow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;position:relative}
+@media (max-width:760px){.jrow{grid-template-columns:1fr 1fr}}
+.jstep{border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 10px;text-align:left;color:var(--fg)}
+.jstep i{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--sunk);font-size:.78rem;font-weight:700;margin-bottom:6px}
+.jstep b{display:block;font-size:.92rem}
+.jstep span{font-size:.76rem;color:var(--faint)}
+.jstep[aria-pressed="true"]{border-color:var(--teal);background:var(--teal);color:#fff}
+.jstep[aria-pressed="true"] i{background:#fff;color:var(--teal)}.jstep[aria-pressed="true"] span{color:#D6EDEF}
+.down{text-align:center;color:var(--teal);font-size:1.4rem;line-height:1;margin:8px 0}
+.eng{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:760px){.eng{grid-template-columns:1fr 1fr}}
+.eng div{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:12px;min-height:96px}
+.eng small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c);margin-bottom:4px}
+.eng p{font-size:.92rem}
+/* Audit */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:760px){.three{grid-template-columns:1fr}}
+.aud{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+.ico{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;margin:0 auto 10px;font-size:1.5rem}
+.aud h3{font-size:1.15rem;margin-bottom:4px}
+.aud p{font-size:.9rem;color:var(--muted)}
+.evi{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.evi span{font-size:.8rem;border:1px dashed var(--violet);color:var(--violet);border-radius:999px;padding:4px 10px;background:var(--violet-soft)}
+/* Security */
+.sec{display:grid;grid-template-columns:repeat(4,1fr);gap:0;align-items:stretch}
+@media (max-width:760px){.sec{grid-template-columns:1fr 1fr;gap:8px}}
+.sstep{position:relative;padding:16px 14px 16px 22px;color:#fff;min-height:132px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%,14px 50%)}
+.sstep:first-child{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%)}
+@media (max-width:760px){.sstep,.sstep:first-child{clip-path:none;border-radius:10px}}
+.sstep em{font-style:normal;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.sstep b{display:block;font-size:1.05rem;margin:4px 0}
+.sstep span{font-size:.82rem;opacity:.92}
+/* Gates */
+.pipe{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+@media (max-width:760px){.pipe{grid-template-columns:repeat(3,1fr)}}
+.gate{background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:10px 8px;text-align:center;transition:all .3s}
+.gate b{display:block;font-size:.88rem}
+.gate .sc{font-family:var(--f-display);font-size:1.5rem;color:var(--faint)}
+.gate small{display:block;font-size:.72rem;color:var(--faint);min-height:2.2em}
+.gate.pass{border-color:var(--ok);background:var(--ok-bg)}.gate.pass .sc{color:var(--ok)}
+.gate.block{border-color:var(--warn);background:var(--warn-bg)}.gate.block .sc{color:var(--warn)}
+.gate.live{box-shadow:0 0 0 4px var(--accent-soft)}
+.run{margin-top:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700;font-size:.95rem}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .btn{color:#0b1220} }
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.log{font-size:.9rem;color:var(--muted)}
+/* Framework */
+.fw{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:center}
+@media (max-width:820px){.fw{grid-template-columns:1fr}}
+.fw svg{width:100%;height:auto;max-width:520px;display:block;margin:auto}
+.fw svg text{font-family:var(--f-body)}
+.fwl{display:grid;gap:8px}
+.fwl div{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.fwl i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:.8rem}
+.fwl p{font-size:.9rem}
+/* Demo */
+.demo{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.dcard{display:block;text-decoration:none;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;transition:transform .15s,border-color .15s}
+.dcard:hover{transform:translateY(-2px);border-color:var(--accent)}
+.dcard.main{grid-column:span 3;background:var(--accent);color:#fff;border-color:var(--accent);display:flex;justify-content:space-between;align-items:center;gap:12px}
+@media (max-width:760px){.dcard.main{grid-column:auto}}
+.dcard.main b{font-family:var(--f-display);font-size:1.4rem;font-weight:500}
+.dcard b{display:block;font-size:1.02rem;margin-bottom:4px}
+.dcard span{font-size:.86rem;color:var(--muted)}
+.dcard.main span{color:#D9E4F6}
+.close{margin-top:22px;text-align:center;font-family:var(--f-display);font-size:clamp(1.15rem,2.4vw,1.5rem);line-height:1.35;max-width:46ch;margin-inline:auto}
+.foot{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);z-index:5}
+.foot .in{max-width:1120px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:10px}
+.foot .who{font-size:.82rem;color:var(--faint);flex:1}
+.foot button{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:6px 14px;font-weight:600}
+.dots{display:flex;gap:5px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--accent)}
+.note{font-size:.76rem;color:var(--faint);margin-top:10px}
+
+/* Persona */
+.pers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+@media (max-width:760px){.pers{grid-template-columns:1fr}}
+.pc{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center;opacity:.55}
+.pc.on{opacity:1;border:2px solid var(--teal);box-shadow:0 6px 18px rgba(15,82,89,.12)}
+.pc h3{font-size:1.4rem;margin-bottom:6px}.pc p{font-size:.92rem;color:var(--muted)}
+.pc .tag{position:absolute;top:10px;right:10px;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--teal);color:#fff;border-radius:999px;padding:2px 8px}
+.scen1 .big{text-align:center}
+/* Layers */
+.jw{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:900px){.jw{grid-template-columns:1fr}}
+.layers{display:grid;gap:8px;overflow-x:auto}
+.lrow{display:grid;grid-template-columns:120px repeat(5,minmax(96px,1fr));gap:6px;min-width:640px}
+.lh{background:var(--c);color:#fff;border-radius:10px;padding:10px;display:flex;flex-direction:column;justify-content:center}
+.lh b{font-size:.86rem;line-height:1.2}.lh span{font-size:.72rem;opacity:.85}
+.lc{background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:12px 8px;font-size:.86rem;color:var(--fg);min-height:72px;text-align:center}
+.lc.on{border-color:var(--c);background:var(--accent-soft);font-weight:700;box-shadow:inset 0 -4px 0 var(--c)}
+.jside{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px}
+.jside h3{font-size:1.25rem}
+.kv small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.kv p{font-size:.95rem}
+.kv.opp{background:var(--warn-bg);border-radius:8px;padding:8px 10px}.kv.opp small{color:var(--warn)}
+/* Flow */
+.flow{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-bottom:12px}
+@media (max-width:760px){.flow{grid-template-columns:repeat(4,1fr)}}
+.fs{background:var(--surface);border:1.5px solid var(--line);color:var(--fg);padding:10px 4px;text-align:center;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,10px 50%);border-radius:0}
+.fs:first-child{clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%)}
+.fs i{font-style:normal;display:block;font-size:.72rem;color:var(--faint);font-weight:700}
+.fs b{font-size:.88rem}
+.fs.src{background:var(--teal);color:#fff;border-color:var(--teal)}.fs.src i{color:#CFE8EA}
+.fs.done{background:var(--ok-bg)}
+.fs.on{background:var(--accent);color:#fff}.fs.on i{color:#D9E4F6}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .fs.on{color:#0b1220} }
+.art{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;min-height:300px}
+.ah{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start;margin-bottom:12px}
+.ah small{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.ah h3{font-size:1.4rem}
+.roles{display:flex;gap:6px;flex-wrap:wrap}
+.roles span{font-size:.8rem;border-radius:999px;padding:4px 10px}
+.roles .ag{background:var(--violet-soft);color:var(--violet)}.roles .hu{background:var(--ok-bg);color:var(--ok);font-weight:600}
+.hyp{font-size:1.1rem}.hyp b{color:var(--teal);margin-right:6px}
+.kpis{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.kpis span{background:var(--gold-soft);color:var(--warn);border-radius:8px;padding:6px 10px;font-weight:600;font-size:.9rem}
+.fl{margin:0;padding-left:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:640px){.fl{grid-template-columns:1fr}}
+.fl li{background:var(--sunk);border-radius:8px;padding:12px;font-size:1rem}.fl b{color:var(--accent);margin-right:6px}
+.bdd{margin:0;background:#0F1720;color:#D7DEE7;border-radius:10px;padding:14px 16px;font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.86rem;line-height:1.6;overflow-x:auto;white-space:pre}
+.bdd .k{color:#F0B75E;font-weight:600}
+.who{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.who span{font-size:.84rem;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:4px 10px;font-weight:600}
+.dg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:640px){.dg{grid-template-columns:1fr}}
+.dg div{background:var(--sunk);border-radius:10px;padding:14px;min-height:110px}
+.dg small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:4px}
+.dg p{font-size:1rem}.sc2{font-family:var(--f-display);font-size:1.4rem!important;color:var(--ok)}
+.loop{margin-top:12px;font-weight:700;color:var(--gold)}
+
+
+/* Full-height slides */
+.slide.on{display:flex;flex-direction:column;min-height:calc(100vh - 150px)}
+.grow{flex:1 1 auto}
+.vp{align-items:stretch}.vp .mi-fig{display:flex;align-items:center}
+.scen1{display:flex;flex-direction:column;justify-content:center}
+.jw{align-items:stretch}.layers{grid-auto-rows:1fr;height:100%}.lc{height:100%}.lh{height:100%}
+.three{align-items:stretch}.aud{display:flex;flex-direction:column;justify-content:center}
+.sec .sstep{display:flex;flex-direction:column;justify-content:center}
+.pipe{align-items:stretch}.gate{display:flex;flex-direction:column;justify-content:center}
+.dcard{min-height:120px}.dcard.main{min-height:140px}
+/* Phase board */
+.ph{display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr;gap:6px;align-items:stretch;margin-top:14px}
+@media (max-width:900px){.ph{grid-template-columns:1fr}.arr{transform:rotate(90deg)}}
+.arr{display:grid;place-items:center;font-size:1.6rem;color:var(--faint)}
+.phc{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.phh{display:flex;gap:10px;align-items:center}
+.phh i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.phh b{display:block;font-family:var(--f-display);font-weight:600;font-size:1.25rem;line-height:1.1}
+.phh span{font-size:.8rem;color:var(--faint)}
+.pcards{display:flex;flex-direction:column;gap:8px;flex:1}
+.pk{background:var(--sunk);border-radius:9px;padding:10px 12px;flex:1;display:flex;flex-direction:column;justify-content:center}
+.pk small{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.pk p{font-size:.95rem;line-height:1.35}.pk em{font-style:normal;color:var(--ok);font-weight:600}
+.pk.opp{background:var(--warn-bg)}.pk.opp small{color:var(--warn)}
+.bddk pre{margin:4px 0 0;background:#0F1720;color:#D7DEE7;border-radius:7px;padding:8px 10px;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:.76rem;line-height:1.5;white-space:pre-wrap}
+.bddk pre span{color:#F0B75E;font-weight:600}
+.who2{display:flex;gap:5px;flex-wrap:wrap}.who2 span{font-size:.74rem;font-weight:700;background:var(--gold-soft);color:var(--warn);border-radius:999px;padding:3px 9px}
+.pr{display:flex;flex-direction:column;gap:5px}
+.pr span{font-size:.78rem;border-radius:7px;padding:5px 9px}
+.pr .ag{background:var(--violet-soft);color:var(--violet)}.pr .hu{background:var(--ok-bg);color:var(--ok);font-weight:600}
+.loopbar{margin-top:10px;text-align:center;font-weight:700;color:var(--warn);background:var(--gold-soft);border-radius:10px;padding:10px}
+
+.evp{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.evh b{font-family:var(--f-display);font-size:1.2rem;font-weight:600;margin-right:8px}.evh span{font-size:.84rem;color:var(--faint)}
+.evg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:1}
+@media (max-width:760px){.evg{grid-template-columns:1fr 1fr}}
+.evg div{background:var(--ok-bg);border-radius:10px;padding:12px;display:flex;flex-direction:column;justify-content:center}
+.evg i{font-style:normal;color:var(--ok);font-weight:700}.evg b{font-family:var(--f-display);font-size:1.5rem;color:var(--ok);line-height:1.1}.evg span{font-size:.86rem;color:var(--muted)}
+.al{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;text-align:left}.al li{background:var(--sunk);border-radius:8px;padding:10px 12px;font-size:.95rem}.al li::before{content:"\2713  ";color:var(--ok);font-weight:700}
+.evg div{padding:10px 12px}
+.sl{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}.sl li{background:rgba(255,255,255,.14);border-radius:8px;padding:9px 10px;font-size:.92rem}
+/* Swimlane */
+/* Process flow (stage cards, gates, control partners, feedback loop) */
+.pf{margin-top:8px;display:flex;flex-direction:column;gap:8px}
+.pf-legend{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:.76rem;color:var(--muted);align-items:center}
+.pf-legend span{display:inline-flex;align-items:center;gap:5px}.pf-legend i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.pf-legend .pf-hint{margin-left:auto;color:var(--faint)}
+.pf-map{position:relative}
+.pf-ph{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:22px;margin-bottom:6px}
+.pf-ph span{grid-column:var(--g);border-top:3px solid var(--c);padding-top:3px;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c);text-align:center;line-height:1.25}
+.pf-track{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:22px;list-style:none;margin:0;padding:0}
+.pf-track li{position:relative;display:flex}
+.pf-track li:not(:last-child)::after{content:"";position:absolute;right:-17px;top:38px;width:0;height:0;border-left:11px solid var(--faint);border-top:7px solid transparent;border-bottom:7px solid transparent;opacity:.7}
+.pf-n{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;background:var(--surface);border:1.5px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:10px 7px 8px;color:var(--fg);transition:transform .15s,box-shadow .15s,border-color .15s;min-width:0}
+.pf-n:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(16,24,40,.08)}
+.pf-n[aria-selected="true"]{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent),0 8px 20px rgba(16,24,40,.10);transform:translateY(-2px)}
+.pf-ic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,var(--surface));color:var(--c);position:relative}
+.pf-n[aria-selected="true"] .pf-ic{background:var(--c);color:#fff}
+.pf-ic svg,.pf-li svg,.pf-own svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pf-ic em{position:absolute;top:-4px;right:-8px;font-style:normal;font-size:.62rem;font-weight:700;background:var(--surface);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 5px;line-height:1.5}
+.pf-nm{font-weight:700;font-size:.95rem;line-height:1.15}
+.pf-own{display:inline-flex;align-items:center;gap:4px;font-size:.74rem;color:var(--ok);font-weight:600;line-height:1.2}
+.pf-own svg{width:13px;height:13px;flex:none}
+.pf-g{margin-top:auto;display:inline-flex;align-items:center;gap:4px;background:var(--warn-bg);color:var(--warn);border-radius:999px;padding:2px 8px;font-size:.7rem;font-weight:700;line-height:1.3}
+.pf-g::before{content:"";width:7px;height:7px;background:currentColor;transform:rotate(45deg);flex:none}
+.pf-n.audit{background:linear-gradient(var(--surface),color-mix(in srgb,var(--teal) 6%,var(--surface)))}
+.pf-cp{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:22px;margin-top:6px}
+.pf-cpb{grid-column:3/8;position:relative;display:flex;flex-wrap:wrap;gap:5px;align-items:center;justify-content:center;border:1.5px solid var(--teal);background:color-mix(in srgb,var(--teal) 7%,var(--surface));border-radius:10px;padding:6px 8px;font-size:.76rem}
+.pf-cpb::before{content:"";position:absolute;top:-8px;left:calc(50% - 8px);border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:8px solid var(--teal)}
+.pf-cpb b{color:var(--teal);font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;margin-right:4px}
+.pf-cpb span{background:var(--surface);border:1px solid color-mix(in srgb,var(--teal) 40%,var(--line));color:var(--fg);border-radius:999px;padding:1px 9px;font-weight:600}
+.pf-loop{position:relative;height:26px;margin:2px calc(100% / 14) 0;border:2px dashed var(--gold);border-top:0;border-radius:0 0 16px 16px;cursor:pointer}
+.pf-loop::before{content:"";position:absolute;left:-7px;top:-6px;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:9px solid var(--gold)}
+.pf-loop span{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);background:var(--bg);padding:0 10px;font-size:.78rem;font-weight:700;color:var(--gold);white-space:nowrap}
+.pf-loop.on{border-style:solid}.pf-loop.on span{color:var(--fg)}
+.pf-d{display:grid;grid-template-columns:minmax(200px,.9fr) minmax(0,2.6fr);gap:12px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;padding:12px 14px;margin-top:8px}
+.pf-dh{display:flex;flex-direction:column;gap:6px}
+.pf-dh small{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.pf-dh h3{font-size:1.35rem;line-height:1.15}
+.pf-dh p{font-size:.9rem;color:var(--muted)}
+.pf-step{display:flex;gap:6px;margin-top:auto;align-items:center;flex-wrap:wrap}
+.pf-step button{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:4px 10px;font-weight:700;font-size:.82rem}
+.pf-step button.solid{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .pf-step button.solid{color:#0b1220} }
+.pf-step span{font-size:.74rem;color:var(--faint);margin-right:auto}
+.pf-ly{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pf-l{background:var(--b);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.pf-l .pf-li{display:flex;align-items:center;gap:6px;font-size:.68rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--c)}
+.pf-l .pf-li svg{width:16px;height:16px}
+.pf-l p{font-size:.88rem;line-height:1.35}
+.pf-ft{grid-column:2;display:flex;gap:6px 14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.pf-ft b{font-size:.66rem;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin-right:4px}
+.pf-ft .cp{color:var(--teal);font-weight:600}
+.pf-print{display:none}
+@media (max-width:900px){.pf-d{grid-template-columns:1fr}.pf-ft{grid-column:1}.pf-ly{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){
+ .pf-legend .pf-hint{display:none}
+ .pf-ph,.pf-cp{display:none}
+ .pf-track{grid-template-columns:1fr;row-gap:14px}
+ .pf-track li:not(:last-child)::after{right:auto;left:31px;top:auto;bottom:-13px;border-left:7px solid transparent;border-right:7px solid transparent;border-top:9px solid var(--faint);border-bottom:0}
+ .pf-n{flex-direction:row;text-align:left;align-items:center;padding:8px 10px;gap:10px;flex-wrap:wrap}
+ .pf-nb{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+ .pf-g{margin-top:0}
+ .pf-n .pf-cpm{display:flex}
+ .pf-loop{height:auto;margin:4px 0 0;border:2px dashed var(--gold);border-radius:10px;padding:6px 10px}
+ .pf-loop::before{display:none}
+ .pf-loop span{position:static;transform:none;background:none;padding:0;white-space:normal;display:block;text-align:center}
+ .pf-ly{grid-template-columns:1fr}
+}
+.pf-nb{display:contents}
+@media (max-width:760px){.pf-nb{display:flex}}
+.pf-cpm{display:none;flex-wrap:wrap;gap:4px;width:100%}
+.pf-cpm span{font-size:.68rem;border:1px solid var(--teal);color:var(--teal);border-radius:999px;padding:0 7px;font-weight:600}
+@media print{
+ .top,.foot,.jt-run,.pf-step,.pf-legend .pf-hint{display:none!important}
+ body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ main{padding:0;max-width:none}
+ .slide.on{min-height:0}
+ .pf-n,.pf-n:hover,.pf-n[aria-selected="true"]{transform:none;box-shadow:none}
+ .pf-d{display:none}
+ .pf-print{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px;break-before:page;font-size:12px}
+ .pf-print .pf-l p{font-size:.72rem}.pf-print .pf-dh h3{font-size:1rem}.pf-print .pf-ft{font-size:.68rem}.pf-print .pf-l{padding:5px 7px}
+ .pf-print .pf-d{display:grid;grid-template-columns:1fr;align-content:start;margin:0;break-inside:avoid;padding:8px 10px}
+ .pf-print .pf-ly{grid-template-columns:1fr;gap:4px}.pf-print .pf-ft{grid-column:1}.pf-print .pf-dh p{display:none}
+}
+/* Practices */
+.prac{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:10px;margin-top:12px}
+@media (max-width:900px){.prac{grid-template-columns:1fr 1fr}}
+.pt{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.pt i{font-style:normal;font-size:.72rem;font-weight:700;color:var(--faint)}
+.pt b{font-family:var(--f-display);font-weight:600;font-size:1.15rem;line-height:1.15}
+.pt p{font-size:.9rem;color:var(--muted);flex:1}
+.pt span{font-size:.78rem;border-radius:7px;padding:5px 8px}
+.pt .a{background:var(--violet-soft);color:var(--violet)}.pt .g{background:var(--ok-bg);color:var(--ok);font-weight:600}
+@media (max-width:640px){.brand{white-space:normal;font-size:.72rem}.brand small{display:none}}
+.pstrip{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}.pstrip span{background:var(--ok-bg);color:var(--muted);border-radius:8px;padding:6px 10px;font-size:.86rem}.pstrip b{color:var(--ok);font-family:var(--f-display);font-size:1.05rem;margin-right:4px}
+/* Model I v2 */
+.vp2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:980px){.vp2{grid-template-columns:1fr}}
+.vleft{display:grid;gap:8px}.vleft .mi-fig{overflow:visible}.vleft .mi-fig svg{min-width:0}
+.pathbox{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:12px;padding:12px 14px}
+.pathbox h3{font-size:1.15rem;margin-bottom:8px}
+.pt2{width:100%;border-collapse:collapse;font-size:.8rem;line-height:1.3}
+.pt2 th,.pt2 td{text-align:left;vertical-align:top;padding:6px 6px;border-bottom:1px solid var(--line)}
+.pt2 thead th{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-weight:700}
+.pt2 tbody th{font-weight:700;white-space:nowrap;color:var(--accent)}
+.pt2 tbody th i{font-style:normal;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--accent-soft);font-size:.68rem;margin-right:5px}
+.pt2 td:last-child{color:var(--ok);font-weight:600}
+@media (max-width:640px){.pathbox{overflow-x:auto}.pt2{min-width:560px}}
+.same{margin-top:8px;font-size:.86rem;font-weight:600;color:var(--teal)}
+.bas{display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr;gap:6px;align-items:center;margin-top:10px}
+@media (max-width:760px){.bas{grid-template-columns:1fr}.bas>span{transform:rotate(90deg);text-align:center}}
+.bas>span{text-align:center;color:var(--faint);font-size:1.3rem}
+.bas div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;height:100%}
+.bas div:nth-of-type(1){border-left:4px solid var(--warn)}.bas div:nth-of-type(2){border-left:4px solid var(--ok)}.bas div:nth-of-type(3){border-left:4px solid var(--accent)}
+.bas small{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.bas p{font-size:.92rem}
+.score{margin-top:10px;font-size:.92rem;color:var(--muted)}.score b{color:var(--fg)}
+.vstate{margin:12px 0 0;padding:14px 18px;border-left:4px solid var(--teal);background:var(--surface);border-radius:0 10px 10px 0;font-family:var(--f-display);font-size:1.08rem;line-height:1.45}
+/* Story diagram */
+.story{margin-top:6px}
+.bands{display:grid;grid-template-columns:3fr 2fr 1fr;gap:10px;margin-bottom:6px}
+.bands span{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;border-radius:8px;padding:7px 10px}
+.bands .b1{background:var(--teal)}.bands .b2{background:#1F3A5F}.bands .b3{background:#B45309}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:10px;counter-reset:none}
+.steps li{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 12px 12px;display:flex;flex-direction:column;gap:6px}
+.steps li.s1{border-top:5px solid var(--teal)}.steps li.s2{border-top:5px solid #1F3A5F}.steps li.s3{border-top:5px solid #B45309;background:#FDF4E9}
+.steps li:not(:last-child)::after{content:"\2192";position:absolute;right:-12px;top:42%;width:14px;text-align:center;font-weight:700;color:var(--faint);z-index:1}
+.steps i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:.95rem}
+.steps .s1 i{background:var(--teal)}.steps .s2 i{background:#1F3A5F}.steps .s3 i{background:#B45309}
+.steps b{font-family:var(--f-display);font-weight:600;font-size:1.08rem;line-height:1.2}
+.steps p{font-size:.88rem;color:var(--muted);flex:1;line-height:1.4}
+.steps em{font-style:normal;font-size:.74rem;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.05em}
+.loopback{margin-top:10px;text-align:center;font-weight:700;color:var(--warn);background:var(--gold-soft);border:1px dashed var(--gold);border-radius:10px;padding:9px}
+.found{margin-top:8px;background:var(--gold-soft);border-radius:10px;padding:10px 14px;font-size:.9rem;color:var(--muted)}.found b{color:var(--fg)}
+.story + .pathbox{margin-top:14px}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .steps li.s3{background:#2E2214} }
+@media (max-width:900px){.bands{display:none}.steps{grid-template-columns:1fr}.steps li:not(:last-child)::after{content:"\2193";right:auto;left:50%;top:auto;bottom:-14px}}
+/* Landing journey strip */
+.jtop{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:10px;padding:8px 10px;margin:6px 0 2px}
+.jt-l{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.jt-steps{display:flex;gap:6px;flex-wrap:wrap}
+.jt-steps button{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:5px 12px 5px 6px;font-size:.86rem;font-weight:600}
+.jt-steps button i{font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--sunk);display:grid;place-items:center;font-size:.72rem}
+.jt-steps button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}.jt-steps button[aria-pressed="true"] i{background:#fff;color:var(--teal)}
+.jt-info{grid-column:1/-1;display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:.88rem;color:var(--muted)}
+.jt-info b{color:var(--fg);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;margin-right:4px}
+.jt-run{margin-left:auto;border:0;background:var(--accent);color:#fff;border-radius:8px;padding:6px 12px;font-weight:700;font-size:.84rem}
+.jt-run:disabled{opacity:.8}
+@media (max-width:640px){.jtop{grid-template-columns:1fr}.jt-run{margin-left:0}}
+.land h2{font-size:clamp(1.35rem,2.6vw,1.9rem)}.ps-land{margin-top:8px}
+/* Persona row */
+.perrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:2px 0 6px}
+.perrow .pl{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-right:4px}
+.pchip{font-size:.84rem;font-weight:600;border:1.5px solid var(--line);border-radius:999px;padding:4px 11px;color:var(--faint)}
+.pchip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.pscen{font-size:.86rem;color:var(--muted);margin-left:6px}
+/* Controls compact */
+.ctl .aud{padding:14px 16px;text-align:left}.ctl .aud h3{font-size:1.15rem}.ctl .al{margin-top:8px}.ctl .al li{padding:7px 10px;font-size:.88rem}
+.sec-s{margin-top:12px}.sec-s .sstep{min-height:110px!important;padding:14px 16px 14px 26px!important}.sec-s .sstep b{font-size:1.1rem!important;margin:4px 0!important}.sec-s .sstep span{font-size:.86rem!important}
+/* Team model */
+.tm{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:12px;margin-top:12px;align-items:stretch}
+@media (max-width:900px){.tm{grid-template-columns:1fr}}
+.tmcol{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.tmh{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.tmc{border-radius:10px;padding:10px 12px}.tmc small{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.tmc ul{margin:6px 0 0;padding-left:18px;font-size:.9rem}.tmc li{margin:3px 0}
+.tmc.today{background:var(--warn-bg)}.tmc.today small{color:var(--warn)}
+.tmc.pod{background:var(--ok-bg);flex:1}.tmc.pod small{color:var(--ok)}
+.tmarrow{text-align:center;color:var(--faint);font-size:1.2rem;line-height:1}
+.lvl{border-radius:10px;padding:10px 12px;display:grid;gap:2px;flex:1}
+.lvl b{font-size:1rem}.lvl span{font-size:.86rem;color:var(--muted)}.lvl em{font-style:normal;font-size:.78rem;font-weight:600}
+.lvl.l1{background:var(--accent-soft)}.lvl.l1 em{color:var(--accent)}
+.lvl.l2{background:var(--violet-soft)}.lvl.l2 em{color:var(--violet)}
+.lvl.l3{background:var(--gold-soft)}.lvl.l3 em{color:var(--warn)}
+.lvl.l0{background:var(--sunk);border:1.5px dashed var(--faint)}
+.esc{margin:0;padding:0;list-style:none;display:grid;gap:6px;counter-reset:e}
+.esc li{counter-increment:e;background:var(--sunk);border-radius:8px;padding:8px 10px 8px 38px;position:relative;font-size:.9rem}
+.esc li::before{content:counter(e);position:absolute;left:10px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:.72rem;font-weight:700;display:grid;place-items:center}
+.wf{display:flex;flex-direction:column;gap:6px}.wf span{background:var(--ok-bg);color:var(--ok);font-weight:600;border-radius:8px;padding:7px 10px;font-size:.86rem}
+/* Scorecard */
+.sc-top{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
+@media (max-width:900px){.sc-top{grid-template-columns:repeat(2,1fr)}}
+.sc-top div{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:12px 10px;text-align:center}
+.sc-top b{display:block;font-family:var(--f-display);font-size:1.6rem;color:var(--accent);line-height:1.1}.sc-top span{font-size:.8rem;color:var(--muted)}
+.sc-tab{margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 14px;overflow-x:auto}
+.sc-tab table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:560px;height:100%}
+.sc-tab th,.sc-tab td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.sc-tab thead th{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.sc-tab tbody th{color:var(--accent);white-space:nowrap}.sc-tab td:last-child{color:var(--ok);font-weight:600;white-space:nowrap}
+.sc-tab tr:last-child th,.sc-tab tr:last-child td{border-bottom:0}
+/* Roadmap */
+.rm{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+@media (max-width:900px){.rm{grid-template-columns:1fr}}
+.rm>div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 12px;display:flex;flex-direction:column;gap:4px;border-top:5px solid var(--c)}
+.rm .ph1{--c:var(--teal)}.rm .ph2{--c:var(--violet)}.rm .ph3{--c:var(--accent)}.rm .ph4{--c:var(--gold)}.rm .ph5{--c:var(--ok)}
+.rm small{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.rm b{font-family:var(--f-display);font-weight:600;font-size:1.2rem}
+.rm ul{margin:4px 0 0;padding-left:18px;font-size:.88rem;flex:1}.rm li{margin:4px 0}
+.rm em{font-style:normal;font-size:.8rem;font-weight:600;color:var(--ok);background:var(--ok-bg);border-radius:7px;padding:6px 8px}
+.crit{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.crit b{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--fg);margin-right:4px}
+.crit span{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:5px 11px;font-size:.84rem;font-weight:600}
+/* Why */
+.why{display:grid;grid-template-columns:1fr 24px 1fr 24px 1.15fr;gap:6px;align-items:stretch;margin-top:12px}
+@media (max-width:900px){.why{grid-template-columns:1fr}.warrow{transform:rotate(90deg)}}
+.warrow{display:grid;place-items:center;color:var(--faint);font-size:1.4rem}
+.wcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.wcard small{font-size:.74rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--faint)}
+.wcard b{font-family:var(--f-display);font-weight:600;font-size:1.3rem;line-height:1.2}
+.wcard ul{margin:4px 0 0;padding-left:18px;font-size:.95rem}.wcard li{margin:5px 0}
+.wcard.hl{border:2px solid var(--accent);background:var(--accent-soft)}
+.wplus{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.wplus span{background:var(--ok-bg);color:var(--ok);font-weight:600;border-radius:8px;padding:7px 12px;font-size:.88rem}
+.contact{margin-top:12px;font-size:.95rem;color:var(--muted)}.contact a{color:var(--accent);font-weight:600}
+/* Loop + player (from PULSE) */
+.story2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;margin-top:8px}
+@media (max-width:900px){.story2{grid-template-columns:1fr}}
+.loopfig2{margin:0;max-width:560px;justify-self:center;width:100%}
+.loopfig2 svg{width:100%;height:auto;overflow:visible}
+.lp-ring{fill:none;stroke:var(--faint);stroke-width:2;stroke-dasharray:4 6;opacity:.7}
+.lp-dot{fill:var(--teal)}
+.lp-spin{transform-origin:180px 186px;animation:lpspin 14s linear infinite}
+@keyframes lpspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.lp-spin{animation:none}}
+.lp-g{cursor:pointer}
+.lp-node{fill:var(--surface);stroke:var(--teal);stroke-width:2.5}
+.lp-n{font-family:var(--f-body);font-size:10px;font-weight:700;fill:var(--teal)}
+.lp-g.done .lp-node{fill:var(--ok-bg);stroke:var(--ok)}.lp-g.done .lp-n{fill:var(--ok)}
+.lp-g.on .lp-node{fill:var(--teal);stroke:var(--teal)}.lp-g.on .lp-n{fill:#fff}
+.lp-g:hover .lp-node,.lp-g:focus-visible .lp-node{stroke-width:4}
+.lp-t{font-family:var(--f-body);font-weight:700;font-size:14px;fill:var(--fg)}
+.lp-g.on .lp-t{fill:var(--teal)}
+.lp-s{font-family:var(--f-body);font-size:11px;fill:var(--muted)}
+.lp-core{fill:var(--accent-soft)}
+.lp-c1{font-family:var(--f-body);font-size:10px;font-weight:700;letter-spacing:.08em;fill:var(--accent)}
+.lp-c2{font-family:var(--f-display);font-size:21px;fill:var(--accent)}
+.player{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(15,23,32,.08)}
+.pc-h{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;background:#0F5259;color:#fff}
+.pc-h b{font-size:.9rem}.pc-h span{font-size:.72rem;opacity:.85}
+.pc-in{padding:9px 14px;font-size:.88rem;color:var(--muted);border-bottom:1px solid var(--line);background:var(--sunk)}
+.pc-f{list-style:none;margin:0;height:300px;overflow-y:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.pc-m{border-radius:10px;padding:8px 11px;max-width:94%;opacity:.7}
+.pc-m.now{opacity:1;box-shadow:0 0 0 2px var(--teal)}
+.pc-m small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+.pc-m p{font-size:.9rem;line-height:1.4}
+.pc-m.ai{background:var(--accent-soft)}.pc-m.ai small{color:var(--accent)}
+.pc-m.cr{background:var(--violet-soft);align-self:flex-end}.pc-m.cr small{color:var(--violet)}
+.pc-m.jg{background:var(--gold-soft)}.pc-m.jg small{color:var(--warn)}
+.pc-m.hu{background:var(--ok-bg);align-self:flex-end}.pc-m.hu small{color:var(--ok)}
+.pc-b{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:9px 14px;border-top:1px solid var(--line)}
+.pc-k{font-weight:700;font-size:.82rem;color:var(--teal)}
+.pc-bt{display:flex;gap:6px}.pc-r{border:1px solid var(--teal);background:var(--surface);color:var(--teal);border-radius:999px;padding:6px 13px;font-weight:700;font-size:.82rem}
+.pc-r.solid{background:var(--teal);color:#fff}
+.who4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+@media (max-width:760px){.who4{grid-template-columns:1fr 1fr}}
+.who4 span{border-radius:10px;padding:8px 10px;font-size:.84rem;color:var(--muted)}.who4 b{display:block;color:var(--fg)}
+.who4 .w-ai{background:var(--accent-soft)}.who4 .w-cr{background:var(--violet-soft)}.who4 .w-jg{background:var(--gold-soft)}.who4 .w-hu{background:var(--ok-bg)}
+.mi3{margin:6px 0 4px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}.mi3 svg{display:block;width:100%;max-width:1000px;margin:auto;height:auto;font-family:var(--f-body)}
+@media (max-width:640px){.mi3{overflow-x:auto}.mi3 svg{min-width:600px}}
+/* Fill first view on short sections */
+@media (min-width:761px) and (min-height:700px){
+ .jstep{padding:18px 14px}.jstep b{font-size:1.05rem}
+ .eng div{min-height:190px;padding:18px}.eng p{font-size:1.15rem;line-height:1.4}
+ .down{font-size:2rem;margin:14px 0}
+ .sstep{min-height:250px;padding:28px 22px 28px 34px}.sstep b{font-size:1.4rem;margin:10px 0}.sstep span{font-size:1rem}
+ .gate{padding:26px 10px}.gate b{font-size:1.05rem}.gate .sc{font-size:2.6rem;margin:6px 0}.gate small{font-size:.82rem}
+ .aud{padding:30px 20px}.ico{width:72px;height:72px;font-size:2rem}.aud h3{font-size:1.35rem}.aud p{font-size:1rem}
+ .targets b{font-size:2.2rem}.targets div{padding:18px 12px}.person{padding:18px 14px}
+ .proof{margin-top:22px;font-size:.95rem;padding:10px 14px}
+ .fw svg{max-width:600px}
+}
+/* ===== v2 product polish: header, nav, tour, hero, cards ===== */
+:root{--shadow-sm:0 1px 2px rgba(16,24,40,.05);--shadow:0 1px 2px rgba(16,24,40,.04),0 6px 18px rgba(16,24,40,.06);--shadow-lg:0 12px 32px rgba(16,24,40,.12);--r:14px;--ease:cubic-bezier(.2,.7,.2,1)}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--shadow-sm:0 1px 2px rgba(0,0,0,.4);--shadow:0 1px 2px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.35);--shadow-lg:0 12px 32px rgba(0,0,0,.5)} }
+body{background:radial-gradient(1200px 380px at 15% -80px,color-mix(in srgb,var(--accent) 9%,transparent),transparent 70%),radial-gradient(900px 320px at 95% -60px,color-mix(in srgb,var(--teal) 8%,transparent),transparent 70%),var(--bg);background-attachment:fixed}
+/* header */
+.top{background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.top .in{max-width:1240px;padding:8px 20px;flex-wrap:nowrap;gap:18px;min-height:56px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);letter-spacing:0;font-size:inherit;white-space:nowrap;flex:none}
+.logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--teal));box-shadow:0 4px 10px color-mix(in srgb,var(--accent) 30%,transparent)}
+.logo svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.logo svg .f{fill:#fff;stroke:none}
+.bt{display:flex;flex-direction:column;line-height:1.1}
+.bt b{font-family:var(--f-display);font-weight:600;font-size:1.15rem;letter-spacing:.14em;color:var(--fg)}
+.bt small{font-size:.7rem;color:var(--faint);font-weight:600;letter-spacing:.02em;margin:2px 0 0}
+nav{flex:1;justify-content:center;gap:2px;flex-wrap:nowrap}
+.ng{position:relative}
+.ngb{display:inline-flex;align-items:center;gap:5px;border:0;background:none;color:var(--muted);font-weight:600;font-size:.88rem;padding:8px 12px;border-radius:9px;transition:background .15s,color .15s}
+.ngb svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;transition:transform .2s var(--ease)}
+.ngb:hover,.ng:focus-within .ngb,.ng.open .ngb{background:var(--sunk);color:var(--fg)}
+.ng.cur .ngb{color:var(--accent);background:var(--accent-soft)}
+.ng:hover .ngb svg,.ng.open .ngb svg{transform:rotate(180deg)}
+.ngm{position:absolute;left:50%;top:calc(100% + 8px);transform:translate(-50%,6px);min-width:290px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-lg);padding:6px;display:grid;gap:2px;opacity:0;visibility:hidden;transition:opacity .16s,transform .16s var(--ease),visibility .16s;z-index:20}
+.ngm::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+.ng:hover .ngm,.ng:focus-within .ngm,.ng.open .ngm{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.ngm button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:0;background:none;color:var(--fg);border-radius:10px;padding:8px 12px;transition:background .12s}
+.ngm button b{font-size:.9rem}.ngm button span{font-size:.76rem;color:var(--faint);line-height:1.3}
+.ngm button:hover,.ngm button:focus-visible{background:var(--sunk)}
+.ngm button[aria-current="page"]{background:var(--accent-soft)}.ngm button[aria-current="page"] b{color:var(--accent)}
+.hx{display:flex;align-items:center;gap:10px;flex:none}
+.tour{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:3px 4px 3px 12px;box-shadow:var(--shadow-sm)}
+.tk{display:flex;flex-direction:column;line-height:1.05;min-width:76px;max-width:150px;margin-right:2px}
+.tk b{font:600 .82rem/1.1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--accent)}
+.tk span{font-size:.64rem;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr{border:1px solid var(--accent);background:var(--surface);color:var(--accent);border-radius:999px;padding:4px 11px;font-weight:700;font-size:.78rem;white-space:nowrap;transition:background .15s,color .15s,transform .1s}
+.tr:hover{background:var(--accent-soft)}.tr:active{transform:scale(.97)}
+.tr.solid{background:var(--accent);color:#fff}.tr.solid:hover{filter:brightness(1.08)}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .tr.solid,:root:not([data-theme="light"]) .cta{color:#0b1220} }
+.top.touring .tour{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.top.touring #tplay{background:var(--accent-soft)}
+.cta{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 70%,var(--teal)));color:#fff;text-decoration:none;font-weight:700;font-size:.84rem;padding:9px 15px;border-radius:10px;box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 28%,transparent);white-space:nowrap;transition:transform .15s var(--ease),box-shadow .15s}
+.cta:hover{transform:translateY(-1px);box-shadow:0 8px 18px color-mix(in srgb,var(--accent) 32%,transparent)}
+.menu{display:none;width:40px;height:38px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px;flex-direction:column;justify-content:space-between}
+.menu span{display:block;height:2px;background:var(--fg);border-radius:2px}
+.subnav{border-top:1px solid var(--line);background:color-mix(in srgb,var(--surface) 70%,transparent);position:relative}
+.subnav .in{min-height:38px;padding:0 20px;gap:12px}
+.tabs{display:flex;align-items:stretch;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none;align-self:stretch}
+.tabs .sg{display:flex;align-items:center;font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding-right:10px;margin-right:4px;border-right:1px solid var(--line);white-space:nowrap}
+.tabs button{border:0;background:none;color:var(--muted);font-weight:600;font-size:.84rem;padding:0 10px;border-bottom:2px solid transparent;white-space:nowrap;transition:color .15s,border-color .15s}
+.tabs button:hover{color:var(--fg)}
+.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.pos{font-size:.74rem;color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tprog{position:absolute;left:0;right:0;bottom:-1px;height:2px}.tprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--teal));transition:width .4s var(--ease)}
+@media (max-width:1400px){.cta{font-size:0;padding:9px 12px}.cta::before{content:"Book a walkthrough";font-size:.82rem}}
+@media (max-width:1100px){.cta{display:none}.bt small{display:none}}
+@media (max-width:960px){
+ .menu{display:flex}
+ nav{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:var(--shadow-lg);padding:8px 16px 14px;display:none;max-height:calc(100vh - 60px);overflow:auto}
+ .top.open nav{display:flex}
+ .ngb{width:100%;justify-content:space-between;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding:10px 4px 4px;background:none!important}.ngb svg{display:none}
+ .ngm{position:static;transform:none!important;opacity:1;visibility:visible;box-shadow:none;border:0;padding:0;min-width:0;background:none}
+ .ngm::before{display:none}
+ .top.open .cta-m{display:flex}
+}
+@media (max-width:640px){
+ .top .in{padding:8px 12px;gap:8px}.bt small{display:none}.bt b{font-size:1rem}
+ .tk{display:none}.tour{padding:3px}.tr{padding:4px 9px}#tnext{display:none}
+ .subnav .in{padding:0 12px}.pos{display:none}
+}
+/* typography + section rhythm */
+main{padding-top:16px}
+.kick{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 10px;font-size:.68rem;letter-spacing:.09em;margin-bottom:8px}
+.kick::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.slide h2{letter-spacing:-.01em;font-weight:600}
+/* cards: one shadow and radius language */
+.card,.mi3,.pathbox,.jtop,.pf-d,.wcard,.dcard,.mi-fig,.loopfig2,.pcard{box-shadow:var(--shadow)}
+.dcard,.wcard{transition:transform .18s var(--ease),box-shadow .18s}
+.dcard:hover,.wcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.foot{background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.foot button{transition:background .15s,transform .1s}.foot button:hover{background:var(--sunk)}
+#next{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) #next{color:#0b1220} }
+/* Process hero */
+.hero2{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;align-items:center;margin-bottom:6px}
+.h2l{display:flex;flex-direction:column}
+.land .hero2 h2{font-size:clamp(1.5rem,2.5vw,2.05rem);line-height:1.12;margin-bottom:6px}
+.hsub{color:var(--muted);font-size:.95rem;line-height:1.45;max-width:68ch}
+.hero2 .ps-land{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+.hero2 .ps-land span{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--ok);border-radius:10px;padding:7px 10px;font-size:.76rem;line-height:1.3;box-shadow:var(--shadow-sm)}
+.hero2 .ps-land b{display:block;font-size:1.15rem;margin:0 0 1px}
+@media (max-width:900px){.hero2{grid-template-columns:1fr}}
+.land .jtop{margin:4px 0 0;padding:7px 10px}
+.land .pf{margin-top:4px;gap:4px}
+.land .pf-legend{font-size:.72rem}
+.land .pf-n{padding:8px 7px 7px;gap:4px;box-shadow:var(--shadow-sm)}
+.land .pf-ic{width:38px;height:38px}
+.land .pf-track li:not(:last-child)::after{top:30px}
+.land .pf-cp{margin-top:5px}.land .pf-cpb{padding:4px 8px}
+.land .pf-loop{height:20px}
+.land .pf-d{margin-top:12px;padding:10px 12px;grid-template-columns:minmax(180px,.8fr) minmax(0,2.8fr)}
+.land .pf-dh h3{font-size:1.2rem}.land .pf-dh p{font-size:.84rem;line-height:1.35}
+.land .pf-l{padding:7px 9px}.land .pf-l p{font-size:.84rem;line-height:1.3}
+.land .pf-legend{display:none}
+.pf-dt{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.pf-dt .pf-step{margin-top:0;flex-wrap:nowrap;gap:4px}.pf-dt .pf-step span{display:none}
+.pf-dt .pf-step button{padding:2px 8px;font-size:.74rem}
+main{padding-top:10px}
+.land .pf-d{margin-top:8px}.land .pf-loop{height:16px}.land .pf-loop span{bottom:-10px}
+.land .pf-g{white-space:nowrap;padding:2px 7px}
+.land .jtop{gap:4px 10px;padding:6px 10px}
+.land .hero2{margin-bottom:4px}
+@media (max-width:900px){.land .pf-d{grid-template-columns:1fr}.land .pf-ly{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.land .pf-loop{height:auto}.land .pf-loop span{bottom:auto}.land .pf-ly{grid-template-columns:1fr}.land .pf-track li:not(:last-child)::after{top:auto}}
+.tk{width:100px;min-width:0;max-width:none}#tplay{min-width:76px}.top .in{gap:14px}.ngb{padding:8px 10px}
+@media (max-width:640px){.foot .who{display:none}}
+@media print{.land .pf-print .pf-l{padding:5px 7px}.land .pf-print .pf-l p{font-size:.72rem;line-height:1.3}.land .pf-print .pf-dh h3{font-size:1rem}.land .pf-print .pf-dh p{display:none}.land .pf-print .pf-ft{font-size:.68rem}.land .pf-print .pf-d{grid-template-columns:1fr;margin:0;padding:8px 10px}.land .pf-print .pf-ly{grid-template-columns:1fr}.subnav,.hx,.menu{display:none!important}.kick{background:none;padding:0}.top{display:none!important}}
+
+/* ===== v4: wide layout + calm, visual-first journey console ===== */
+main,.top .in,.foot .in,.subnav .in{max-width:1680px;padding-left:clamp(16px,3vw,48px);padding-right:clamp(16px,3vw,48px)}
+.land .hero2{grid-template-columns:minmax(0,1fr) minmax(400px,560px);gap:clamp(20px,3vw,48px);align-items:center;margin-bottom:10px}
+.land .hero2 h2{font-size:clamp(1.55rem,2.4vw,2.6rem);max-width:26ch}
+.hsub{font-size:clamp(.92rem,1vw,1.05rem)}
+.hero2 .h2l .ps-land{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px;max-width:none}
+@media (max-width:1400px){.land .hero2{grid-template-columns:minmax(0,1fr) 440px;gap:24px}.land .hero2 h2{font-size:1.8rem;max-width:none}.hsub{font-size:.9rem}.hero2 .h2l .ps-land{margin-top:10px}.hero2 .h2l .ps-land span{padding:6px 9px}}
+.hnote{font-size:.72rem;color:var(--faint);margin-top:8px}
+.jc{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 40px rgba(16,24,40,.13);overflow:hidden;display:flex;flex-direction:column}
+.jc-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 14px;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 75%,var(--teal)));color:#fff}
+.jc-h b{font-size:.88rem;white-space:nowrap}.jc-h span{font-size:.7rem;opacity:.85;white-space:nowrap}
+.jc-p{display:flex;gap:5px;flex-wrap:wrap;padding:9px 12px 2px}
+.jc-p button{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:3px 10px 3px 6px;font-size:.76rem;font-weight:600;transition:background .15s,color .15s,border-color .15s}
+.jc-p button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.jc-p button:hover{border-color:var(--teal);color:var(--fg)}
+.jc-p button[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.jc-s{display:grid;grid-template-columns:repeat(5,1fr) .7fr;gap:5px;list-style:none;margin:8px 12px 2px;padding:0}
+.jc-s button{width:100%;display:flex;flex-direction:column;gap:3px;border:0;background:none;padding:0;text-align:left;font-size:.62rem;color:var(--faint);line-height:1.15;min-width:0}
+.jc-s i{display:block;height:5px;border-radius:5px;background:var(--sunk);transition:background .4s}
+.jc-s span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jc-s .done i{background:var(--ok)}.jc-s .cur i{background:var(--teal)}.jc-s .cur span{color:var(--fg);font-weight:700}
+.jc-s .sc i{background:repeating-linear-gradient(90deg,var(--sunk) 0 4px,transparent 4px 7px)}.jc-s .sc.cur i,.jc-s .sc.done i{background:var(--ok)}
+.jc-c{padding:10px 12px 8px;min-height:176px;display:flex;flex-direction:column}
+.jc-card{display:flex;flex-direction:column;gap:9px;animation:jcin .45s var(--ease)}
+@keyframes jcin{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.jc-card{animation:none}}
+.jc-top{display:flex;gap:12px;align-items:center}
+.jc-av{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--teal) 14%,var(--surface));color:var(--teal)}
+.jc-av svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.jc-card.end .jc-av{background:var(--ok-bg);color:var(--ok)}
+.jc-tt small{display:block;font-size:.66rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+.jc-tt h4{margin:2px 0 0;font-family:var(--f-display);font-weight:600;font-size:1.22rem;line-height:1.2;color:var(--fg)}
+.jc-ch{display:flex;gap:6px;flex-wrap:wrap}
+.jc-ch span{font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 9px}
+.jc-ch .kpi{background:var(--accent-soft);color:var(--accent)}.jc-ch .jdc{background:var(--violet-soft);color:var(--violet)}
+.jc-bar2{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.jc-bar2 i{display:block;height:24px;border-radius:6px;background:var(--sunk);position:relative;overflow:hidden;transition:background .45s}
+.jc-bar2 i span{position:absolute;inset:0;font-style:normal;font-size:.6rem;font-weight:700;line-height:24px;text-align:center;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
+.jc-bar2 i.on{background:color-mix(in srgb,var(--accent) 20%,var(--surface))}.jc-bar2 i.on span{color:var(--accent)}
+.jc-bar2 i.em.on{background:var(--accent)}.jc-bar2 i.em.on span{color:#fff}
+.jc-det{font-size:.8rem;color:var(--muted)}
+.jc-det summary{cursor:pointer;font-weight:700;font-size:.74rem;color:var(--accent);list-style:none;display:inline-flex;align-items:center;gap:4px}
+.jc-det summary::-webkit-details-marker{display:none}
+.jc-det summary::before{content:"+";display:inline-grid;place-items:center;width:15px;height:15px;border:1px solid currentColor;border-radius:50%;font-size:.7rem;line-height:1}
+.jc-det[open] summary::before{content:"\2212"}
+.jc-det p{margin:5px 0 0;line-height:1.4}.jc-det .jdl{color:var(--violet)}
+.jdm .jdh{font-size:.66rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+.jdm ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.jdm li{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.8rem;border-bottom:1px solid var(--line);padding:3px 0}
+.jdm li b{font-size:.7rem;background:var(--violet-soft);color:var(--violet);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.jc-b{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid var(--line)}
+.jc-bt{display:flex;gap:5px}
+.jc-r{border:1px solid var(--accent);background:var(--surface);color:var(--accent);border-radius:999px;padding:4px 12px;font-weight:700;font-size:.76rem;white-space:nowrap;transition:background .15s}
+.jc-r:hover{background:var(--accent-soft)}.jc-r.solid{background:var(--accent);color:#fff;min-width:92px}
+#jcjd[aria-pressed="true"]{background:var(--violet-soft);border-color:var(--violet);color:var(--violet)}
+.jc.playing .jc-h{background:linear-gradient(135deg,var(--teal),var(--accent))}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .jc-h,:root:not([data-theme="light"]) .jc-r.solid,:root:not([data-theme="light"]) .jc-bar2 i.em.on span,:root:not([data-theme="light"]) .jc-p button[aria-selected="true"]{color:#0b1220} }
+.pf-n.live{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent)}
+.pf-n.live .pf-ic{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+@media (prefers-reduced-motion: reduce){.pf-n.live .pf-ic{animation:none}}
+/* wider stage diagram on big screens */
+@media (min-width:1440px){.land .pf-track,.land .pf-ph,.land .pf-cp{column-gap:30px}.land .pf-track li:not(:last-child)::after{right:-21px}.land .pf-nm{font-size:1.05rem}.land .pf-own{font-size:.8rem}.land .pf-g{font-size:.76rem}.land .pf-ic{width:44px;height:44px}.land .pf-l p{font-size:.9rem}}
+@media (max-width:980px){.land .hero2{grid-template-columns:1fr}.hero2 .h2l .ps-land{max-width:none;grid-template-columns:repeat(4,minmax(0,1fr))}.land .hero2 h2{max-width:none}}
+@media (max-width:640px){.hero2 .h2l .ps-land{grid-template-columns:1fr 1fr}.jc-h span{display:none}.jc-r{padding:4px 9px}.jc-tt h4{font-size:1.08rem}.jc-bar2 i span{font-size:.5rem}}
+.land .pf-cp{align-items:center}
+.pf-lpl{display:none}
+@media (min-width:761px){.land .pf-lpl{display:block;grid-column:1/3;font-size:.72rem;font-weight:700;color:var(--gold);line-height:1.3;padding-right:8px}
+ .land .pf-loop{height:10px;margin-top:0}.land .pf-loop span{display:none}}
+.jc-h{padding:7px 14px}.jc-c{min-height:150px;padding:8px 12px 6px}.jc-card{gap:7px}.jc-b{padding:6px 12px}.jc-p{padding-top:7px}
+.land .hero2{margin-bottom:6px}
+/* v5: balanced hero, no dead gutter */
+.land .hero2{grid-template-columns:minmax(0,1fr) clamp(460px,34vw,600px);gap:32px;align-items:stretch}
+.land .hero2 .h2l{justify-content:center;min-width:0}
+.land .hero2 h2{max-width:none;font-size:clamp(1.7rem,2vw,2.45rem)}
+.land .hero2 .hsub{max-width:none}
+.land .hero2 .h2l .ps-land{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none;width:100%}
+.land .hero2 .jc{height:100%}.land .hero2 .jc-c{flex:1}
+@media (max-width:1400px){.land .hero2{grid-template-columns:minmax(0,1fr) 460px;gap:28px}.land .hero2 h2{font-size:1.75rem}}
+@media (max-width:980px){.land .hero2{grid-template-columns:1fr}.land .hero2 .jc{height:auto}}
+@media (max-width:640px){.land .hero2 .h2l .ps-land{grid-template-columns:1fr 1fr}}
+@media (min-width:1700px) and (min-height:1000px){
+ main{padding-top:22px}.land .hero2{margin-bottom:18px}
+ .land .hero2 h2{font-size:2.75rem}.land .hero2 .hsub{font-size:1.12rem}.hero2 .h2l .ps-land span{padding:12px 14px;font-size:.86rem}.hero2 .h2l .ps-land b{font-size:1.45rem}
+ .jc-c{min-height:200px;padding:14px 16px}.jc-tt h4{font-size:1.45rem}.jc-av{width:56px;height:56px}.jc-bar2 i{height:30px}.jc-bar2 i span{line-height:30px;font-size:.68rem}.jc-ch span{font-size:.8rem}
+ .land .pf-n{padding:16px 10px 12px;gap:7px}.land .pf-ic{width:54px;height:54px}.land .pf-ic svg{width:28px;height:28px}.land .pf-nm{font-size:1.15rem}.land .pf-track li:not(:last-child)::after{top:42px}
+ .land .pf-ph{margin-bottom:10px}.land .pf-cp{margin-top:12px}.land .pf-loop{margin-top:4px}
+ .land .pf-d{margin-top:22px;padding:18px 20px}.land .pf-dh h3{font-size:1.5rem}.land .pf-dh p{font-size:.95rem}.land .pf-l{padding:12px 14px}.land .pf-l p{font-size:.98rem}.land .pf-ft{font-size:.88rem}
+}
+@media print{main{padding:0!important;max-width:none!important}.land .hero2 h2{font-size:1.6rem!important;max-width:none}.jc{display:none!important}.land .hero2{grid-template-columns:1fr}.hero2 .h2l .ps-land{grid-template-columns:repeat(4,1fr);max-width:none}}
+
+/* ===== v6: calm landing: hero, then sections in reading order ===== */
+body.onland .subnav{display:none}
+.hero3{min-height:calc(100vh - 140px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 0 36px;position:relative}
+.h3-eye{font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:5px 14px}
+.h3-t{font-family:var(--f-display);font-weight:600;font-size:clamp(2rem,4.2vw,3.6rem);line-height:1.08;letter-spacing:-.015em;margin:18px 0 0;max-width:20ch}
+.h3-s{color:var(--muted);font-size:clamp(1rem,1.25vw,1.2rem);line-height:1.5;max-width:62ch;margin:16px auto 0}
+.hpath{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px;width:100%;max-width:1080px;counter-reset:hp}
+.hpath li{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.hpath li:not(:last-child)::after{content:"";position:absolute;top:30px;left:calc(50% + 42px);right:calc(-50% + 26px);height:2px;background:linear-gradient(90deg,var(--line),var(--line))}
+.hpath li:not(:last-child)::before{content:"";position:absolute;top:25px;right:calc(-50% + 20px);border-left:9px solid var(--faint);border-top:6px solid transparent;border-bottom:6px solid transparent;opacity:.6}
+.hp-ic{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 13%,var(--surface));color:var(--c);box-shadow:var(--shadow-sm);transition:transform .2s var(--ease)}
+.hpath li:hover .hp-ic{transform:translateY(-3px)}
+.hp-ic svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hpath b{font-size:1.08rem;display:inline-flex;align-items:center;gap:6px;margin-top:4px}
+.hpath b i{font-style:normal;font-size:.68rem;width:18px;height:18px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center}
+.hpath span:not(.hp-ic){font-size:.88rem;color:var(--muted);line-height:1.35;max-width:24ch}
+.hp-note{font-size:.7rem;color:var(--faint);margin-top:10px}
+.hproof3{display:flex;gap:14px;margin-top:22px}
+.hproof3 div{display:flex;align-items:baseline;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 16px;box-shadow:var(--shadow-sm)}
+.hproof3 b{font-family:var(--f-display);font-size:1.5rem;color:var(--ok)}.hproof3 span{font-size:.88rem;color:var(--muted)}
+.hp-foot{font-size:.7rem;color:var(--faint);margin-top:6px}
+.hcta3{display:flex;gap:18px;align-items:center;margin-top:24px;flex-wrap:wrap;justify-content:center}
+.hbtn{border:0;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 70%,var(--teal)));color:#fff;font-weight:700;font-size:1rem;padding:13px 22px;border-radius:12px;box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 30%,transparent);transition:transform .15s var(--ease),box-shadow .15s}
+.hbtn:hover{transform:translateY(-1px);box-shadow:0 12px 26px color-mix(in srgb,var(--accent) 34%,transparent)}
+.hlink{color:var(--accent);font-weight:700;text-decoration:none;font-size:.95rem}.hlink:hover{text-decoration:underline}
+.hscroll{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);text-decoration:none;background:var(--surface);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,4px)}}
+@media (prefers-reduced-motion: reduce){.hscroll{animation:none}}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .hbtn,:root:not([data-theme="light"]) .hpath b i{color:#0b1220} }
+.lsec{padding:44px 0 10px;scroll-margin-top:70px;border-top:1px solid var(--line);margin-top:10px;transition:background .3s}
+.ls-h{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}
+.ls-n{font-family:var(--f-display);font-size:1.1rem;color:var(--accent);border:1.5px solid var(--accent);border-radius:10px;padding:4px 9px;line-height:1.2;margin-top:4px}
+.ls-h h2{font-size:clamp(1.5rem,2.4vw,2.1rem)!important;margin:0 0 4px!important}
+.ls-h p{color:var(--muted);font-size:1rem;max-width:75ch}
+.tour-on{box-shadow:inset 4px 0 0 var(--accent)}
+.hero3.tour-on{box-shadow:none}
+.ppl{max-width:900px;margin:0 auto}
+.ppl .jc{height:auto}.ppl .hnote{text-align:center}
+.ppl .jc-c{min-height:190px;padding:14px 18px}.ppl .jc-tt h4{font-size:1.4rem}.ppl .jc-av{width:56px;height:56px}.ppl .jc-bar2 i{height:30px}.ppl .jc-bar2 i span{line-height:30px;font-size:.68rem}
+.gov3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g3{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.g3 h3{font-size:1.2rem}.g3>p{color:var(--muted);font-size:.92rem}
+.g3-t{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.g3-t li{background:var(--sunk);border-radius:8px;padding:6px 8px;font-size:.76rem;color:var(--muted);line-height:1.25}.g3-t b{display:block;color:var(--fg);font-size:.86rem}
+.g3-c{display:flex;flex-wrap:wrap;gap:5px}.g3-c span{font-size:.78rem;font-weight:600;border:1px solid color-mix(in srgb,var(--teal) 45%,var(--line));color:var(--teal);border-radius:999px;padding:2px 10px}
+.g3-u{margin:0;padding-left:18px;font-size:.88rem;color:var(--muted)}
+.g3-j{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.g3-j li{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.86rem;border-bottom:1px solid var(--line);padding:4px 0}
+.g3-j b{font-size:.74rem;background:var(--violet-soft);color:var(--violet);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.g3-l{margin-top:auto;align-self:flex-start;border:0;background:none;color:var(--accent);font-weight:700;padding:4px 0;font-size:.9rem}
+.g3-l:hover{text-decoration:underline}
+.proof3 .p3s{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.p3s div{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow-sm)}
+.p3s b{display:block;font-family:var(--f-display);font-size:1.8rem;color:var(--ok);line-height:1.1}.p3s span{font-size:.88rem;color:var(--muted)}
+.p3c{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.tfl{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:30;width:min(440px,calc(100vw - 24px));background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-lg);padding:10px 12px;display:grid;gap:7px}
+.tfl[hidden]{display:none}
+.tfl-t{display:flex;justify-content:space-between;gap:8px;font-size:.84rem}.tfl-t span{color:var(--faint);font-variant-numeric:tabular-nums}
+.tfl-p{height:4px;background:var(--sunk);border-radius:4px;overflow:hidden}.tfl-p i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--teal));transition:width .5s var(--ease)}
+.tfl-b{display:flex;gap:6px;justify-content:flex-end}
+.tfl-b button{border:1px solid var(--accent);background:var(--surface);color:var(--accent);border-radius:999px;padding:4px 12px;font-weight:700;font-size:.8rem}
+.tfl-b #tflpause{background:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .tfl-b #tflpause{color:#0b1220} }
+@media (max-width:980px){.gov3{grid-template-columns:1fr}.proof3 .p3s{grid-template-columns:1fr 1fr}.p3c{grid-template-columns:1fr}}
+@media (max-width:760px){.hpath{grid-template-columns:1fr 1fr;gap:22px 14px}.hpath li::after,.hpath li::before{display:none}.hero3{min-height:0;padding-top:16px}.hscroll{display:none}.ls-h{gap:10px}}
+@media (max-width:420px){.hproof3{flex-direction:column;gap:8px}.hproof3 div{justify-content:center}}
+@media print{body.onland .subnav{display:none}.hero3{min-height:0;padding:0 0 6px}.hpath,.hp-note,.hproof3,.hp-foot,.hcta3,.hscroll,.h3-s{display:none!important}.h3-t{font-size:1.5rem;margin-top:6px;max-width:none}
+ #sec-people,#sec-gov,#sec-proof,.tfl{display:none!important}.lsec{padding-top:8px;border:0}.ls-h{margin-bottom:6px}}
+
+/* ===== v7: compact hero band, proposal on the first screen ===== */
+.hero7{min-height:0;display:block;text-align:left;padding:4px 0 10px;border-bottom:1px solid var(--line)}
+.hero7 .hscroll{display:none}
+.h7-r1{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.hero7 .h3-eye{font-size:.66rem;padding:3px 10px;white-space:nowrap}
+.hero7 .h3-t{font-size:clamp(1.5rem,2.3vw,2.05rem);margin:0;max-width:none;line-height:1.15}
+.hero7 .h3-s{font-size:.9rem;margin:4px 0 0;max-width:none;line-height:1.4}
+.h7-r3{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:10px}
+.h7-path{display:flex;align-items:center;gap:8px;flex:1 1 auto;min-width:0}
+.hero7 .hpath{display:flex;gap:6px;margin:0;width:auto;max-width:none}
+.hero7 .hpath li{flex-direction:row;align-items:center;gap:7px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:5px 9px 5px 5px;box-shadow:var(--shadow-sm);cursor:default}
+.hero7 .hpath li::before{display:none}
+.hero7 .hpath li:not(:last-child)::after{content:"\203A";position:absolute;top:50%;left:auto;right:-6px;transform:translate(50%,-50%);height:auto;background:none;color:var(--faint);font-size:.9rem;line-height:1}
+.hero7 .hp-ic{width:28px;height:28px;border-radius:8px;flex:none;box-shadow:none}
+.hero7 .hp-ic svg{width:16px;height:16px}
+.hero7 .hpath li:hover .hp-ic{transform:none}
+.hero7 .hpath li>div{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.hero7 .hpath b{font-size:.8rem;margin:0;gap:4px}
+.hero7 .hpath b i{width:14px;height:14px;font-size:.58rem}
+.hero7 .hpath span:not(.hp-ic){font-size:.68rem;max-width:none;white-space:nowrap}
+.hero7 .hp-note,.hero7 .hp-foot{font-size:.62rem;margin:0;white-space:nowrap;align-self:flex-end}
+.h7-pr{display:flex;align-items:center;gap:6px}
+.hero7 .hproof3{margin:0;gap:6px}
+.hero7 .hproof3 div{padding:4px 10px;border-radius:9px;gap:5px}
+.hero7 .hproof3 b{font-size:1.05rem}.hero7 .hproof3 span{font-size:.72rem}
+.hero7 .hcta3{margin:0 0 0 auto;gap:12px;flex-wrap:nowrap}
+.hero7 .hbtn{font-size:.86rem;padding:8px 14px;border-radius:10px;white-space:nowrap}
+.hero7 .hlink{font-size:.82rem;white-space:nowrap}
+body.onland main{padding-top:10px}
+.hero7+#sec-proposal{border-top:0;margin-top:0;padding-top:10px}
+#sec-proposal .ls-h{align-items:center;margin-bottom:6px;gap:10px}
+#sec-proposal .ls-h>div{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap}
+#sec-proposal .ls-h h2{font-size:1.35rem!important;margin:0!important}
+#sec-proposal .ls-h p{font-size:.84rem;max-width:none}
+#sec-proposal .ls-n{font-size:.85rem;padding:2px 7px;margin:0}
+@media (max-width:1180px){.hero7 .hpath span:not(.hp-ic){display:none}.hero7 .hpath li{padding-right:11px}}
+@media (max-width:1100px){.hero7 .hcta3{margin-left:0}}
+@media (max-width:760px){.hero7 .hpath{display:grid!important;grid-template-columns:1fr 1fr;width:100%!important}.hero7 .hpath li::after{display:none}.h7-path,.h7-pr{flex-direction:column;align-items:flex-start;width:100%}.hero7 .hproof3{flex-direction:row}.hero7 .h3-t{font-size:1.45rem}.hero7 .h3-s{font-size:.86rem}.h7-path{flex-wrap:wrap}.hero7 .hpath{flex-wrap:wrap}.hero7 .hcta3{flex-wrap:wrap}.hero7 .hp-note,.hero7 .hp-foot{align-self:center}}
+@media print{.hero7{border:0}.hero7 .h7-r3{display:none!important}}
+
+/* v7b: Why Sonia for LPL strip */
+.h7-why{display:flex;align-items:center;gap:8px 14px;margin-top:8px;padding:6px 12px;background:color-mix(in srgb,var(--accent) 6%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 22%,var(--line));border-left:3px solid var(--accent);border-radius:10px}
+.h7-wl{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
+.h7-why ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px;flex:1;min-width:0}
+.h7-why li{font-size:.8rem;line-height:1.35;color:var(--fg);display:block;padding-left:12px;text-indent:-12px}.h7-ico{display:inline-block;width:12px;text-indent:0}
+.h7-ico{color:var(--accent);font-size:.55rem}
+.h7-k{font-family:var(--f-display);font-weight:700;color:var(--ok);font-size:.95rem}
+.h7-why small{font-size:.6rem;color:var(--faint)}
+.h7-wm{border:0;background:none;color:var(--accent);font-weight:700;font-size:.8rem;white-space:nowrap;padding:2px 0;cursor:pointer}
+.h7-wm:hover{text-decoration:underline}
+@media (max-width:1600px){.hero7 .hpath span:not(.hp-ic){display:none}.hero7 .hpath li{padding-right:11px}}
+@media (max-width:760px){.h7-why{flex-direction:column;align-items:flex-start;gap:4px}.h7-why ul{flex-direction:column}}
+@media print{.h7-why{break-inside:avoid}}
+@media (max-width:760px){.land .pf-nb{padding-left:8px}}
+@media (max-width:760px){.jc-bar2 i,.ppl .jc-bar2 i{height:30px}.jc-bar2 i span,.ppl .jc-bar2 i span{display:flex;align-items:center;justify-content:center;white-space:normal;line-height:1.05;font-size:.56rem;text-overflow:clip;padding:0 1px}}
+
+/* ===== v8: What I'd add for LPL: security testing + QA to QE ===== */
+.add-eye{display:inline-block;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);background:var(--gold-soft);border-radius:999px;padding:2px 9px;margin-bottom:4px}
+.ill{display:inline-block;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);background:var(--warn-bg);border-radius:6px;padding:2px 7px;vertical-align:middle}
+.sx-flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:sx}
+.sx-flow li{position:relative;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;padding:14px 16px 12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
+.sx-flow li:not(:last-child)::after{content:"\2192";position:absolute;right:-12px;top:30px;transform:translateX(50%);color:var(--faint);font-size:1.1rem;z-index:1}
+.sx-h{display:flex;align-items:center;gap:10px}
+.sx-ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 13%,var(--surface));color:var(--c);flex:none}
+.sx-ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sx-h b{font-size:1rem;line-height:1.2;display:block}.sx-h small{font-size:.7rem;color:var(--faint);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.sx-flow p{margin:0;font-size:.86rem;color:var(--muted);line-height:1.4}
+.sx-in{margin-top:auto;display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:.7rem;color:var(--faint)}
+.sx-in span{font-size:.72rem;font-weight:700;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:1px 9px}
+.sx-log{display:flex;align-items:center;gap:12px;margin-top:12px;background:color-mix(in srgb,var(--teal) 7%,var(--surface));border:1px dashed color-mix(in srgb,var(--teal) 50%,var(--line));border-radius:12px;padding:10px 14px}
+.sx-log .sx-ic{--c:var(--teal);width:32px;height:32px}
+.sx-log p{margin:0;font-size:.88rem;color:var(--fg);line-height:1.4;flex:1}.sx-log p b{color:var(--teal)}
+.sx-log .sx-in{margin:0}
+.sx-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px;margin-top:16px}
+.sx-story{border-left:4px solid var(--warn)}
+.sx-tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sx-tl li{background:var(--sunk);border-radius:10px;padding:8px 10px;font-size:.82rem;color:var(--muted);line-height:1.35}
+.sx-tl li b{display:block;color:var(--fg);font-size:.86rem;margin-bottom:2px}.sx-tl li em{font-style:normal;font-size:.68rem;font-weight:700;color:var(--accent);letter-spacing:.05em;text-transform:uppercase}
+.sx-proof{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.sx-proof div{display:flex;align-items:baseline;gap:8px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:10px;padding:7px 12px;box-shadow:var(--shadow-sm)}
+.sx-proof b{font-family:var(--f-display);font-size:1.25rem;color:var(--ok)}.sx-proof span{font-size:.84rem;color:var(--muted)}.sx-proof small{font-size:.68rem;color:var(--faint)}
+.qx-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:16px;align-items:stretch}
+.qx-ratio{display:flex;flex-direction:column;gap:10px;justify-content:center}
+.qx-bar{display:grid;grid-template-columns:62px 1fr;align-items:center;gap:10px;font-size:.8rem;color:var(--muted)}
+.qx-bar>div{display:flex;gap:3px;flex-wrap:nowrap;align-items:center}
+.qx-bar i{display:block;width:14px;height:22px;border-radius:4px;background:var(--accent)}.qx-bar i.q{background:var(--ok)}.qx-bar i.h{width:7px}
+.qx-bar strong{font-family:var(--f-display);font-size:1.15rem;color:var(--fg);margin-left:8px;white-space:nowrap}
+.qx-co{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.qx-co .g3 h3{font-size:1rem;display:flex;align-items:center;gap:8px}
+.qx-co ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.qx-co li{display:flex;gap:8px;align-items:baseline;font-size:.86rem;color:var(--muted);line-height:1.35}
+.qx-co li b{font-family:var(--f-display);color:var(--ok);font-size:1.02rem;white-space:nowrap;min-width:5.6em}
+.qx-ch{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.qx-ch li{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow-sm)}
+.qx-ch li b{display:block;font-size:.92rem;margin-bottom:2px}.qx-ch li span{font-size:.8rem;color:var(--muted);line-height:1.35}
+.qx-plan{margin-top:16px}
+.h7-wb{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.h7-wb .h7-wm{font-size:.76rem;padding:1px 0;text-decoration:none}.h7-wb a.h7-wm:hover{text-decoration:underline}
+@media (max-width:1100px){.sx-flow{grid-template-columns:1fr 1fr}.sx-flow li:nth-child(2)::after{display:none}.qx-ch{grid-template-columns:1fr 1fr}}
+@media (max-width:980px){.sx-two,.qx-top{grid-template-columns:1fr}}
+@media (max-width:760px){.sx-flow,.qx-co,.qx-ch,.sx-tl{grid-template-columns:1fr}.sx-flow li::after{display:none}.sx-log{flex-wrap:wrap}.h7-wb{flex-direction:row;gap:14px}.qx-bar{grid-template-columns:54px 1fr}.qx-bar i{width:11px}.qx-bar i.h{width:6px}}
+
+.jx{margin:14px 0 6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow-sm)}
+.jx-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.78rem;color:var(--muted);margin-bottom:10px}.jx-legend i{font-style:normal;margin-right:5px;color:var(--accent)}.jx-ill{margin-left:auto;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.68rem}
+.jx-flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) 28px;gap:6px;align-items:stretch}
+.jx-st{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 6px;border:1px solid var(--line);border-radius:10px;background:transparent;cursor:pointer;font:inherit;color:inherit;text-align:center}
+.jx-st b{font-size:.8rem;line-height:1.2}.jx-ic{font-size:1.05rem;color:var(--accent)}
+.jx-human .jx-ic{color:var(--violet)}.jx-legend i svg{vertical-align:-1px}.jx-legend .jx-a{color:var(--teal)}.jx-auto .jx-ic{color:var(--teal)}
+.jx-st:hover{border-color:var(--accent)}.jx-st[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 25%,transparent)}
+.jx-loop{align-self:center;text-align:center;font-size:1.3rem;color:var(--accent)}
+.jx-det{margin:10px 0 4px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:.82rem}.jx-det div{border-left:3px solid var(--accent);padding:2px 0 2px 9px}.jx-det b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.jx-row{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:.76rem}.jx-row b{margin-right:6px}.jx-row span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin:2px 3px 2px 0}
+.jx-props{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}.jx-props div{background:color-mix(in srgb,var(--accent) 7%,transparent);border-radius:10px;padding:8px 10px}.jx-props b{display:block;font-size:.86rem}.jx-props .jx-lead{background:color-mix(in srgb,var(--violet) 9%,transparent)}.jx-props span{font-size:.76rem;color:var(--muted);line-height:1.35}
+@media (max-width:1100px){.jx-props{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.jx-flow{grid-template-columns:repeat(4,minmax(0,1fr))}.jx-loop{display:none}.jx-det,.jx-props{grid-template-columns:1fr}}
+
+.mi-wrap{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:14px;margin:12px 0 4px;align-items:start}
+.mi{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 210px minmax(0,1fr) 118px;grid-template-areas:"top top top loop" "l stem r loop" "bot bot bot loop" "found found found loop";gap:0 0;column-gap:0;align-content:start}
+.mi-bar{border-radius:10px;padding:9px 14px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:.8rem;position:relative;z-index:1}
+.mi-bar b{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+.mi-top{grid-area:top;background:color-mix(in srgb,var(--accent) 16%,var(--surface));border:2px solid color-mix(in srgb,var(--accent) 55%,transparent)}
+.mi-bot{grid-area:bot;background:color-mix(in srgb,var(--accent) 16%,var(--surface));border:2px solid color-mix(in srgb,var(--accent) 55%,transparent)}
+.mi-stem{grid-area:stem;background:color-mix(in srgb,var(--accent) 16%,var(--surface));border-left:2px solid color-mix(in srgb,var(--accent) 55%,transparent);border-right:2px solid color-mix(in srgb,var(--accent) 55%,transparent);margin:-2px 0;padding:8px 10px}
+.mi-stem .jx-flow{display:flex;flex-direction:column;gap:4px}
+.mi-stem .jx-st{flex-direction:row;justify-content:flex-start;gap:8px;padding:4px 8px;background:var(--surface);border-radius:8px;text-align:left}
+.mi-stem .jx-st b{font-size:.78rem}.mi-stem .jx-ic svg{width:15px;height:15px}.mi-stem .jx-ic{font-size:.9rem;line-height:1}
+.mi-side{padding:10px 14px;display:flex;flex-direction:column;justify-content:center}
+.mi-l{grid-area:l;align-items:flex-end;text-align:right}.mi-l .jx-legend{flex-direction:column;align-items:flex-end;gap:5px;margin:0}.mi-l .jx-ill{margin:4px 0 0}
+.mi-hint{margin:8px 0 0;font-size:.74rem;color:var(--muted)}
+.mi-r{grid-area:r}.mi-r .jx-det{grid-template-columns:1fr;gap:8px;margin:0}
+.mi-found{grid-area:found;margin:6px 0 0;border:1px dashed var(--line);border-radius:10px;padding:6px 14px;font-size:.76rem;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}.mi-found b{font-size:.74rem;text-transform:uppercase;letter-spacing:.05em}
+.mi-loop{grid-area:loop;margin-left:12px;position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:1px solid color-mix(in srgb,var(--ok) 45%,transparent);background:color-mix(in srgb,var(--ok) 10%,var(--surface));border-radius:12px;padding:8px;font-size:.76rem;gap:4px}
+.mi-loop::before{content:"\2192";position:absolute;left:-14px;top:50%;transform:translateY(-50%);color:var(--ok);font-weight:700}.mi-loop b{font-size:.82rem}.mi-loop i{font-style:normal;color:var(--ok);font-weight:700}
+@media (max-width:1000px){.mi-wrap{grid-template-columns:1fr}.mi{grid-template-columns:1fr 200px 1fr;grid-template-areas:"top top top" "l stem r" "bot bot bot" "found found found" "loop loop loop"}.mi-loop{margin:6px 0 0}.mi-loop::before{display:none}}
+@media (max-width:640px){.mi{grid-template-columns:1fr;grid-template-areas:"top" "stem" "r" "bot" "found" "loop"}.mi-l{display:none}.mi-stem{margin:-2px 22%}.mi-proof{display:grid;grid-template-columns:1fr 1fr}}
+.mi-left .jx-row{margin-top:12px}.mi-proof{display:flex;flex-direction:column;gap:6px}.mi-proof div{background:color-mix(in srgb,var(--accent) 7%,transparent);border-radius:10px;padding:7px 10px}.mi-proof .jx-lead{background:color-mix(in srgb,var(--violet) 9%,transparent)}.mi-proof b{display:block;font-size:.84rem}.mi-proof span{font-size:.74rem;color:var(--muted);line-height:1.3}
+@media print{#sec-security,#sec-qe{display:none!important}}
+</style>
+</head>
+<body>
+<header class="top" id="top"><div class="in">
+  <a class="brand" href="#process" id="brand" aria-label="SEXTANT, back to the start"><span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 23a12 12 0 0 1 20 0"/><path d="M16 7L8.5 23M16 7l7.5 16"/><circle cx="16" cy="7" r="2.4" class="f"/><path d="M10 27h12"/></svg></span><span class="bt"><b>SEXTANT</b><small>AI-native PDLC &middot; for LPL Financial</small></span></a>
+  <nav id="nav" aria-label="Sections"></nav>
+  <div class="hx">
+    <a class="cta" href="https://www.linkedin.com/in/sonia-malik-b059705" target="_blank" rel="noopener">Book a 15-min walkthrough</a>
+    <button type="button" class="menu" id="menubtn" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</div>
+<div class="subnav"><div class="in"><div class="tabs" id="subtabs" role="tablist" aria-label="Pages in this section"></div><span class="pos" id="pos"></span></div><div class="tprog"><i id="tprog"></i></div></div>
+</header>
+
+<main>
+<section class="slide land" data-name="Process">
+  <div class="hero3 hero7" id="hero">
+    <div class="h7-r1"><span class="h3-eye">A proposal for LPL Financial &middot; Head of Development Practices &amp; AI PDLC</span><h1 class="h3-t">Customer-centric by design. Powered by great developer experience.</h1></div>
+    <p class="h3-s">My operating model for transformation: advisor and investor journeys set the direction, engineering excellence and a strong developer experience make delivery fast and safe, and agents with human approval run every stage. Proven at S&amp;P Global with 350+ engineers.</p>
+    <div class="mi-wrap">
+      <div class="mi-left"><div class="mi" aria-label="Operating model in an I shape: customer centricity on top, delivery stages in the stem, engineering excellence below">
+        <div class="mi-bar mi-top"><b>Customer centricity</b><span>Advisor and investor journeys, intent and KPIs come before requirements</span></div>
+        <div class="mi-side mi-l"><div class="jx-legend"><span><i class="jx-a"><svg viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="currentColor"/></svg></i>Autonomous agent</span><span><i><svg viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></i>Semi-autonomous, human approves</span><span><i>&#9995;</i>Human-in-the-loop gate</span><span class="jx-ill">Illustrative</span></div><p class="mi-hint">Click a stage in the stem &rarr;</p></div>
+        <div class="mi-stem"><ol class="jx-flow"><li><button type="button" class="jx-st jx-semi" data-i="0" aria-pressed="true"><span class="jx-ic" title="Semi-autonomous, human approves"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></span><b>Discovery</b></button></li><li><button type="button" class="jx-st jx-semi" data-i="1" aria-pressed="false"><span class="jx-ic" title="Semi-autonomous, human approves"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></span><b>Design</b></button></li><li><button type="button" class="jx-st jx-semi" data-i="2" aria-pressed="false"><span class="jx-ic" title="Semi-autonomous, human approves"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></span><b>Development</b></button></li><li><button type="button" class="jx-st jx-auto" data-i="3" aria-pressed="false"><span class="jx-ic" title="Autonomous agent"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="currentColor"/></svg></span><b>Testing</b></button></li><li><button type="button" class="jx-st jx-human" data-i="4" aria-pressed="false"><span class="jx-ic" title="Human-in-the-loop gate">&#9995;</span><b>Deployment</b></button></li><li><button type="button" class="jx-st jx-auto" data-i="5" aria-pressed="false"><span class="jx-ic" title="Autonomous agent"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="currentColor"/></svg></span><b>Operations</b></button></li><li><button type="button" class="jx-st jx-semi" data-i="6" aria-pressed="false"><span class="jx-ic" title="Semi-autonomous, human approves"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></span><b>Continuous improvement</b></button></li></ol></div>
+        <div class="mi-side mi-r"><div class="jx-det" id="jxdet" aria-live="polite"></div></div>
+        <div class="mi-bar mi-bot"><b>Engineering excellence</b><span>Shared platforms, practices and quality gates: no score, no promotion</span></div>
+        <div class="mi-found"><b>Developer experience foundation</b><span>Happy engineers: skills and talent, AI tools, test environments, test data, engagement</span></div>
+        <div class="mi-loop"><b>Production</b><span>Incidents &middot; NPS &middot; CSAT</span><i>&#8634; feed both bars</i></div>
+      </div>
+      <div class="jx-row"><div class="jx-int"><b>Integrates</b><span>People</span><span>Process</span><span>Platforms</span><span>AI</span></div><div class="jx-par"><b>Built with</b><span>Engineering</span><span>Product</span><span>Architecture</span><span>Data &amp; AI</span><span>Security</span><span>Risk</span><span>Legal</span><span>Compliance</span><span>Business</span></div></div></div>
+      <div class="mi-proof">
+        <div><b>Observable</b><span>16-metric health index across every team</span></div>
+        <div><b>Auditable</b><span>Every AI step traceable; sign-off 3 days &rarr; same day</span></div>
+        <div><b>Continuously improving</b><span>Approval gaps tune agents; defects &minus;20% in 6 months</span></div>
+        <div class="jx-lead"><b>Reimagined practices</b><span>350+ engineers on governed AI in 13 months</span></div>
+        <div class="jx-lead"><b>Empowered teams</b><span>17 promotions; engagement 85% &rarr; 95%</span></div>
+      </div>
+    </div>
+    <div class="h7-why" aria-label="Why Sonia for LPL"><b class="h7-wl">Why Sonia for LPL</b><ul>
+      <li><span class="h7-ico" aria-hidden="true">&#9670;</span>Reported to the CTO at Prudential, DoubleVerify and S&amp;P Global</li>
+      <li><span class="h7-ico" aria-hidden="true">&#9670;</span>Chaired S&amp;P Global&rsquo;s AI Governance Committee with the CISO, Risk, Compliance and Legal</li>
+      <li><span class="h7-ico" aria-hidden="true">&#9670;</span><span class="h7-k">350+</span> engineers on governed AI in 13 months &middot; <span class="h7-k">&minus;20%</span> production defects &middot; <span class="h7-k">2&times;</span> release cadence <small>S&amp;P Global actuals</small></li>
+    </ul><div class="h7-wb"><button type="button" class="h7-wm" data-slide="Why Sonia">Why Sonia &rarr;</button><a class="h7-wm" href="#security" data-sec="sec-security">+ Security &amp; QE &rarr;</a></div></div>
+    <div class="h7-r3">
+      <div class="h7-path"><ol class="hpath" aria-label="How I would start: listen, learn, propose, prove"><li style="--c:var(--teal)" title="Listen: First 30 days: teams, advisors, Risk &amp; Compliance"><span class="hp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 3-2 4-3 5.5s-1 3.5-3.5 3.5"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-1.5 2-1.5 3"/></svg></span><div><b><i>1</i>Listen</b><span>30 days with teams, advisors, Risk</span></div></li><li style="--c:var(--accent)" title="Learn: Baseline cycle time, quality, developer experience"><span class="hp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/><path d="M8 12l2-2 1.5 1.5L14 9"/></svg></span><div><b><i>2</i>Learn</b><span>Baseline cycle time, quality, DevEx</span></div></li><li style="--c:var(--violet)" title="Propose: Target-state PDLC, stage gates, team model"><span class="hp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h4"/></svg></span><div><b><i>3</i>Propose</b><span>Target PDLC, gates, team model</span></div></li><li style="--c:var(--ok)" title="Prove: Pilot one team, then scale in waves"><span class="hp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></span><div><b><i>4</i>Prove</b><span>Pilot one team, scale in waves</span></div></li></ol><span class="hp-note">Illustrative plan</span></div>
+      <div class="hcta3"><button type="button" class="hbtn" id="tourbtn">&#9654; See the proposal in 60 seconds</button><a class="hlink" href="https://www.linkedin.com/in/sonia-malik-b059705" target="_blank" rel="noopener">Book a 15-min walkthrough &rarr;</a></div>
+    </div>
+    <a class="hscroll" href="#sec-proposal" data-sec="sec-proposal" aria-label="Scroll to the proposal">&#8595;</a>
+  </div>
+
+  <section class="lsec" id="sec-proposal" aria-labelledby="sp-h">
+    <div class="ls-h"><span class="ls-n">01</span><div><h2 id="sp-h">The proposal</h2><p>Seven stages every team follows: people decide, agents assist, evidence proves. Click a stage to open it.</p></div></div>
+  <div class="pf" id="pf">
+    <div class="pf-legend" aria-hidden="true"><span style="--c:var(--ok)"><i></i>Owner decides</span><span style="--c:var(--violet)"><i></i>Agents assist</span><span style="--c:var(--gold)"><i></i>Evidence produced</span><span style="--c:var(--warn)"><i></i>Exit gate</span><span style="--c:var(--teal)"><i></i>Control partners</span><span class="pf-hint">Click a stage, or press &#9654; Play in the header</span></div>
+    <div class="pf-map">
+      <div class="pf-ph" aria-hidden="true"><span style="--g:1/2;--c:var(--teal)">Customer</span><span style="--g:2/5;--c:var(--accent)">Engineering excellence</span><span style="--g:5/7;--c:var(--warn)">Evidence &amp; controls</span><span style="--g:7/8;--c:var(--ok)">Outcomes</span></div>
+      <ol class="pf-track" id="pftrack" role="tablist" aria-label="The seven PDLC stages"></ol>
+      <div class="pf-cp" aria-hidden="true"><div class="pf-lpl">&#8634; Measure feeds Intake: outcomes re-rank the backlog</div><div class="pf-cpb"><b>Control partners at the audit gate</b><span>Risk</span><span>Legal</span><span>Compliance</span><span>Privacy</span><span>Model Risk</span></div></div>
+      <div class="pf-loop" id="pfloop" role="button" tabindex="0" aria-label="Feedback loop from Measure back to Intake"><span>&#8634; Measure feeds Intake: outcomes re-rank the backlog, approval reasons tune agents and rubrics</span></div>
+    </div>
+    <div id="pfdetail" aria-live="polite"></div>
+  </div>
+  </section>
+
+  <section class="lsec" id="sec-people" aria-labelledby="pe-h">
+    <div class="ls-h"><span class="ls-n">02</span><div><h2 id="pe-h">See it through LPL&rsquo;s people</h2><p>Pick a persona and press Play. Each journey step is an opportunity to improve, delivered through the seven stages and mapped to the role.</p></div></div>
+    <div class="ppl">
+    <div class="jc" id="jc" aria-label="Sample: an LPL persona journey through the seven-stage PDLC">
+      <div class="jc-h"><b>Journey console &middot; LPL personas</b><span>Sample &middot; illustrative</span></div>
+      <div class="jc-p" id="jcp" role="tablist" aria-label="Choose a persona"></div>
+      <ol class="jc-s" id="jcs"></ol>
+      <div class="jc-c" id="jcc" aria-live="polite"></div>
+      <div class="jc-b">
+        <div class="jc-bt"><button type="button" class="jc-r" id="jcback" aria-label="Previous step">&lsaquo; Back</button><button type="button" class="jc-r solid" id="jcplay">&#9654; Play</button><button type="button" class="jc-r" id="jcnext" aria-label="Next step">Next &rsaquo;</button></div>
+        <button type="button" class="jc-r" id="jcjd" aria-pressed="false">JD map</button>
+      </div>
+    </div>
+      <p class="hnote">Personas and journeys are illustrative.</p>
+    </div>
+  </section>
+
+  <section class="lsec" id="sec-gov" aria-labelledby="go-h">
+    <div class="ls-h"><span class="ls-n">03</span><div><h2 id="go-h">Governance built in</h2><p>Controls run in the path, so evidence is a by-product, not a late review.</p></div></div>
+    <div class="gov3">
+      <div class="g3"><h3>Quality gates</h3><p>No score, no promotion. Threshold 80 at every tier.</p>
+        <ol class="g3-t"><li><b>Dev</b>unit + SAST</li><li><b>SI</b>contracts</li><li><b>QA</b>DAST + regression</li><li><b>UAT</b>business sign-off</li><li><b>Pre-prod</b>load + resiliency</li><li><b>Prod</b>human approves</li></ol>
+        <button type="button" class="g3-l" data-slide="Gates">Open the gates &rarr;</button></div>
+      <div class="g3"><h3>Controls with LPL&rsquo;s partners</h3><p>Every AI step traceable: model, data, reviewer.</p>
+        <div class="g3-c"><span>Risk</span><span>Legal</span><span>Compliance</span><span>Privacy</span><span>Model Risk</span><span>Security</span></div>
+        <ul class="g3-u"><li>Evidence pack generated per release</li><li>Policy checks before promotion</li><li>Approvals and overrides logged</li></ul>
+        <button type="button" class="g3-l" data-slide="Controls">Open the controls &rarr;</button></div>
+      <div class="g3"><h3>How this maps to the JD</h3><p>LPL R-054699, in the role&rsquo;s own words.</p>
+        <ul class="g3-j"><li><span>Intake</span><b>Stage gates &amp; decision rights</b></li><li><span>Design + Build</span><b>Agent roles &amp; collaboration</b></li><li><span>Test + Audit</span><b>Embed controls</b></li><li><span>Release</span><b>Platform &amp; toolchain</b></li><li><span>Measure</span><b>Outcome-based measures</b></li><li><span>Scale</span><b>Workforce evolution</b></li></ul></div>
+    </div>
+  </section>
+
+
+  <section class="lsec" id="sec-security" aria-labelledby="sx-h">
+    <div class="ls-h"><span class="ls-n">04</span><div><span class="add-eye">What I&rsquo;d add for LPL</span><h2 id="sx-h">Security testing built in</h2><p>As agents write more of the code, security testing has to run in the path, not after it. My 4-stage framework plugs into the same seven stages, so findings land in the evidence pack, not a late review.</p></div></div>
+    <ol class="sx-flow" aria-label="Four-stage security testing framework">
+      <li style="--c:var(--accent)"><div class="sx-h"><span class="sx-ic"><svg viewBox="0 0 24 24"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/><path d="M13.5 4l-3 16"/></svg></span><div><small>Stage 1</small><b>SAST</b></div></div><p>Static code analysis on every commit, AI-assisted code included.</p><div class="sx-in">Runs in <span>Build</span></div></li>
+      <li style="--c:var(--violet)"><div class="sx-h"><span class="sx-ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span><div><small>Stage 2</small><b>DAST</b></div></div><p>Runtime testing with positive and negative inputs, so what passes on paper is proven running.</p><div class="sx-in">Runs in <span>Test</span></div></li>
+      <li style="--c:var(--warn)"><div class="sx-h"><span class="sx-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span><div><small>Stage 3</small><b>Network penetration testing</b></div></div><p>Tied to each major release: revisit results, run impact analysis on the changed code, then retest or get CISO re-certification.</p><div class="sx-in">Runs in <span>Test</span><span>Release</span></div></li>
+      <li style="--c:var(--teal)"><div class="sx-h"><span class="sx-ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><small>Stage 4</small><b>Ethical hacking</b></div></div><p>Change agents from the security team take on ethical-hacker responsibilities and probe like an attacker would.</p><div class="sx-in">Runs in <span>Test</span>ongoing</div></li>
+    </ol>
+    <div class="sx-log"><span class="sx-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 10h7M9 14h4"/><path d="M15 17l4 4"/></svg></span><p><b>Always on: log scrubbing.</b> Logs held details that were being exposed to AI models, so log scrubbing became a permanent pipeline check.</p><div class="sx-in">Evidence in <span>Audit evidence</span></div></div>
+    <div class="sx-two">
+      <div class="g3 sx-story"><h3>Why it exists: one release I stopped</h3><p>At S&amp;P Global, SAST was clean and go-live had been approved on SAST results alone. In my own testing with negative inputs, an error message exposed the server directory structure at runtime. The code was part legacy and part AI-generated. I stopped the release, ran full DAST, and we went live 2 days late, safely. Then I turned it into a reusable framework.</p></div>
+      <div class="g3"><h3>A 90-day security-gate rollout for LPL <span class="ill">Illustrative plan</span></h3>
+        <ol class="sx-tl"><li><em>Days 1&ndash;30 &middot; Listen</em><b>Map today&rsquo;s security testing</b>With Information Security and the CISO&rsquo;s team: what runs, where, and what each release is approved on.</li><li><em>Days 31&ndash;60 &middot; Pilot</em><b>Gates on one product team</b>SAST and DAST as gates, log scrubbing as a check, and pen-test re-checks tied to its next major release.</li><li><em>Days 61&ndash;90 &middot; Scale</em><b>Shared templates, in waves</b>A shared repository and templates, security change agents in each wave, results in every evidence pack.</li></ol></div>
+    </div>
+    <div class="sx-proof" aria-label="Proof"><div><b>100+</b><span>scrum teams adopted it in S&amp;P Ratings</span></div><div><b>Next</b><span>picked up by S&amp;P Dow Jones Indices</span></div><div><b>&minus;30%</b><span>security vulnerabilities</span><small>Audible</small></div><div><span>Built on security champion training at Audible and Prudential experience</span></div></div>
+  </section>
+
+  <section class="lsec" id="sec-qe" aria-labelledby="qx-h">
+    <div class="ls-h"><span class="ls-n">05</span><div><span class="add-eye">What I&rsquo;d add for LPL</span><h2 id="qx-h">From QA to QE</h2><p>Quality engineered in from the start, not checked at the end, with people brought along, not left behind.</p></div></div>
+    <div class="qx-top">
+      <div class="g3 qx-ratio"><h3>Dev:QE ratio at S&amp;P Global</h3>
+        <div class="qx-bar" aria-label="Before: 2.5 developers per QE engineer"><span>Before</span><div><i></i><i></i><i class="h"></i><i class="q"></i><strong>2.5 : 1</strong></div></div>
+        <div class="qx-bar" aria-label="After: 4 developers per QE engineer"><span>After</span><div><i></i><i></i><i></i><i></i><i class="q"></i><strong>4 : 1</strong></div></div>
+        <p class="hnote" style="margin:0">Blue: developers &middot; green: QE engineer.</p></div>
+      <div class="qx-co">
+        <div class="g3"><h3><span class="sx-ic" style="--c:var(--accent);width:28px;height:28px"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>S&amp;P Global</h3><ul><li><b>2.5:1 &rarr; 4:1</b>Dev:QE ratio</li><li><b>32+</b>engineer platform team building shared frameworks and tools</li><li><b>8&ndash;10</b>tools consolidated</li></ul></div>
+        <div class="g3"><h3><span class="sx-ic" style="--c:var(--teal);width:28px;height:28px"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2A5 5 0 0 1 21 19"/></svg></span>Prudential</h3><ul><li><b>&minus;50%</b>QA cost</li><li><b>&minus;30%</b>testing time in 9 months</li><li><b>50+</b>reskilled into automation, of 150+ mainframe engineers taken in</li><li><b>40+</b>Customer Office QE, scaled for 10 scrum teams</li></ul></div>
+      </div>
+    </div>
+    <ul class="qx-ch" aria-label="How people change">
+      <li><span class="sx-ic" style="--c:var(--violet)"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 2.7-5 6-5 1.5 0 2.9.4 4 1.2 1.1-.8 2.5-1.2 4-1.2 3.3 0 6 2 6 5"/></svg></span><div><b>Peer-pair coaching</b><span>No one learns alone: engineers pair up as they move to automation.</span></div></li>
+      <li><span class="sx-ic" style="--c:var(--accent)"><svg viewBox="0 0 24 24"><path d="M3 8l9-4 9 4-9 4z"/><path d="M7 10v5c0 1.7 2.2 3 5 3s5-1.3 5-3v-5"/></svg></span><div><b>Outside expertise</b><span>External trainers and conferences bring in new practice.</span></div></li>
+      <li><span class="sx-ic" style="--c:var(--ok)"><svg viewBox="0 0 24 24"><path d="M4 20V13M10 20V8M16 20v-5M22 4l-6 6-4-3-8 6"/></svg></span><div><b>A clear metrics framework</b><span>Everyone sees the same measures of progress.</span></div></li>
+      <li><span class="sx-ic" style="--c:var(--warn)"><svg viewBox="0 0 24 24"><path d="M12 3c3 3 5 6 5 10a5 5 0 0 1-10 0c0-2 1-4 2-5 0 2 1 3 2 3 0-3 0-5 1-8z"/></svg></span><div><b>Fail fast, safely</b><span>Small pilots where trying something new is safe.</span></div></li>
+    </ul>
+    <div class="g3 qx-plan"><h3>What this could look like at LPL <span class="ill">Illustrative plan</span></h3>
+      <ol class="sx-tl"><li><em>Assess</em><b>Skills and tools baseline</b>Where testing is manual, which tools overlap, and how each team measures quality today.</li><li><em>Coach</em><b>Pair up, in waves</b>Peer-pair coaching and a shared platform team for frameworks, so teams reuse instead of rebuild.</li><li><em>Measure</em><b>Consolidate and track</b>Fewer tools, automation in the pipeline, and Dev:QE, defect escape and test cycle time on the CTO scorecard.</li></ol></div>
+  </section>
+
+  <section class="lsec" id="sec-proof" aria-labelledby="pr-h">
+    <div class="ls-h"><span class="ls-n">06</span><div><h2 id="pr-h">Proof</h2><p>What this approach delivered at S&amp;P Global, and what LPL&rsquo;s CTO would see.</p></div></div>
+    <div class="proof3">
+      <div class="p3s"><div><b>2&times;</b><span>release cadence</span></div><div><b>&minus;20%</b><span>production defects</span></div><div><b>same day</b><span>regulated sign-off (was 3 days)</span></div><div><b>350+</b><span>engineers on governed AI in 13 months</span></div></div>
+      <div class="p3c"><div class="g3"><h3>One scorecard for the CTO</h3><p>DORA (lead time, deploy frequency, change failure rate, time to restore), cycle time, quality, agent effectiveness, developer experience, cost-to-deliver, technical debt, resilience, advisor outcomes, exam-ready evidence.</p><button type="button" class="g3-l" data-slide="Scorecard">Open the scorecard &rarr;</button></div>
+      <div class="g3"><h3>Why Sonia</h3><p>24+ years in technology. Prepared SEC examination evidence at S&amp;P Global; closed SOX findings with auditors at DoubleVerify. Reported to the CTO at Prudential, DoubleVerify and S&amp;P Global. Chaired S&amp;P Global&rsquo;s AI Governance Committee with the CISO, Risk, Compliance and Legal.</p><button type="button" class="g3-l" data-slide="Why Sonia">Why me &rarr;</button></div></div>
+      <p class="hnote">S&amp;P Global figures are actuals.</p>
+    </div>
+  </section>
+  <div class="pf-print" id="pfprint" aria-hidden="true"></div>
+</section>
+
+<section class="slide" data-name="Value model">
+  <div class="kick">Value proposition &middot; one PDLC for every team</div>
+  <h2>One standardized PDLC every team follows: people decide, agents assist, evidence proves, advisors feel the result</h2>
+  <p class="sub">A repeatable development-practice process from intake to measurement. Customer journeys on top, engineering excellence underneath, evidence in between.</p>
+  <figure class="mi3"><svg viewBox="0 0 640 210" role="img" aria-label="Model I for LPL: Customer Centricity and Engineering Excellence around product pods for advisors, institutions, investors and operations, flowing through quality gates to production, with two learning loops back, built on developer experience">
+        <defs><marker id="mia3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#575E6B"/></marker></defs>
+        <rect x="20" y="10" width="320" height="34" rx="6" fill="#0F5259"/>
+        <text x="180" y="25" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="bold">Customer Centricity</text>
+        <text x="180" y="38" text-anchor="middle" fill="#FFFFFF" font-size="8.3">advisor journeys &#183; goal &#183; intent &#183; one KPI per step &#183; shared BDD</text>
+        <rect x="30" y="52" width="64" height="62" rx="6" fill="#FFFFFF" stroke="#1F3A5F"/><text x="62" y="76" text-anchor="middle" font-size="8.6" fill="#333">Product pod</text><text x="62" y="89" text-anchor="middle" font-size="7.8" fill="#575E6B" font-weight="bold">Advisors</text><text x="62" y="103" text-anchor="middle" font-size="7.6" fill="#D9781E">creator agents</text>
+        <rect x="108" y="52" width="64" height="62" rx="6" fill="#FFFFFF" stroke="#1F3A5F"/><text x="140" y="76" text-anchor="middle" font-size="8.6" fill="#333">Product pod</text><text x="140" y="89" text-anchor="middle" font-size="7.8" fill="#575E6B" font-weight="bold">Institutions</text><text x="140" y="103" text-anchor="middle" font-size="7.6" fill="#D9781E">judge agents</text>
+        <rect x="186" y="52" width="64" height="62" rx="6" fill="#FFFFFF" stroke="#1F3A5F"/><text x="218" y="76" text-anchor="middle" font-size="8.6" fill="#333">Product pod</text><text x="218" y="89" text-anchor="middle" font-size="7.8" fill="#575E6B" font-weight="bold">Investors</text><text x="218" y="103" text-anchor="middle" font-size="7.6" fill="#D9781E">rubrics</text>
+        <rect x="264" y="52" width="64" height="62" rx="6" fill="#FFFFFF" stroke="#1F3A5F"/><text x="296" y="76" text-anchor="middle" font-size="8.6" fill="#333">Product pod</text><text x="296" y="89" text-anchor="middle" font-size="7.8" fill="#575E6B" font-weight="bold">Ops and data</text><text x="296" y="103" text-anchor="middle" font-size="7.6" fill="#D9781E">people decide</text>
+        <rect x="20" y="122" width="320" height="34" rx="6" fill="#1F2933"/>
+        <text x="180" y="137" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="bold">Engineering Excellence</text>
+        <text x="180" y="150" text-anchor="middle" fill="#FFFFFF" font-size="8.3">8 development practices &#183; tool catalog &#183; golden-path CI/CD</text>
+        <line x1="344" y1="83" x2="384" y2="83" stroke="#575E6B" stroke-width="1.5" marker-end="url(#mia3)"/>
+        <rect x="388" y="58" width="114" height="50" rx="6" fill="#EEF2F7" stroke="#1F3A5F"/>
+        <text x="445" y="74" text-anchor="middle" font-size="9" font-weight="bold" fill="#1F3A5F">Quality gates</text>
+        <text x="445" y="87" text-anchor="middle" font-size="7.6" fill="#1F3A5F">security &#183; privacy &#183; compliance</text>
+        <text x="445" y="99" text-anchor="middle" font-size="7.6" fill="#1F3A5F">model risk &#183; quality score</text>
+        <line x1="502" y1="83" x2="530" y2="83" stroke="#575E6B" stroke-width="1.5" marker-end="url(#mia3)"/>
+        <rect x="534" y="58" width="90" height="50" rx="6" fill="#1F3A5F"/>
+        <text x="579" y="80" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="bold">Production</text>
+        <text x="579" y="94" text-anchor="middle" fill="#C9D6EA" font-size="7.4">a person approves</text>
+        <path d="M579,58 L579,27 L344,27" fill="none" stroke="#D9781E" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#mia3)"/>
+        <path d="M579,108 L579,139 L344,139" fill="none" stroke="#D9781E" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#mia3)"/>
+        <text x="624" y="19" text-anchor="end" font-size="7.6" fill="#D9781E">NIGO &#183; CSAT and NPS &#183; incidents &#8594; next journey</text>
+        <text x="624" y="152" text-anchor="end" font-size="7.6" fill="#D9781E">Approval reasons and incidents &#8594; practices and agents</text>
+        <rect x="20" y="168" width="604" height="32" rx="6" fill="#EEF2F7" stroke="#1F3A5F"/>
+        <text x="322" y="188" text-anchor="middle" font-size="8" fill="#333"><tspan font-weight="bold" fill="#1F3A5F">Built on developer experience</tspan> &#183; skills development &#183; approved AI tools &#183; test data on demand &#183; developer portal</text>
+      </svg></figure>
+  <div class="story2">
+    <figure class="loopfig2"><svg id="loop2" viewBox="-110 -14 580 400" role="img" aria-labelledby="loop2-t"><title id="loop2-t">The SEXTANT loop around advisors and their clients: intake, design, build, test, audit evidence, release, measure, and back to intake</title></svg></figure>
+    <div class="player">
+      <div class="pc-h"><b>Play the story &middot; Transfer forms rejected</b><span>Sample &middot; illustrative</span></div>
+      <div class="pc-in">Advisors&rsquo; clients keep getting transfer forms rejected and have to redo them.</div>
+      <ol class="pc-f" id="pcf" aria-live="polite"></ol>
+      <div class="pc-b"><span class="pc-k" id="pck">Step 1 of 7</span><div class="pc-bt"><button type="button" class="pc-r" id="pcprev" aria-label="Previous step">&lsaquo;</button><button type="button" class="pc-r" id="pcplay">&#9654; Play</button><button type="button" class="pc-r solid" id="pcnext">Next &rsaquo;</button></div></div>
+    </div>
+  </div>
+  <div class="who4"><span class="w-ai"><b>AI</b> reads advisor and client signals</span><span class="w-cr"><b>Creator agents</b> draft specs, code and tests</span><span class="w-jg"><b>Judge agents</b> score every artifact</span><span class="w-hu"><b>People</b> decide and approve every release</span></div>
+  <div class="found"><b>Underneath it all: developer experience.</b> One paved platform, approved AI tools, skills development and coaching, test data on demand.</div>
+  </div>
+  <div class="pathbox">
+      <h3>The path every team takes</h3>
+      <table class="pt2"><thead><tr><th scope="col">Stage</th><th scope="col">Owner</th><th scope="col">Evidence</th><th scope="col">Exit gate</th></tr></thead><tbody><tr><th scope="row"><i>1</i>Intake</th><td>Product owner, Three Amigos</td><td>Journey, KPI, MVP, shared BDD</td><td>KPI agreed, BDD score &ge; 80</td></tr><tr><th scope="row"><i>2</i>Design</th><td>Architect</td><td>API contract, ADR, threat model</td><td>Architecture and security sign-off</td></tr><tr><th scope="row"><i>3</i>Build</th><td>Engineer, named PR owner</td><td>Code, unit tests, SAST every commit</td><td>Review and SAST pass, approved tools only</td></tr><tr><th scope="row"><i>4</i>Test</th><td>QE lead</td><td>Scored BDD, negative tests, DAST, resiliency</td><td>Quality score &ge; 80, no high findings</td></tr><tr><th scope="row"><i>5</i>Audit evidence</th><td>Release owner with Risk, Legal, Compliance, Privacy, Model Risk</td><td>Signed evidence pack, control tests</td><td>Pack complete</td></tr><tr><th scope="row"><i>6</i>Release</th><td>Release owner</td><td>Golden-path CI/CD, release record</td><td>A person approves from the pack, in minutes</td></tr><tr><th scope="row"><i>7</i>Measure</th><td>Product and SRE</td><td>NIGO, CSAT/NPS, incidents, DORA</td><td>Outcomes re-rank the backlog</td></tr></tbody></table>
+      <p class="same">Same path for every team: eight enterprise practices, one tool catalog, one paved CI/CD.</p>
+    </div>
+    
+  <div class="pstrip"><span><b>2&times;</b> release cadence in 3 months</span><span><b>&minus;20%</b> production defects in 6 months</span><span><b>3 days &rarr; same day</b> regulated sign-off</span><span><b>+30%</b> features per PI</span><span><b>+5</b> NPS</span></div>
+  <div class="bas"><div><small>Before</small><p>Each team governs AI differently, and reviews come late</p></div><span aria-hidden="true">&rarr;</span><div><small>After</small><p>One PDLC with gates, owners and controls in the pipeline</p></div><span aria-hidden="true">&rarr;</span><div><small>Scale</small><p>Pilot one team, then waves</p></div></div>
+  <p class="score"><b>What this process reports to the CTO:</b> cycle time, quality, agent effectiveness, developer experience, cost-to-deliver, technical debt, resilience, advisor outcomes, exam-ready evidence.</p>
+  <blockquote class="vstate">Standardize LPL&rsquo;s development practices into one AI-native PDLC, from intake through design, build, quality gates, audit evidence, release and measurement, so smaller, higher-leverage teams of engineers and agents deliver faster for advisors while quality, resilience and security get stronger. People decide, agents assist, exam-ready evidence comes out of the path itself, and the CTO sees cycle time, quality and realized value on one scorecard.</blockquote>
+  <p class="note">This process ran at S&amp;P Global across two business units, with 350+ engineers on governed AI in 13 months. S&amp;P figures are actuals; LPL items are illustrative. This is the path I&rsquo;d baseline, pilot and scale at LPL.</p>
+</section>
+
+<section class="slide" data-name="Practices">
+  <div class="kick">Development practices &middot; enterprise standards</div>
+  <h2>Eight development practices every team adopts, with agents built in and guardrails on</h2>
+  <div class="prac grow">
+    <div class="pt"><i>1</i><b>Spec-first BDD</b><p>Every story ships with a BDD file</p><span class="a">Agent drafts scenarios</span><span class="g">Three Amigos sign off</span></div>
+    <div class="pt"><i>2</i><b>Agentic dev standards</b><p>Agent taxonomy, repo context files, approved tool catalog</p><span class="a">Agents use approved tools only</span><span class="g">No client data in prompts</span></div>
+    <div class="pt"><i>3</i><b>Trunk-based, small PRs</b><p>Short-lived branches, small reviewable changes</p><span class="a">Agent splits large changes</span><span class="g">Named owner per PR</span></div>
+    <div class="pt"><i>4</i><b>Code review</b><p>AI first pass, human owner decides</p><span class="a">Review agent flags risk</span><span class="g">Evidence required to merge</span></div>
+    <div class="pt"><i>5</i><b>Shift-left quality</b><p>BDD automation, test impact analysis, negative tests</p><span class="a">Test and judge agents</span><span class="g">Quality score gates</span></div>
+    <div class="pt"><i>6</i><b>DevSecOps</b><p>SAST every commit, DAST every build</p><span class="a">Agent suggests fixes</span><span class="g">High findings block</span></div>
+    <div class="pt"><i>7</i><b>Golden-path CI/CD</b><p>One paved path, infrastructure as code, feature flags</p><span class="a">Agent assembles evidence</span><span class="g">Release owner signs off</span></div>
+    <div class="pt"><i>8</i><b>Observability and learning</b><p>SLOs, DORA metrics, blameless reviews</p><span class="a">Incident-pattern agent</span><span class="g">Findings tune the rubrics</span></div>
+  </div>
+  <div class="proof"><b>Proof</b> At S&amp;P Global: AI developer platform stood up in 6 months and designed to serve ~1,200 engineers; AI-first PDLC across two business units.</div>
+</section>
+
+<section class="slide" data-name="Journey">
+  <div class="kick">Customer journey &middot; three layers</div>
+  <h2>Customer, business process and systems, aligned step by step</h2>
+  <div class="perrow"><span class="pl">LPL personas</span><span class="pchip on">Advisors</span><span class="pchip">Institutions</span><span class="pchip">Individual investors</span><span class="pscen">Example: a 12-advisor practice moves 400 households to LPL in 30 days, with no NIGO rework.</span></div>
+  <p class="sub" style="margin-bottom:10px">Same process for all three personas. Click a step to see its goal, intent, KPI and opportunity.</p>
+  <div class="jw grow">
+    <div class="layers" id="layers"></div>
+    <aside class="jside" id="jside" aria-live="polite"></aside>
+  </div>
+</section>
+
+<section class="slide" data-name="Walkthrough">
+  <div class="kick">Walkthrough &middot; one advisor opportunity through the process</div>
+  <h2>Customer journeys first. Shared assets next. Then build and prove.</h2>
+  <div class="ph grow">
+    <div class="phc" style="--c:var(--teal)">
+      <div class="phh"><i>1</i><div><b>Customer journeys</b><span>Understand the advisor</span></div></div>
+      <div class="pcards">
+        <div class="pk"><small>Customer journey</small><p>Advisor: <b>Move accounts</b></p></div>
+        <div class="pk"><small>Business process</small><p>Transfer and custody</p></div>
+        <div class="pk"><small>System journey</small><p>Transfer and clearing APIs</p></div>
+        <div class="pk opp"><small>Opportunity &middot; KPI</small><p>Catch NIGO errors before submit &middot; <b>NIGO rate</b></p></div>
+      </div>
+      <div class="pr"><span class="ag">Agent mines incidents, calls, NIGO data</span><span class="hu">Product owner picks the opportunity</span></div>
+    </div>
+    <div class="arr" aria-hidden="true">&rarr;</div>
+    <div class="phc" style="--c:var(--gold)">
+      <div class="phh"><i>2</i><div><b>Common assets</b><span>One source for everyone</span></div></div>
+      <div class="pcards">
+        <div class="pk"><small>MVP</small><p>Pre-submit NIGO check &middot; halve rework</p></div>
+        <div class="pk"><small>Features</small><p>Completeness check &middot; account-type match &middot; one-click fix &middot; ops board</p></div>
+        <div class="pk bddk"><small>BDD file</small><pre><span>Given</span> a transfer is prepared
+<span>And</span> a signature is missing
+<span>When</span> the advisor submits
+<span>Then</span> it pauses with a fix</pre></div>
+        <div class="who2"><span>Product</span><span>Dev</span><span>QE</span><span>Compliance</span></div>
+      </div>
+      <div class="pr"><span class="ag">Creator agent drafts, judge agent scores</span><span class="hu">Product, QE, Compliance sign off</span></div>
+    </div>
+    <div class="arr" aria-hidden="true">&rarr;</div>
+    <div class="phc" style="--c:var(--accent)">
+      <div class="phh"><i>3</i><div><b>Build and prove</b><span>SDLC, agent-assisted</span></div></div>
+      <div class="pcards">
+        <div class="pk"><small>Design</small><p>API, experience, guardrails &middot; <em>architect approves</em></p></div>
+        <div class="pk"><small>Code</small><p>Agents draft from BDD &middot; <em>engineer merges</em></p></div>
+        <div class="pk"><small>Test</small><p>BDD runs as tests, negative cases added &middot; <em>score 86</em></p></div>
+        <div class="pk"><small>Release</small><p>Gates pass &middot; <em>human approves from evidence</em></p></div>
+      </div>
+      <div class="pr"><span class="ag">Design, coding, review and test agents</span><span class="hu">Engineers decide</span></div>
+    </div>
+  </div>
+  <div class="loopbar">&#8634; Outcomes (NIGO rate, CSAT, NPS, incidents) flow back to step 1 and re-rank the journeys</div>
+</section>
+
+<section class="slide" data-name="Team model">
+  <div class="kick">Target-state team model &middot; human-agent collaboration</div>
+  <h2>Smaller, higher-leverage teams: people own outcomes, agents do the heavy lifting</h2>
+  <div class="tm grow">
+    <div class="tmcol">
+      <div class="tmh">Team shape</div>
+      <div class="tmc today"><small>Today</small><ul><li>Hand-offs between roles</li><li>Reviews and tests at the end</li><li>Each team picks its own tools</li></ul></div>
+      <div class="tmarrow" aria-hidden="true">&darr;</div>
+      <div class="tmc pod"><small>AI-augmented pod</small><ul><li>Product owner, engineers with quality skills, shared SRE</li><li>Agents for spec, code, review, test and evidence</li><li>One paved path and tool catalog</li></ul></div>
+    </div>
+    <div class="tmcol">
+      <div class="tmh">Agent taxonomy &middot; autonomy levels</div>
+      <div class="lvl l1"><b>Assist</b><span>Suggests, a person acts</span><em>Insight, coding assistant, review</em></div>
+      <div class="lvl l2"><b>Propose</b><span>Drafts a full artifact, a person approves</span><em>Creator, design, test generation</em></div>
+      <div class="lvl l3"><b>Act with approval</b><span>Executes after explicit approval, fully logged</span><em>Evidence pack, incident triage</em></div>
+      <div class="lvl l0"><b>Never autonomous</b><span>Production deploys, client data access, client-facing decisions</span></div>
+    </div>
+    <div class="tmcol">
+      <div class="tmh">Escalation path</div>
+      <ol class="esc"><li>Agent unsure, or a rule trips</li><li>Named owner decides</li><li>Practice lead</li><li>Risk, Compliance, Model Risk</li></ol>
+      <div class="tmh" style="margin-top:12px">Workforce evolution</div>
+      <div class="wf"><span>Engineers as reviewers and orchestrators</span><span>QE engineers the agents&rsquo; quality</span><span>New roles: agent ops, PDLC coach</span><span>Academy, champions, hackathons</span></div>
+    </div>
+  </div>
+  <div class="proof"><b>Proof</b> At S&amp;P Global: 80% of engineers onboarded to AI coding assistants, onboarding time &minus;20%, engagement 85% &rarr; 95%, 17 team promotions.</div>
+</section>
+
+<section class="slide" data-name="Gates">
+  <div class="kick">Quality gates &middot; DevOps &middot; CI/CD</div>
+  <h2>No score, no promotion</h2>
+  <p class="sub">Each tier has a quality score. Approvers see evidence and decide in minutes.</p>
+  <div class="pipe" id="pipe"></div>
+  <div class="run"><button class="btn" id="go" type="button">&#9654; Run a release</button><span class="log" id="log">Threshold 80 at every tier.</span></div>
+  <div class="evp grow"><div class="evh"><b>Evidence pack</b><span>what the approver sees before saying yes (sample)</span></div>
+    <div class="evg">
+      <div><i>&#10003;</i><b>42 / 42</b><span>BDD scenarios pass</span></div>
+      <div><i>&#10003;</i><b>18</b><span>negative tests added by judge agent</span></div>
+      <div><i>&#10003;</i><b>0 high</b><span>SAST and DAST findings</span></div>
+      <div><i>&#10003;</i><b>p95 in SLA</b><span>load and resiliency</span></div>
+      <div><i>&#10003;</i><b>Pass</b><span>compliance, privacy and model-risk checks</span></div>
+      <div><i>&#10003;</i><b>6 min</b><span>release owner approval</span></div>
+    </div></div>
+  <div class="proof"><b>Proof</b> Regression 9 days &rarr; daily. Regulated sign-off 3 days &rarr; same day.</div>
+</section>
+
+<section class="slide" data-name="Controls">
+  <div class="kick">Controls &middot; Audit, Legal, Compliance, Privacy, Model Risk, Security</div>
+  <h2>Controls built into the path: evidence is a by-product, security is layered</h2>
+  <div class="three ctl">
+    <div class="aud"><h3>Corporate audit</h3><p>Evidence pack generated per release</p><ul class="al"><li>Control test results</li><li>SOX-ready audit trail</li><li>Exam evidence on request</li></ul></div>
+    <div class="aud"><h3>Legal, Privacy, Model Risk</h3><p>Every AI step traceable: model, data, reviewer</p><ul class="al"><li>Model and data used</li><li>Who approved, and why</li><li>Data stays in boundary</li></ul></div>
+    <div class="aud"><h3>Compliance</h3><p>Policy checks before promotion</p><ul class="al"><li>Policy-as-code results</li><li>Approvals and overrides logged</li><li>Client disclosure checks</li></ul></div>
+  </div>
+  <div class="sec sec-s grow">
+    <div class="sstep" style="background:#1F3A5F"><em>Every commit</em><b>1 &middot; SAST</b><span>AI-generated code included; blocks the merge</span></div>
+    <div class="sstep" style="background:#2B4C7E"><em>Every build</em><b>2 &middot; DAST</b><span>negative runtime tests; errors leak nothing</span></div>
+    <div class="sstep" style="background:#5B3E9E"><em>Major release</em><b>3 &middot; Pen test</b><span>by impact, not by calendar; CISO re-certifies</span></div>
+    <div class="sstep" style="background:#7A2E5C"><em>Ongoing</em><b>4 &middot; Ethical hacking</b><span>champions attack the agents too</span></div>
+  </div>
+  <div class="proof"><b>Proof</b> Prepared SEC examination evidence at S&amp;P Global; closed SOX findings with auditors at DoubleVerify. Negative tests caught a server-path leak a scan-only approval missed; the framework was adopted by 100+ scrum teams.</div>
+</section>
+
+<section class="slide" data-name="Scorecard">
+  <div class="kick">Outcome-based measures &middot; executive reporting</div>
+  <h2>One scorecard: the CTO sees value, leaders see where to act</h2>
+  <div class="sc-top">
+    <div><b>2&times;</b><span>Release frequency</span></div>
+    <div><b>&minus;20%</b><span>Production defects</span></div>
+    <div><b>Same day</b><span>Regulated sign-off (was 3 days)</span></div>
+    <div><b>+30%</b><span>Features per PI</span></div>
+    <div><b>85 &rarr; 95%</b><span>Engineer engagement</span></div>
+    <div><b>+5</b><span>NPS</span></div>
+  </div>
+  <p class="note" style="margin-top:4px">What the same scorecard moved at S&amp;P Global. At LPL, all measures are baselined in the first 30 days.</p>
+  <div class="sc-tab">
+    <table><thead><tr><th scope="col">Measure (CTO)</th><th scope="col">Leading indicators (VPs and Directors)</th><th scope="col">Who acts</th></tr></thead><tbody>
+      <tr><th scope="row">Delivery (DORA)</th><td>Lead time &middot; deploy frequency &middot; change failure rate &middot; time to restore</td><td>Engineering leads and SRE</td></tr>
+      <tr><th scope="row">Cycle time</th><td>PR wait time &middot; review queue &middot; BDD rework</td><td>Engineering leads</td></tr>
+      <tr><th scope="row">Quality</th><td>Defect escape by stage &middot; gate failures &middot; flaky tests</td><td>QE leads</td></tr>
+      <tr><th scope="row">Agent effectiveness</th><td>Accepted agent output &middot; rework of agent output &middot; cost per accepted change</td><td>Platform team</td></tr>
+      <tr><th scope="row">Developer experience</th><td>Onboarding time &middot; survey score &middot; tool friction tickets</td><td>Engineering managers</td></tr>
+      <tr><th scope="row">Cost-to-deliver</th><td>Token spend per feature &middot; tool consolidation &middot; capitalizable work</td><td>Finance and platform</td></tr>
+      <tr><th scope="row">Resilience</th><td>MTTR &middot; SLO breaches &middot; repeat incidents</td><td>SRE</td></tr>
+      <tr><th scope="row">Advisor outcomes</th><td>NIGO rate &middot; CSAT and NPS &middot; adoption</td><td>Product owners</td></tr>
+    </tbody></table>
+  </div>
+</section>
+
+<section class="slide" data-name="Roadmap">
+  <div class="kick">Transformation roadmap &middot; baseline, pilot, scale</div>
+  <h2>A working pilot in 90 days, then scale in waves</h2>
+  <div class="rm grow">
+    <div class="ph1"><small>Days 0&ndash;30</small><b>Baseline</b><ul><li>Listen to teams and partners</li><li>Map today&rsquo;s PDLC and tools</li><li>Baseline DORA, quality, developer experience</li><li>Pick the pilot team</li></ul><em>Exit: baseline agreed with the CTO</em></div>
+    <div class="ph2"><small>Days 31&ndash;60</small><b>Design the pilot</b><ul><li>Stage gates and decision rights</li><li>Agent roles and tool catalog v1</li><li>Evidence pack agreed with control partners</li><li>BDD and quality score in one team</li></ul><em>Exit: controls approved, pilot ready</em></div>
+    <div class="ph3"><small>Days 61&ndash;90</small><b>Pilot live</b><ul><li>One advisor team runs the full PDLC</li><li>Weekly scorecard</li><li>Fix friction fast</li></ul><em>Exit: measurable gain vs baseline, go for wave 1</em></div>
+    <div class="ph4"><small>Months 4&ndash;12</small><b>Scale in waves</b><ul><li>Wave by portfolio: advisors, investors, institutions, operations</li><li>Champions network and academy</li><li>Platform hardening</li></ul><em>Exit per wave: adoption target met, no control exceptions</em></div>
+    <div class="ph5"><small>Year 2+</small><b>Target state</b><ul><li>One PDLC across LPL</li><li>Continuous improvement from the scorecard</li></ul><em>Owned by the practice leads</em></div>
+  </div>
+  <div class="crit"><b>Scale only when</b><span>KPI moved vs baseline</span><span>No open high findings</span><span>Team engagement holds</span><span>Control partners sign off</span></div>
+  <div class="proof"><b>Proof</b> At S&amp;P Global: AI developer platform stood up in 6 months; 350+ engineers on governed AI in 13 months.</div>
+</section>
+
+<section class="slide" data-name="Why Sonia">
+  <div class="kick">Why me</div>
+  <h2>I&rsquo;ve built this path before, and I&rsquo;d build it at LPL</h2>
+  <div class="why">
+    <div class="wcard"><small>Audible, an Amazon company</small><b>Machine learning on production incidents</b><ul><li>QA grew from 4 to 41 engineers</li><li>Sev2s, security vulnerabilities and launch risk each &minus;30%</li><li>Regression 5 days &rarr; 2</li></ul></div>
+    <div class="warrow" aria-hidden="true">&rarr;</div>
+    <div class="wcard"><small>DoubleVerify &middot; VP Product &amp; Engineering</small><b>AI-assisted delivery</b><ul><li>Manual effort &minus;25%</li><li>Test cycles &minus;20%</li><li>SOX findings closed with auditors</li><li>Global capability center in India</li></ul></div>
+    <div class="warrow" aria-hidden="true">&rarr;</div>
+    <div class="wcard hl"><small>S&amp;P Global &middot; VP, Head of AI PDLC &amp; QE, Chair AI Governance</small><b>Agentic, AI-first PDLC</b><ul><li>350+ engineers on governed AI in 13 months</li><li>Framework designed for ~1,200 engineers</li><li>2&times; release cadence, &minus;20% production defects</li></ul></div>
+  </div>
+  <div class="wplus"><span>24+ years in technology</span><span>Prepared SEC examination evidence at S&amp;P Global; closed SOX findings with auditors at DoubleVerify</span><span>Reported to the CTO at Prudential, DoubleVerify and S&amp;P Global</span><span>Chaired S&amp;P Global&rsquo;s AI Governance Committee with the CISO, Risk, Compliance and Legal</span></div>
+  <p class="close" style="margin-top:18px">&ldquo;AI finds what clients need, creator agents build it, judge agents check it, humans approve what matters, and CSAT and NPS tell us whether it worked.&rdquo;</p>
+  <p class="contact" style="text-align:center">Sonia Malik &middot; NJ / NYC &middot; <a href="https://www.linkedin.com/in/sonia-malik-b059705" rel="noopener">linkedin.com/in/sonia-malik-b059705</a></p>
+</section>
+
+<section class="slide" data-name="Demo">
+  <div class="kick">Solution &middot; demo</div>
+  <h2>See it run</h2>
+  <p class="sub">The full SEXTANT prototype, live.</p>
+  <div class="demo">
+    <a class="dcard main" href="full.html#day"><div><b>One change, end to end</b><span>A ticket from a developer&rsquo;s queue to production, with every gate</span></div><span style="font-size:1.6rem;color:#fff">&rarr;</span></a>
+    <a class="dcard" href="full.html#desk"><b>Tool governance review</b><span>Approve an agent or tool in five checks</span></a>
+    <a class="dcard" href="full.html#trust"><b>Human in the loop</b><span>Where people decide, and how fast</span></a>
+    <a class="dcard" href="full.html#dash"><b>Monthly scorecard</b><span>Four numbers for the CTO</span></a>
+  </div>
+  <p class="close">&ldquo;AI finds what clients need, creator agents build it, judge agents check it, humans approve what matters, and CSAT and NPS tell us whether it worked.&rdquo;</p>
+</section>
+</main>
+
+<footer class="foot"><div class="in">
+  <span class="who">Sonia Malik &middot; AI-native PDLC</span>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+  <button type="button" id="prev" aria-label="Previous section">&larr;</button>
+  <button type="button" id="next" aria-label="Next section">Next &rarr;</button>
+</div></footer>
+
+<script>
+(function(){
+  var S=[].slice.call(document.querySelectorAll('.slide')), nav=document.getElementById('nav'), dots=document.getElementById('dots'), cur=0;
+  var src=new URLSearchParams(location.search).get('src')||'';
+  var LBL={'Process':'Overview','Process>sec-proposal':'The 7-stage PDLC','Process>sec-people':'Persona journeys','Process>sec-gov':'Governance built in','Process>sec-proof':'Proof at a glance','Process>sec-security':'Security testing built in','Process>sec-qe':'From QA to QE','Why Sonia':'Why Sonia'};
+  var DSC={'Process':'Listen, learn, propose, prove','Process>sec-proposal':'People decide, agents assist, evidence proves','Process>sec-people':'Advisor, institution, investor, operations','Process>sec-gov':'Gates, controls and the JD map','Process>sec-proof':'S&P Global results and the CTO scorecard','Process>sec-security':'4-stage framework and a 90-day rollout','Process>sec-qe':'Dev:QE, reskilling and how people change','Value model':'One PDLC every team follows','Practices':'Enterprise development standards','Journey':'The advisor journey in three layers','Walkthrough':'One advisor opportunity through the process','Team model':'Smaller, higher-leverage human-agent teams','Gates':'Scored quality gates over CI/CD','Controls':'Audit, Legal, Compliance, Privacy, Model Risk, Security','Scorecard':'Outcome measures for the CTO','Roadmap':'Baseline, pilot, then scale in waves','Demo':'See the full prototype run','Why Sonia':'Track record and proof'};
+  var GR=[['Proposal',['Process','Process>sec-proposal','Value model','Practices','Roadmap']],['Journeys',['Process>sec-people','Journey','Walkthrough','Team model']],['Governance',['Process>sec-gov','Gates','Controls']],['What I\u2019d add',['Process>sec-security','Process>sec-qe']],['Proof',['Process>sec-proof','Scorecard','Why Sonia','Demo']]];
+  var IDX={};S.forEach(function(s,i){IDX[s.dataset.name]=i;dots.appendChild(document.createElement('i'));});
+  function nm(x){return x.split('>')[0]}function sc(x){return x.split('>')[1]}
+  var used={};GR.forEach(function(g){g[1]=g[1].filter(function(n){return nm(n) in IDX});g[1].forEach(function(n){used[n]=1})});
+  S.forEach(function(s){if(!used[s.dataset.name])GR[GR.length-1][1].push(s.dataset.name)});
+  function lbl(n){return LBL[n]||n}
+  var top=document.getElementById('top'),mb=document.getElementById('menubtn'),subt=document.getElementById('subtabs'),pos=document.getElementById('pos');
+  function closeMenu(){top.classList.remove('open');mb.setAttribute('aria-expanded','false');[].forEach.call(nav.querySelectorAll('.ng'),function(g){g.classList.remove('open')});}
+  GR.forEach(function(g,gi){var w=document.createElement('div');w.className='ng';var b=document.createElement('button');b.type='button';b.className='ngb';b.setAttribute('aria-haspopup','true');b.innerHTML='<span></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg>';b.querySelector('span').textContent=g[0];
+    b.onclick=function(){openItem(g[1][0]);closeMenu();};
+    b.onkeydown=function(e){if(e.key==='ArrowDown'){e.preventDefault();w.classList.add('open');var f=w.querySelector('.ngm button');if(f)f.focus();}if(e.key==='Escape'){w.classList.remove('open');}};
+    var m=document.createElement('div');m.className='ngm';m.setAttribute('role','menu');
+    g[1].forEach(function(n){var it=document.createElement('button');it.type='button';it.setAttribute('role','menuitem');it.dataset.n=n;it.innerHTML='<b></b><span></span>';it.querySelector('b').textContent=lbl(n);it.querySelector('span').textContent=DSC[n]||'';it.onclick=function(){openItem(n);closeMenu();if(document.activeElement)document.activeElement.blur();};m.appendChild(it);});
+    w.addEventListener('mouseleave',function(){w.classList.remove('open')});
+    w.appendChild(b);w.appendChild(m);nav.appendChild(w);});
+  mb.onclick=function(){var o=!top.classList.contains('open');top.classList.toggle('open',o);mb.setAttribute('aria-expanded',o?'true':'false');};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();});
+  document.addEventListener('click',function(e){if(!e.target.closest('#top'))closeMenu();});
+  function goSec(id){if(S[cur].dataset.name!=='Process')go(IDX['Process']);var el=document.getElementById(id);if(el)setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'})},30);}
+  function openItem(n){userNav();if(sc(n)){goSec(sc(n));}else go(IDX[n]);}
+  function gof(i){var n=S[i].dataset.name;for(var k=0;k<GR.length;k++){if(GR[k][1].indexOf(n)>-1)return k;}return 0;}
+  function syncNav(){var gi=gof(cur),n=S[cur].dataset.name;
+    [].forEach.call(nav.querySelectorAll('.ng'),function(w,k){w.classList.toggle('cur',k===gi);w.querySelector('.ngb').setAttribute('aria-current',k===gi?'true':'false');});
+    [].forEach.call(nav.querySelectorAll('.ngm button'),function(it){it.setAttribute('aria-current',it.dataset.n===n?'page':'false')});
+    subt.innerHTML='';GR[gi][1].filter(function(m){return !sc(m)}).forEach(function(m){var t=document.createElement('button');t.type='button';t.setAttribute('role','tab');t.setAttribute('aria-selected',m===n?'true':'false');t.textContent=lbl(m);t.onclick=function(){go(IDX[m]);userNav();};subt.appendChild(t);});
+    var gl=document.createElement('span');gl.className='sg';gl.textContent=GR[gi][0];subt.insertBefore(gl,subt.firstChild);
+    pos.textContent=(cur+1)+' / '+S.length;}
+  var userNav=function(){};
+  function slug(n){return n.toLowerCase().replace(/[^a-z0-9]+/g,'-')}
+  function go(i){cur=Math.max(0,Math.min(S.length-1,i));
+    S.forEach(function(s,k){s.classList.toggle('on',k===cur)});
+    syncNav();document.body.classList.toggle('onland',S[cur].classList.contains('land'));
+    [].forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===cur)});
+    document.getElementById('next').textContent=cur===S.length-1?'Start over':'Next →';
+    history.replaceState(null,'','#'+slug(S[cur].dataset.name));
+    window.scrollTo({top:0});
+    if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:location.pathname+'/'+S[cur].dataset.name.toLowerCase()+(src?'?src='+src:''),title:'Pitch: '+S[cur].dataset.name,event:true});}
+  }
+  document.getElementById('prev').onclick=function(){go(cur-1);userNav()};
+  document.getElementById('next').onclick=function(){go(cur===S.length-1?0:cur+1);userNav()};
+  document.getElementById('brand').onclick=function(e){e.preventDefault();go(0);userNav();};
+  document.addEventListener('keydown',function(e){if(e.target.closest&&e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'){go(cur+1);userNav();}if(e.key==='ArrowLeft'){go(cur-1);userNav();}});
+  var AL={value:'value-model','model-i':'value-model','model-1':'value-model',modeli:'value-model',pdlc:'process',flow:'process','ai-pdlc':'walkthrough',audit:'controls',persona:'journey',why:'why-sonia'}; var SECH={proposal:'sec-proposal','the-proposal':'sec-proposal',people:'sec-people',journeys:'sec-people',personas:'sec-people',governance:'sec-gov','governance-built-in':'sec-gov',proof:'sec-proof',security:'sec-security','security-testing':'sec-security',qe:'sec-qe','qa-to-qe':'sec-qe','from-qa-to-qe':'sec-qe','sec-security':'sec-security','sec-qe':'sec-qe',add:'sec-security','sec-proposal':'sec-proposal','sec-people':'sec-people','sec-gov':'sec-gov','sec-proof':'sec-proof'}; var h=decodeURIComponent((location.hash||'').slice(1)).toLowerCase().replace(/[^a-z0-9]+/g,'-'); var hs=SECH[h]; h=AL[h]||h; var start=0; S.forEach(function(s,i){if(slug(s.dataset.name)===h)start=i}); go(start); if(hs){goSec(hs);}
+  [].forEach.call(document.querySelectorAll('[data-slide]'),function(b){b.addEventListener('click',function(){go(IDX[b.dataset.slide]);userNav();})});
+  [].forEach.call(document.querySelectorAll('a[data-sec]'),function(a){a.addEventListener('click',function(e){e.preventDefault();goSec(a.dataset.sec);})});
+
+  // Model I tips
+  var MI={cc:['Customer centricity','Advisor journey in three layers: customer, business process, systems. Opportunities become an MVP, features and a BDD file everyone shares.'],dp:['Product teams','Teams aligned to LPL personas: advisors, institutions and investors, plus ops, data and risk.'],ee:['Engineering excellence','Design, code and test built from the BDD. Agents draft, engineers decide.'],qg:['Quality gates over CI/CD','Every tier scored. In production a human approves from the evidence pack, in minutes.'],prod:['Outcomes','NIGO rate, CSAT, NPS, incidents and DORA metrics show whether it worked.'],loop:['Learning loops','KPIs re-rank the journeys. Approval reasons tune the agents and rubrics.'],devx:['Built on developer experience','Skills development, onboarding, approved AI tools and test data are the foundation.']};
+  var tip=document.getElementById('tip'); if(tip){ var hits=[].slice.call(document.querySelectorAll('.mi-fig .hit'));
+  function show(k){if(!MI[k])return;tip.innerHTML='';var b=document.createElement('b');b.textContent=MI[k][0];tip.appendChild(b);tip.appendChild(document.createTextNode(MI[k][1]));hits.forEach(function(g){g.classList.toggle('on',g.dataset.mi===k)});}
+  hits.forEach(function(g){g.addEventListener('click',function(){show(g.dataset.mi)});g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(g.dataset.mi)}})});
+  show('cc'); }
+
+  // Process flow: seven stages, owner / agents / evidence / gate, control partners, feedback loop
+  var IC={
+    intake:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>',
+    design:'<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/><path d="M4 4h6M4 4v6"/>',
+    build:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/>',
+    test:'<path d="M9 3h6M10 3v6L4.6 18.6A1.6 1.6 0 0 0 6 21h12a1.6 1.6 0 0 0 1.4-2.4L14 9V3"/><path d="M7 15h10"/>',
+    audit:'<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+    release:'<path d="M12 15V4M7.5 8.5L12 4l4.5 4.5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',
+    measure:'<path d="M4 4v16h16"/><path d="M8 15l3.5-4.5 3 3L20 7"/>',
+    person:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/>',
+    agent:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
+    doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+    gate:'<path d="M12 2.5l9.5 9.5-9.5 9.5L2.5 12z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'
+  };
+  function ico(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>';}
+  var PC=['--teal','--accent','--accent','--accent','--warn','--warn','--ok'];
+  var PF=[
+    {n:'Intake',ic:'intake',os:'Product owner',gs:'BDD \u2265 80',sum:'An advisor opportunity becomes one KPI, an MVP and a shared BDD file everyone builds and tests from.',
+     own:'Product owner, with Three Amigos sign-off',ag:'Insight agent reads advisor signals; creator agent drafts, judge agent scores',ev:'Journey + KPI, MVP, features, shared BDD',gate:'KPI agreed and BDD score \u2265 80',pr:'Journey mapping, spec-first BDD',kpi:'Opportunity value, spec quality'},
+    {n:'Design',ic:'design',os:'Architect',gs:'Arch + security OK',sum:'Contract and threat model come before code, so build and test start from the same design.',
+     own:'Architect',ag:'Design agent proposes the API contract and options',ev:'API contract, ADR, threat model',gate:'Architecture and security OK',pr:'API-first, threat model',kpi:'Design rework'},
+    {n:'Build',ic:'build',os:'Engineer (PR owner)',gs:'Review + SAST pass',sum:'Agents draft from the BDD; a named engineer owns and merges every PR.',
+     own:'Engineer, the named PR owner',ag:'Coding and review agents draft from the BDD',ev:'Code + unit tests; SAST on every commit, AI output included',gate:'Review and SAST pass; approved tools only',pr:'Trunk-based, small PRs',kpi:'PR cycle time'},
+    {n:'Test',ic:'test',os:'QE lead',gs:'Quality score \u2265 80',sum:'Every tier is scored against the BDD; judge agents find the gaps people would miss.',
+     own:'QE lead',ag:'Test agent generates, judge agent scores against the BDD',ev:'Scored BDD and negative tests, DAST, resiliency',gate:'Quality score \u2265 80; no high SAST/DAST findings',pr:'Test impact analysis',kpi:'Defect escape'},
+    {n:'Audit evidence',ic:'audit',os:'Release owner + partners',gs:'Pack complete',sum:'Controls run in the pipeline, so the exam-ready pack is a by-product of the path, not a late review.',
+     own:'Release owner, with Risk, Legal, Compliance, Privacy and Model Risk',ag:'Evidence agent assembles the pack',ev:'Control tests, policy-as-code results, approvals and overrides, model / data / reviewer trace, exam pack',gate:'Pack complete before promotion',pr:'Policy-as-code, controls in the pipeline',kpi:'Exam-ready evidence',cp:1},
+    {n:'Release',ic:'release',os:'Release owner',gs:'Human approves',sum:'One golden path to production. A person decides, reading the evidence instead of chasing it.',
+     own:'Release owner',ag:'Evidence agent attaches the signed pack to the release',ev:'Signed evidence pack, golden-path CI/CD',gate:'A human approves from the evidence pack, in minutes',pr:'Golden-path CI/CD',kpi:'Lead time, change failure rate'},
+    {n:'Measure',ic:'measure',os:'Product + SRE',gs:'Backlog re-ranked',sum:'Outcomes decide what comes next, and approval reasons make the agents and rubrics better.',
+     own:'Product and SRE',ag:'Incident-pattern agent clusters incidents and signals',ev:'NIGO, CSAT / NPS, incidents, DORA',gate:'Outcomes re-rank the backlog; approval reasons tune agents and rubrics',pr:'SLOs, blameless review',kpi:'MTTR, CSAT, NPS'}
+  ];
+  var CPS=['Risk','Legal','Compliance','Privacy','Model Risk'];
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var pft=document.getElementById('pftrack'), pfd=document.getElementById('pfdetail'), pfl=document.getElementById('pfloop'), pfp=document.getElementById('pfprint'), pcur=0, pplay=[];
+  PF.forEach(function(st,i){var li=document.createElement('li');var b=document.createElement('button');b.type='button';b.className='pf-n'+(st.cp?' audit':'');b.setAttribute('role','tab');b.id='pft'+i;b.setAttribute('aria-controls','pfdetail');b.style.setProperty('--c','var('+PC[i]+')');
+    b.innerHTML='<span class="pf-ic">'+ico(st.ic)+'<em>'+(i+1)+'</em></span><span class="pf-nb"><span class="pf-nm">'+esc(st.n)+'</span><span class="pf-own">'+ico('person')+esc(st.os)+'</span></span><span class="pf-g">'+esc(st.gs)+'</span>'+(st.cp?'<span class="pf-cpm">'+CPS.map(function(c){return '<span>'+c+'</span>'}).join('')+'</span>':'');
+    b.onclick=function(){pstop();ppick(i);if(window.matchMedia&&matchMedia('(max-width:760px)').matches)pfd.scrollIntoView({behavior:'smooth',block:'nearest'});};
+    b.onkeydown=function(e){if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();e.stopPropagation();ppick((i+1)%7);document.getElementById('pft'+pcur).focus();}if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();e.stopPropagation();ppick((i+6)%7);document.getElementById('pft'+pcur).focus();}};
+    li.appendChild(b);pft.appendChild(li);});
+  function card(st,i,stepper){
+    var L=[['Decides','person','--ok','--ok-bg',st.own],['Agents assist','agent','--violet','--violet-soft',st.ag],['Evidence produced','doc','--gold','--gold-soft',st.ev],['Exit gate','gate','--warn','--warn-bg',st.gate]];
+    var h='<div class="pf-d" style="--c:var('+PC[i]+')"><div class="pf-dh"><div class="pf-dt"><small>Stage '+(i+1)+' of 7</small>';
+    if(stepper)h+='<div class="pf-step"><span>'+(i===6?'Then back to Intake':'Next: '+esc(PF[i+1].n))+'</span><button type="button" data-a="prev" aria-label="Previous stage">&lsaquo;</button><button type="button" data-a="play">'+(pplay.length?'&#10073;&#10073; Pause':'&#9654; Play')+'</button><button type="button" class="solid" data-a="next">Next &rsaquo;</button></div>';
+    h+='</div><h3>'+esc(st.n)+'</h3><p>'+esc(st.sum)+'</p></div><div class="pf-ly">';
+    L.forEach(function(l){h+='<div class="pf-l" style="--c:var('+l[2]+');--b:var('+l[3]+')"><span class="pf-li">'+ico(l[1])+l[0]+'</span><p>'+esc(l[4])+'</p></div>';});
+    h+='</div><div class="pf-ft"><span><b>Practice</b>'+esc(st.pr)+'</span><span><b>KPI</b>'+esc(st.kpi)+'</span>'+(st.cp?'<span class="cp"><b>Control partners</b>'+CPS.join(' \u00B7 ')+'</span>':'')+'</div></div>';
+    return h;}
+  function ppick(i){pcur=i;[].forEach.call(pft.querySelectorAll('.pf-n'),function(b,k){b.setAttribute('aria-selected',k===i?'true':'false');b.tabIndex=k===i?0:-1;});
+    pfl.classList.toggle('on',i===6);pfd.innerHTML=card(PF[i],i,true);pfd.setAttribute('aria-labelledby','pft'+i);
+    [].forEach.call(pfd.querySelectorAll('[data-a]'),function(b){b.onclick=function(){var a=b.dataset.a;if(a==='play'){pplay.length?pstop():pstart();return;}pstop();ppick(a==='next'?(pcur+1)%7:(pcur+6)%7);}});}
+  function pstop(){pplay.forEach(clearTimeout);pplay=[];var b=pfd.querySelector('[data-a="play"]');if(b)b.innerHTML='&#9654; Play';}
+  function pstart(){pstop();var d=(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?500:2200;var k=pcur===6?0:pcur;
+    function tick(){k++;if(k>6){pstop();return;}pplay=[setTimeout(tick,d)];ppick(k);}
+    pplay=[setTimeout(tick,d)];ppick(k);}
+  function loopgo(){pstop();ppick(0);pfl.classList.add('on');setTimeout(function(){pfl.classList.remove('on')},900);}
+  pfl.onclick=loopgo;pfl.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();loopgo();}};
+  pfp.innerHTML=PF.map(function(st,i){return card(st,i,false)}).join('');
+  function spick(i){if(i>=0&&i<7)ppick(i);}
+  ppick(0);
+
+  // "See the proposal in 60 seconds": guided tour down the landing page, with a floating Pause / Next / Close control while it runs
+  var TS=[{sec:'hero',d:6000,l:'Listen first, with a starting point'}];
+  for(var tk=0;tk<7;tk++)TS.push({sec:'sec-proposal',k:tk,d:3800,l:'The proposal \u00B7 '+PF[tk].n});
+  TS.push({sec:'sec-people',d:12000,l:'See it through LPL\u2019s people',people:1},{sec:'sec-gov',d:7000,l:'Governance built in'},{sec:'sec-proof',d:7000,l:'Proof'});
+  var tfl=document.createElement('div');tfl.className='tfl';tfl.id='tfl';tfl.hidden=true;tfl.setAttribute('role','group');tfl.setAttribute('aria-label','Guided tour');
+  tfl.innerHTML='<div class="tfl-t"><b id="tfll">Guided tour</b><span id="tflc">1 / '+TS.length+'</span></div><div class="tfl-p"><i id="tflp"></i></div><div class="tfl-b"><button type="button" id="tflpause">&#10073;&#10073; Pause</button><button type="button" id="tflnext">Next &rsaquo;</button><button type="button" id="tflx" aria-label="Close the tour">&times;</button></div>';
+  document.body.appendChild(tfl);
+  var tpb=document.getElementById('tflpause'),tlb=document.getElementById('tfll'),tcn=document.getElementById('tflc'),tpr=document.getElementById('tflp');
+  var ti=-1,tt=null,tplaying=false,tfromTour=false,tactive=false;
+  function tshow(i){ti=i;var st=TS[i];tfromTour=true;if(S[cur].dataset.name!=='Process')go(IDX['Process']);tfromTour=false;
+    [].forEach.call(document.querySelectorAll('.tour-on'),function(e){e.classList.remove('tour-on')});
+    var el=document.getElementById(st.sec);if(el){el.classList.add('tour-on');if(st.k===undefined||st.k===0)el.scrollIntoView({behavior:'smooth',block:'start'});}
+    if(st.k!==undefined){pstop();ppick(st.k);}
+    if(st.people&&typeof jselect==='function'){jselect(0);jplay();}else if(typeof jpause==='function'&&jplaying){jpause();}
+    tlb.textContent=st.l;tcn.textContent=(i+1)+' / '+TS.length;tpr.style.width=((i+1)/TS.length*100)+'%';}
+  function tsched(){clearTimeout(tt);if(!tplaying)return;tt=setTimeout(function(){if(ti>=TS.length-1){tend();return;}tshow(ti+1);tsched();},TS[ti].d);}
+  function tstart(){tactive=true;tfl.hidden=false;document.body.classList.add('touring');tplaying=true;tpb.innerHTML='&#10073;&#10073; Pause';tshow(0);tsched();}
+  function tpause(){tplaying=false;clearTimeout(tt);tpb.innerHTML='&#9654; Resume';if(typeof jpause==='function'&&jplaying)jpause();}
+  function tresume(){tplaying=true;tpb.innerHTML='&#10073;&#10073; Pause';tshow(ti);tsched();}
+  function tend(){tplaying=false;tactive=false;clearTimeout(tt);tfl.hidden=true;document.body.classList.remove('touring');[].forEach.call(document.querySelectorAll('.tour-on'),function(e){e.classList.remove('tour-on')});if(typeof jpause==='function'&&jplaying)jpause();}
+  tpb.onclick=function(){tplaying?tpause():tresume();};
+  document.getElementById('tflnext').onclick=function(){if(ti>=TS.length-1){tend();return;}tshow(ti+1);if(tplaying)tsched();};
+  document.getElementById('tflx').onclick=tend;
+  document.getElementById('tourbtn').onclick=tstart;
+  userNav=function(){if(tfromTour)return;if(tactive)tend();};
+  [].forEach.call(document.querySelectorAll('.pf-n'),function(b){b.addEventListener('click',function(){if(tplaying)tpause();});});
+  if(new URLSearchParams(location.search).get('tour')==='1')tstart();
+
+  // Hero journey console (RUNWAY "Workbench console" pattern, slowed down and visual-first):
+  // pick an LPL persona; one step at a time; the 7-stage bar fills within each step; Details and JD map on demand.
+  var JT=[['Join LPL','Get new advisors trading from day 1','Days to first trade'],['Map the book','Map every household right the first time','Mapping accuracy'],['Move accounts','Get transfer forms right the first time','NIGO rate'],['Welcome clients','Make the first client login effortless','Client activation'],['First review','Arrive at the first review fully prepared','Assets retained']];
+  var PI={
+    adv:'<circle cx="12" cy="7" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/><path d="M12 13.5l-1.3 3 1.3 2 1.3-2z"/>',
+    ins:'<path d="M3 9l9-5 9 5"/><path d="M5.5 9.5v8M10 9.5v8M14 9.5v8M18.5 9.5v8"/><path d="M3 20.5h18"/>',
+    inv:'<circle cx="8" cy="7" r="3"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0"/><path d="M15 15.5l2.5-3 2 1.5L22.5 9"/>',
+    ops:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+    scale:'<path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/>'
+  };
+  var PERS=[
+    {id:'adv',n:'Advisor',full:'Financial advisor',steps:JT},
+    {id:'ins',n:'Institution',full:'Institution partner',steps:[['Join the platform','Make onboarding a new institution simple and predictable','Time to onboard'],['Set up the program','Set up the program right the first time','Setup rework'],['Move accounts','Get bulk transfer forms right the first time','NIGO rate'],['Support their advisors','Give program advisors answers without a ticket','CSAT'],['Program review','See the program\u2019s results in one view','NPS']]},
+    {id:'inv',n:'Investor',full:'Individual investor',steps:[['Open an account','Open an account in one sitting','Client activation'],['Fund it','Get transfer forms right the first time','NIGO rate'],['First login','Make the first login effortless','CSAT'],['Ask a question','Get clear answers, fast','Time to answer'],['Annual review','See progress toward goals before the meeting','NPS']]},
+    {id:'ops',n:'Ops & service',full:'Operations & service',steps:[['Receive paperwork','Catch a missing signature before submission','NIGO rate'],['Process transfers','Move transfers straight through, without rekeying','Straight-through rate'],['Resolve exceptions','Route each exception to the right person','Time to resolve'],['Compliance review','Have the evidence ready before the review starts','Exam-ready evidence'],['Answer the advisor','Answer advisor questions on first contact','CSAT']]}
+  ];
+  var HOW=[
+    {st:[0],t:'Intake: Three Amigos agree the KPI; the insight agent reads signals; the shared BDD is scored \u2265 80.',jd:'Target-state PDLC: stage gates, decision rights, success measures',jc:'Stage gates & decision rights'},
+    {st:[1,2],t:'Design + Build: the design agent proposes the contract; coding agents draft from the BDD; a named engineer owns the PR.',jd:'Team model: agent roles, human-agent collaboration patterns',jc:'Agent roles & collaboration'},
+    {st:[3,4],t:'Test + Audit evidence: the judge agent scores it (Quality score \u2265 80); the evidence agent assembles the pack with Compliance, Privacy and Model Risk.',jd:'Embed controls with Risk, Information Security, Compliance, Legal, Privacy, Model Risk',jc:'Embed controls'},
+    {st:[5],t:'Release: golden-path CI/CD; a person approves from the evidence pack, in minutes.',jd:'PDLC platform and toolchain: CI/CD, test automation, observability',jc:'Platform & toolchain'},
+    {st:[6],t:'Measure: the KPI, CSAT and NPS re-rank the backlog; approval reasons tune agents and rubrics.',jd:'Outcome-based measures: cycle time, quality, developer experience, business value',jc:'Outcome-based measures'}
+  ];
+  var SCALE={n:'Scale',op:'Pilot one team, then scale in waves',t:'Skills development, coaching and adoption support take the path from one pilot team to every team.',jd:'Organizational transformation and workforce evolution',jc:'Workforce evolution'};
+  var SN=['Intake','Design','Build','Test','Audit evidence','Release','Measure'];
+  var STEP_MS=5600, SEG_MS=520, SEG_START=500; // ~5.6 s per step; the bar fills over ~3.6 s, then holds
+  var jcp=document.getElementById('jcp'),jcs=document.getElementById('jcs'),jcc=document.getElementById('jcc'),jcpb=document.getElementById('jcplay'),jcjd=document.getElementById('jcjd'),jcEl=document.getElementById('jc');
+  var jper=0,jstep=0,jtm=[],jplaying=false,jhover=false,jdOpen=false;
+  var JRM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function pico(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+PI[k]+'</svg>';}
+  PERS.forEach(function(pp,i){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.innerHTML=pico(pp.id)+'<span></span>';b.querySelector('span').textContent=pp.n;b.onclick=function(){jselect(i)};jcp.appendChild(b);});
+  function live(k){[].forEach.call(document.querySelectorAll('.pf-n'),function(n,i){n.classList.toggle('live',i===k)});}
+  function jclear(){jtm.forEach(clearTimeout);jtm=[];}
+  function setPlayBtn(){jcpb.innerHTML=jplaying?'&#10073;&#10073; Pause':(jstep>=5?'&#8635; Replay':'&#9654; Play');jcEl.classList.toggle('playing',jplaying);}
+  function strip(){var st=PERS[jper].steps;jcs.innerHTML='';st.concat([[SCALE.n]]).forEach(function(x,i){var li=document.createElement('li');var b=document.createElement('button');b.type='button';b.className=(i<jstep?'done':i===jstep?'cur':'')+(i===5?' sc':'');b.setAttribute('aria-label','Step '+(i+1)+': '+x[0]);b.innerHTML='<i></i><span></span>';b.querySelector('span').textContent=x[0];b.onclick=function(){jpause();jshow(i,false)};li.appendChild(b);jcs.appendChild(li);});}
+  function jcard(i){var pp=PERS[jper],end=i===5,x=end?null:pp.steps[i],h=end?SCALE:HOW[i],st=end?[0,1,2,3,4,5,6]:h.st;
+    return '<div class="jc-card'+(end?' end':'')+'"><div class="jc-top"><span class="jc-av">'+pico(end?'scale':pp.id)+'</span><div class="jc-tt"><small>'+(end?'Then':'Step '+(i+1)+' of 5')+' &middot; '+esc(end?SCALE.n:x[0])+'</small><h4>'+esc(end?SCALE.op:x[1])+'</h4></div></div>'+
+      '<div class="jc-ch">'+(end?'':'<span class="kpi">KPI &middot; '+esc(x[2])+'</span>')+'<span class="jdc">JD &middot; '+esc(h.jc)+'</span></div>'+
+      '<div class="jc-bar2">'+SN.map(function(n,k){return '<i class="'+(st.indexOf(k)>-1?'em':'')+'"><span>'+n+'</span></i>'}).join('')+'</div>'+
+      '<details class="jc-det"><summary>Details</summary><p>'+esc(h.t)+'</p><p class="jdl"><b>JD R-054699:</b> '+esc(h.jd)+'</p></details></div>';}
+  function jshow(i,animate){jclear();jstep=i;jdOpen=false;jcjd.setAttribute('aria-pressed','false');strip();jcc.innerHTML=jcard(i);setPlayBtn();
+    var det=jcc.querySelector('.jc-det');det.addEventListener('toggle',function(){if(det.open)jpause();});
+    var segs=jcc.querySelectorAll('.jc-bar2 i');
+    if(!animate||JRM){[].forEach.call(segs,function(s){s.classList.add('on')});live(-1);return;}
+    for(var k=0;k<7;k++){(function(k){jtm.push(setTimeout(function(){segs[k].classList.add('on');live(k);},SEG_START+SEG_MS*k));})(k);}
+    jtm.push(setTimeout(function(){var em=i<5?HOW[i].st[0]:-1;live(em);},SEG_START+SEG_MS*7));
+    jtm.push(setTimeout(function(){if(!jplaying)return;if(i>=5){jplaying=false;live(-1);setPlayBtn();return;}jshow(i+1,true);},STEP_MS));}
+  function jselect(i){jpause();jper=i;[].forEach.call(jcp.children,function(b,k){b.setAttribute('aria-selected',k===i?'true':'false')});jshow(0,false);}
+  function jplay(){jhover=false;if(jstep>=5)jstep=0;jplaying=true;jshow(jstep,true);}
+  function jpause(){jhover=false;jclear();jplaying=false;live(-1);var segs=jcc.querySelectorAll('.jc-bar2 i');[].forEach.call(segs,function(s){s.classList.add('on')});setPlayBtn();}
+  function jdmap(){if(jdOpen){jshow(jstep,false);return;}jpause();jdOpen=true;jcjd.setAttribute('aria-pressed','true');var st=PERS[jper].steps;
+    jcc.innerHTML='<div class="jc-card jdm"><small class="jdh">How this maps to the JD &middot; R-054699</small><ul>'+st.map(function(x,i){return '<li><span>'+esc(x[0])+'</span><b>'+esc(HOW[i].jc)+'</b></li>'}).join('')+'<li><span>Scale</span><b>'+esc(SCALE.jc)+'</b></li></ul></div>';}
+  jcpb.onclick=function(){jplaying?jpause():jplay();};
+  document.getElementById('jcnext').onclick=function(){jpause();jshow(jstep>=5?0:jstep+1,false);};
+  document.getElementById('jcback').onclick=function(){jpause();jshow(jstep<=0?0:jstep-1,false);};
+  jcjd.onclick=jdmap;
+  // pause on hover; resume the current step when the pointer leaves
+  jcEl.addEventListener('mouseenter',function(){if(jplaying){jhover=true;jclear();jplaying=false;setPlayBtn();jcpb.innerHTML='&#10073;&#10073; Paused';}});
+  jcEl.addEventListener('mouseleave',function(){if(jhover){jhover=false;jplaying=true;jshow(jstep,true);}});
+  jselect(0); // step 1 shown static; nothing plays until Play is pressed
+
+  // Model I loop + story player
+  var LP=[['Intake','Signals, KPI and BDD'],['Design','Architect approves'],['Build','Creator agents'],['Test','Judge agents and tests'],['Audit evidence','Pack assembled'],['Release','Owner signs off'],['Measure','NIGO, CSAT and NPS']];
+  var ST=[
+    ['ai','AI \u2192 people','Intake','AI read three months of rejected transfers, advisor tickets and call notes; top theme: a missing signature. A creator agent drafted the MVP and a BDD file, and Product, QE and Compliance approved it.'],
+    ['cr','Design agent \u2192 architect','Design','A design agent proposed a pre-check API and an inline alert. The architect approved it, with client data kept in boundary.'],
+    ['cr','Coding agent \u2192 engineer','Build','A coding agent drafted the code and unit tests from the BDD. The engineer reviewed and merged.'],
+    ['jg','Judge agent','Test','The judge agent found two missing negative tests. They were added and the quality score reached 86, above the gate.'],
+    ['cr','Evidence agent \u2192 partners','Audit evidence','The evidence pack assembled itself in the pipeline: tests, scans, compliance and privacy checks.'],
+    ['hu','Release owner','Release','The release owner reviewed the pack and approved it in minutes.'],
+    ['ai','AI \u2192 product','Measure','The NIGO rate is tracked weekly. Fewer rejected forms, faster transfers, and the next advisor theme is ranked.']
+  ];
+  var svg2=document.getElementById('loop2'), pcf=document.getElementById('pcf'), pck=document.getElementById('pck'), cur2=0, ptimer=null;
+  if(svg2){
+    var cx=180,cy=186,R=128,out=svg2.querySelector('title').outerHTML;
+    out+='<circle class="lp-ring" cx="'+cx+'" cy="'+cy+'" r="'+R+'"/>';
+    out+='<g class="lp-spin"><circle class="lp-dot" cx="'+cx+'" cy="'+(cy-R)+'" r="6"/></g>';
+    LP.forEach(function(n,i){var ang=(-90+i*360/LP.length)*Math.PI/180,x=cx+R*Math.cos(ang),y=cy+R*Math.sin(ang);
+      var lx=cx+(R+20)*Math.cos(ang),ly=cy+(R+20)*Math.sin(ang),anc=Math.abs(Math.cos(ang))<0.25?'middle':(Math.cos(ang)>0?'start':'end'),dy=Math.sin(ang)<-0.8?-12:(Math.sin(ang)>0.8?16:4);
+      out+='<g class="lp-g" data-i="'+i+'" tabindex="0" role="button" aria-label="'+n[0]+'"><circle class="lp-node" cx="'+x+'" cy="'+y+'" r="11"/><text class="lp-n" x="'+x+'" y="'+(y+4)+'" text-anchor="middle">'+(i+1)+'</text><text class="lp-t" x="'+lx+'" y="'+(ly+dy)+'" text-anchor="'+anc+'">'+n[0]+'</text><text class="lp-s" x="'+lx+'" y="'+(ly+dy+15)+'" text-anchor="'+anc+'">'+n[1]+'</text></g>';});
+    out+='<circle class="lp-core" cx="'+cx+'" cy="'+cy+'" r="60"/><text class="lp-c1" x="'+cx+'" y="'+(cy-8)+'" text-anchor="middle">ADVISORS AND</text><text class="lp-c2" x="'+cx+'" y="'+(cy+16)+'" text-anchor="middle">their clients</text>';
+    svg2.innerHTML=out;
+    [].forEach.call(svg2.querySelectorAll('.lp-g'),function(g){var go2=function(){stopPlay();show2(+g.dataset.i)};g.addEventListener('click',go2);g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go2()}})});
+  }
+  function show2(i){cur2=Math.max(0,Math.min(ST.length-1,i));
+    if(svg2)[].forEach.call(svg2.querySelectorAll('.lp-g'),function(g){g.classList.toggle('on',+g.dataset.i===cur2);g.classList.toggle('done',+g.dataset.i<cur2)});
+    pcf.innerHTML='';ST.slice(0,cur2+1).forEach(function(st,k){var li=document.createElement('li');li.className='pc-m '+st[0]+(k===cur2?' now':'');var h=document.createElement('small');h.textContent=(k+1)+' \u00b7 '+st[2]+' \u00b7 '+st[1];var p=document.createElement('p');p.textContent=st[3];li.appendChild(h);li.appendChild(p);pcf.appendChild(li);});
+    pcf.scrollTop=pcf.scrollHeight; pck.textContent='Step '+(cur2+1)+' of '+ST.length;
+    document.getElementById('pcnext').textContent=cur2===ST.length-1?'Start over':'Next \u203a';}
+  function stopPlay(){if(ptimer){clearInterval(ptimer);ptimer=null;document.getElementById('pcplay').textContent='\u25B6 Play';}}
+  if(pcf){
+    document.getElementById('pcnext').onclick=function(){stopPlay();show2(cur2===ST.length-1?0:cur2+1)};
+    document.getElementById('pcprev').onclick=function(){stopPlay();show2(cur2-1)};
+    document.getElementById('pcplay').onclick=function(){if(ptimer){stopPlay();return;} if(cur2===ST.length-1)show2(0); this.textContent='\u275A\u275A Pause'; ptimer=setInterval(function(){if(cur2>=ST.length-1){stopPlay();return;} show2(cur2+1)},2600)};
+    show2(0);
+  }
+
+  // Journey: three layers
+  var STEPS=['Join LPL','Map the book','Move accounts','Welcome clients','First review'];
+  var LAY=[
+    ['Customer journey','advisor','--teal',['Join LPL','Map the book','Move accounts','Welcome clients','First review']],
+    ['Business process','LPL operations','--violet',['Contract and registration','Account set-up','Transfer and custody','Compliance review','Review and retention']],
+    ['System journey','platforms','--accent',['Recruiting CRM, licensing','Onboarding portal, data mapping','Transfer and clearing APIs','Client portal, e-sign','Advisor workstation, analytics']]
+  ];
+  var INFO=[
+    ['Licensed and trading fast','“Get me set up so I can serve clients.”','Days to first trade','Agent checks licenses and paperwork before day 1'],
+    ['Every household set up right','“Match my book to LPL accounts.”','Mapping accuracy','Mapping agent drafts, judge agent verifies'],
+    ['Clients moved without hassle','“Don’t make my clients redo forms.”','NIGO rate','Catch NIGO errors before submission'],
+    ['Clients confident on day 1','“Help my clients feel at home.”','Client activation','Personalized, compliance-reviewed welcome'],
+    ['Keep every client long term','“Give me time to advise, not chase.”','Assets retained at 90 days','Review-prep agent for the first meeting']
+  ];
+  var layers=document.getElementById('layers'), jside=document.getElementById('jside'), jsel=2;
+  LAY.forEach(function(l,r){
+    var row=document.createElement('div'); row.className='lrow'; row.style.setProperty('--c','var('+l[2]+')');
+    var h=document.createElement('div'); h.className='lh'; h.innerHTML='<b></b><span></span>'; h.querySelector('b').textContent=l[0]; h.querySelector('span').textContent=l[1]; row.appendChild(h);
+    l[3].forEach(function(t,i){ var b=document.createElement('button'); b.type='button'; b.className='lc'; b.dataset.i=i; b.textContent=t; b.onclick=function(){jpick(i)}; row.appendChild(b); });
+    layers.appendChild(row);
+  });
+  function jpick(i){ jsel=i; [].forEach.call(layers.querySelectorAll('.lc'),function(b){b.classList.toggle('on',+b.dataset.i===i)});
+    var d=INFO[i]; jside.innerHTML='';
+    var h=document.createElement('h3'); h.textContent=(i+1)+'. '+STEPS[i]; jside.appendChild(h);
+    [['Goal',d[0]],['Intent',d[1]],['KPI',d[2]],['Opportunity',d[3]]].forEach(function(p,k){ var r=document.createElement('div'); r.className='kv'+(k===3?' opp':''); var s=document.createElement('small'); s.textContent=p[0]; var t=document.createElement('p'); t.textContent=p[1]; r.appendChild(s); r.appendChild(t); jside.appendChild(r); });
+    if(i===2){ var b=document.createElement('button'); b.type='button'; b.className='btn'; b.textContent='Turn this into an MVP →'; b.onclick=function(){go(S.findIndex(function(s){return s.dataset.name==='Walkthrough'}))}; jside.appendChild(b); }
+  }
+  jpick(2);
+
+  // Gates
+  var G=[['Dev','unit + SAST'],['SI','contracts'],['QA','DAST + regression'],['UAT','business sign-off'],['Pre-prod','load + resiliency'],['Prod','human approves']];
+  var pipe=document.getElementById('pipe'), log=document.getElementById('log'), btn=document.getElementById('go'), timers=[];
+  function reset(){timers.forEach(clearTimeout);timers=[];pipe.innerHTML='';G.forEach(function(g){var d=document.createElement('div');d.className='gate';d.innerHTML='<b></b><div class="sc">&ndash;</div><small></small>';d.querySelector('b').textContent=g[0];d.querySelector('small').textContent=g[1];pipe.appendChild(d);});}
+  reset();
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, T=reduce?150:700;
+  var steps=[[0,88,'pass','Dev: 88, promoted.'],[1,91,'pass','SI: 91, promoted.'],[2,72,'block','QA: 72, blocked. Judge agent flags two missing negative tests.'],[2,86,'pass','Tests added. QA: 86, promoted.'],[3,90,'pass','UAT: 90, business signs off.'],[4,89,'pass','Pre-prod: 89, load and resiliency pass.'],[5,94,'pass','Prod: evidence pack ready. Human approves in minutes.']];
+  btn.onclick=function(){reset();btn.disabled=true;steps.forEach(function(s,k){timers.push(setTimeout(function(){var g=pipe.children[s[0]];[].forEach.call(pipe.children,function(x){x.classList.remove('live')});g.classList.remove('pass','block');g.classList.add(s[2],'live');g.querySelector('.sc').textContent=s[1];log.textContent=s[3];if(k===steps.length-1)btn.disabled=false;},T*(k+1)));});};
+})();
+</script>
+<script data-goatcounter="https://soniamalik78.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>(function(){var D=[{"n": "Discovery", "m": "Semi-autonomous, human approves", "a": "Journey agent drafts customer journeys and opportunities", "h": "Product owner approves the problem worth solving", "e": "Journey, intent and KPI on record"}, {"n": "Design", "m": "Semi-autonomous, human approves", "a": "Creator agents draft MVP, features and BDD stories; judge agents score them", "h": "Architect and product owner approve", "e": "Rubric scores and approval reasons logged"}, {"n": "Development", "m": "Semi-autonomous, human approves", "a": "Coding and code-review agents assist engineers", "h": "Engineer owns and approves every merge", "e": "Who wrote, who reviewed, which model"}, {"n": "Testing", "m": "Autonomous agent", "a": "Agents generate, run and triage tests; flaky tests flagged", "h": "QE lead reviews gaps the agents surface", "e": "Coverage, pass rate and security scans"}, {"n": "Deployment", "m": "Human-in-the-loop gate", "a": "Quality score computed for every promotion", "h": "A named human approves release, no score no promotion", "e": "Evidence pack per release"}, {"n": "Operations", "m": "Autonomous agent", "a": "Agents watch telemetry and spot incident patterns", "h": "On-call engineer decides the fix", "e": "Incidents linked to changes"}, {"n": "Continuous improvement", "m": "Semi-autonomous, human approves", "a": "Outcomes and approval gaps re-rank the backlog and tune agents", "h": "Leaders reprioritize with Product", "e": "Trend of quality, speed and CSAT"}],det=document.getElementById('jxdet'),bs=document.querySelectorAll('.jx-st');function show(i){var d=D[i];bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.i==i?'true':'false')});det.innerHTML='<div><b>'+d.n+' &middot; agents</b>'+d.a+'</div><div><b>People decide</b>'+d.h+'</div><div><b>Evidence</b>'+d.e+'</div>';}bs.forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.i)})});show(0);})();</script>
+</body>
+</html>
