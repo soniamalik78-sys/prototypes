@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>How Pearson Turns Learning Into Careers, With AI Built In · TRAILHEAD work sample by Sonia Malik</title>
+<style>
+:root{--ink:#14213D;--muted:#5B6475;--line:#E3E7EF;--bg:#F7F8FB;--card:#fff;--brand:#0B4F8A;--accent:#7A3EF0;--teal:#0E8A7E;--amber:#B86E00;--red:#B3261E;--soft:#EEF3FA}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+a{color:var(--brand)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:56px}
+.brand{font-weight:800;letter-spacing:2px;color:var(--brand)}
+.tag{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+nav{margin-left:auto;display:flex;gap:2px;flex-wrap:nowrap;flex-shrink:0}
+nav a{font-size:13px;text-decoration:none;color:var(--ink);padding:6px 10px;border-radius:8px}
+nav a:hover{background:var(--soft)}
+nav a.cta{background:var(--brand);color:#fff}
+.hero{padding:22px 0 6px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent)}
+h1{font-size:30px;line-height:1.15;margin:6px 0 8px}
+.lede{font-size:16px;color:#2B3447;max-width:900px;margin:0}
+.lls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.pill{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.pill b{color:var(--brand)}
+section{padding:20px 0}
+h2{font-size:22px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+/* journey */
+.journey{display:grid;grid-template-columns:280px 1fr;gap:16px}
+.personas{display:flex;flex-direction:column;gap:8px}
+.persona{all:unset;cursor:pointer;display:block;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px}
+.persona:focus-visible{outline:3px solid var(--accent)}
+.persona.on{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand) inset;background:var(--soft)}
+.persona .n{font-weight:700}
+.persona .d{font-size:12.5px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.step{all:unset;cursor:pointer;text-align:center;border-radius:10px;padding:10px 6px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:14px}
+.step small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
+.step.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.step.on small{color:#D9E6F5}
+.step:focus-visible{outline:3px solid var(--accent)}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{border-radius:10px;padding:12px;font-size:14px}
+.box h4{margin:0 0 6px;font-size:12px;letter-spacing:.6px;text-transform:uppercase}
+.today{background:#FFF6F5;border:1px solid #F3D3CF}.today h4{color:var(--red)}
+.future{background:#F2FBF9;border:1px solid #CBEBE5}.future h4{color:var(--teal)}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.meta div{background:var(--bg);border-radius:10px;padding:10px;font-size:13px}
+.meta b{display:block;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.play{margin-top:10px;display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.btn{all:unset;cursor:pointer;background:var(--accent);color:#fff;font-weight:700;font-size:13px;border-radius:8px;padding:7px 12px}
+.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+/* platform */
+.layers{display:grid;gap:8px}
+.layer{display:grid;grid-template-columns:200px 1fr;gap:12px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.layer .k{font-weight:800;color:var(--brand)}
+.layer .k small{display:block;color:var(--muted);font-weight:500;font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;background:var(--soft);border-radius:8px;padding:4px 8px}
+.chip.g{background:#F1EAFE}
+.lane3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+.lane3 div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--brand);border-radius:12px;padding:10px;font-size:13.5px}
+.lane3 div:nth-child(2){border-top-color:var(--teal)}.lane3 div:nth-child(3){border-top-color:var(--accent)}
+.lane3 b{display:block;font-size:15px}
+.note{font-size:12.5px;color:var(--muted);margin-top:8px}
+/* scorecard */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi .v{font-size:22px;font-weight:800;color:var(--brand)}
+.kpi .l{font-size:13px}
+.kpi .s{font-size:11.5px;color:var(--muted)}
+.tabs{display:flex;gap:6px;margin:14px 0 8px;flex-wrap:wrap}
+.tab{all:unset;cursor:pointer;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+.ill{display:inline-block;font-size:11px;font-weight:700;color:var(--amber);background:#FFF5E6;border-radius:6px;padding:2px 6px}
+/* 90 days */
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.days .card h3{margin:0 0 6px;font-size:16px}
+.days ul,.why ul{margin:0;padding-left:18px;font-size:14px}
+.days li,.why li{margin-bottom:5px}
+.why{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+.proof{display:grid;gap:8px}
+.proof div{background:#fff;border-left:4px solid var(--teal);border-radius:8px;padding:9px 12px;font-size:14px}
+footer{padding:22px 0 40px;color:var(--muted);font-size:12.5px}
+@media(max-width:1100px){.tag{display:none}}@media(max-width:860px){.journey,.why{grid-template-columns:1fr}.personas{flex-direction:row;overflow-x:auto}.persona{min-width:210px}.kpis{grid-template-columns:repeat(2,1fr)}.days,.lane3{grid-template-columns:1fr}.layer{grid-template-columns:1fr}.tag{display:none}h1{font-size:24px}}
+@media(max-width:560px){.steps{grid-template-columns:repeat(2,1fr)}.compare,.meta{grid-template-columns:1fr}nav a:not(.cta){display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<span class="brand">TRAILHEAD</span>
+<span class="tag">Work sample · Pearson SVP, Product Engineering (Early Career &amp; Workforce) · Sonia Malik</span>
+<nav>
+<a href="#journey">Journey</a><a href="#platform">Platform</a><a href="#scorecard">Scorecard</a><a href="#days">90 days</a><a href="#why">Why me</a>
+<a class="cta" href="mailto:sonia.malik78@gmail.com?subject=TRAILHEAD%20%E2%80%93%20Pearson">Talk it through</a>
+</nav>
+</div></header>
+
+<div class="wrap">
+<div class="hero">
+<div class="eyebrow">Interactive work sample · Early Career &amp; Workforce</div>
+<h1>How Pearson Turns Learning Into Careers, With AI Built In</h1>
+<p class="lede">One AI-first product platform across <b>Learn</b>, <b>Explore</b> and <b>Verify</b>, so a learner's path from middle school to a first job is connected, every district, college and employer sees outcomes, and Career Studio scales from pilot to 2027 launch without putting revenue or trust at risk.</p>
+<div class="lls">
+<span class="pill"><b>Learn</b> · CTE titles, eDynamic Learning</span>
+<span class="pill"><b>Explore</b> · Career Ready, Career Explorer, Learning Blade</span>
+<span class="pill"><b>Verify</b> · Certiport certifications, Credly badges</span>
+<span class="pill"><b>Connect</b> · Career Studio for School and for Work</span>
+</div>
+</div>
+
+<!-- JOURNEY -->
+<section id="journey">
+<h2>Follow one learner from curiosity to credential to job</h2>
+<p class="sub">Pick a learner, then click a stage to see what changes, how AI helps, the guardrail, and the measure leaders act on. Illustrative scenario built from public Pearson information, not Pearson systems.</p>
+<div class="journey">
+<div class="personas" role="tablist" aria-label="Learners">
+<button class="persona on" data-p="maya" role="tab" aria-selected="true"><div class="n">Maya, grade 8</div><div class="d">District using Career Studio for School · curious about healthcare</div></button>
+<button class="persona" data-p="jordan" role="tab" aria-selected="false"><div class="n">Jordan, 34, career changer</div><div class="d">Community college program on Career Studio for Work · IT support</div></button>
+<button class="persona" data-p="employer" role="tab" aria-selected="false"><div class="n">Regional hospital network</div><div class="d">Employer partner hiring entry-level health and IT talent</div></button>
+</div>
+<div class="card">
+<div class="steps" role="tablist" aria-label="Stages">
+<button class="step on" data-s="0">Explore<small>find a path</small></button>
+<button class="step" data-s="1">Learn<small>build skills</small></button>
+<button class="step" data-s="2">Verify<small>earn a credential</small></button>
+<button class="step" data-s="3">Work<small>land and grow</small></button>
+</div>
+<div class="compare">
+<div class="box today"><h4>Today (hypothesis)</h4><div id="jt"></div></div>
+<div class="box future"><h4>AI-first, one platform</h4><div id="jf"></div></div>
+</div>
+<div class="meta">
+<div><b>AI does</b><span id="ja"></span></div>
+<div><b>Guardrail</b><span id="jg"></span></div>
+<div><b>Leaders act on</b><span id="jm"></span></div>
+</div>
+<div class="play"><button class="btn" id="playBtn">▶ Play the journey</button><span id="playNote">Steps through all four stages for the selected learner.</span></div>
+</div>
+</div>
+</section>
+
+<!-- PLATFORM -->
+<section id="platform">
+<h2>One horizontal platform, three businesses on top</h2>
+<p class="sub">Build the shared layers once, then let Learn, Explore and Verify product teams ship on them. Mature platforms are modernized behind stable interfaces, so customers and revenue never feel the cutover.</p>
+<div class="lane3">
+<div><b>Learn</b>CTE curriculum and eDynamic Learning courses and simulations, adaptive by skill gap.</div>
+<div><b>Explore</b>Career Ready assessments, Career Explorer and pathway planning with district dashboards.</div>
+<div><b>Verify</b>Certiport certifications and Credly badges as portable proof employers trust.</div>
+</div>
+<div class="layers">
+<div class="layer"><div class="k">Learner and skills graph<small>shared data spine</small></div><div class="chips"><span class="chip">One learner profile across products</span><span class="chip">Skills ontology linking course, assessment and credential</span><span class="chip">Consent and role-based access by age group</span></div></div>
+<div class="layer"><div class="k">AI services<small>governed, reusable</small></div><div class="chips"><span class="chip g">AI tutor and success-coach assist</span><span class="chip g">Pathway recommendations with reasons shown</span><span class="chip g">Content and item generation with expert review</span><span class="chip g">Advisor and district insight summaries</span></div></div>
+<div class="layer"><div class="k">AI quality gate<small>before anything ships</small></div><div class="chips"><span class="chip">Golden datasets per AI feature</span><span class="chip">Creator and judge agents with rubrics, humans approve</span><span class="chip">Bias and age-appropriateness checks</span><span class="chip">OWASP LLM Top 10 and red-team tests</span><span class="chip">Release score gates promotion</span></div></div>
+<div class="layer"><div class="k">Modernization path<small>no big-bang rewrites</small></div><div class="chips"><span class="chip">Wrap legacy platforms with stable APIs</span><span class="chip">Move one capability at a time behind feature flags</span><span class="chip">Test impact analysis so regression stays fast</span><span class="chip">Incident patterns feed prevention</span></div></div>
+<div class="layer"><div class="k">Trust and compliance<small>designed in</small></div><div class="chips"><span class="chip">Student data privacy (for example FERPA and COPPA)</span><span class="chip">Accessibility as a release criterion</span><span class="chip">Assessment integrity for credentials</span><span class="chip">Audit trail for every AI decision</span></div></div>
+</div>
+<p class="note">Horizontal by design: one learner profile, one metric dictionary and one release score, so School, College and Workforce products are compared like for like. Proposed design, to be validated with Pearson's teams.</p>
+</section>
+
+<!-- SCORECARD -->
+<section id="scorecard">
+<h2>Scorecard: brief for the C-suite, detailed for VPs and Directors</h2>
+<p class="sub"><span class="ill">Illustrative targets, not Pearson data</span> The baseline comes first in the 90 days; these show the shape of what I would measure.</p>
+<div class="kpis">
+<div class="kpi"><div class="v">+25%</div><div class="l">Learners completing a pathway to a credential</div><div class="s">Explore → Verify conversion</div></div>
+<div class="kpi"><div class="v">2027</div><div class="l">Career Studio from pilot to general availability</div><div class="s">on plan, no customer-found Sev1s</div></div>
+<div class="kpi"><div class="v">≥95%</div><div class="l">AI answers passing trusted-answer checks</div><div class="s">release bar for every AI feature</div></div>
+<div class="kpi"><div class="v">2×</div><div class="l">Release cadence on modernized platforms</div><div class="s">with stable renewal and revenue</div></div>
+</div>
+<div class="tabs" role="tablist" aria-label="Segments">
+<button class="tab on" data-t="school">Career Studio for School</button>
+<button class="tab" data-t="work">Career Studio for Work</button>
+<button class="tab" data-t="verify">Certifications</button>
+<button class="tab" data-t="eng">Engineering health</button>
+</div>
+<table><thead><tr><th>Measure</th><th>Owner</th><th>What a Director does when it slips</th></tr></thead><tbody id="tbody"></tbody></table>
+</section>
+
+<!-- 90 DAYS -->
+<section id="days">
+<h2>First 90 days</h2>
+<p class="sub">Learn first, baseline second, then scale what works.</p>
+<div class="days">
+<div class="card"><h3>Days 1–30 · Listen and baseline</h3><ul><li>Meet product, engineering, sales and the GM; sit with district and college customers in the Career Studio pilots</li><li>Map the platform estate: what is mature, what is shared, where revenue depends on it</li><li>Baseline cycle time, defects, AI use and pathway conversion</li></ul></div>
+<div class="card"><h3>Days 31–60 · One platform plan</h3><ul><li>Agree the learner profile and skills graph as the shared spine</li><li>Stand up the AI quality gate for the first tutor or coach feature</li><li>Pick one mature platform capability to modernize behind an API</li></ul></div>
+<div class="card"><h3>Days 61–90 · Ship and report</h3><ul><li>First release through the gate, measured against the baseline</li><li>Roadmap and investment view with ROI for the GM and Finance</li><li>Org design: shared platform team plus product-aligned teams</li></ul></div>
+</div>
+</section>
+
+<!-- WHY ME -->
+<section id="why">
+<h2>Why me</h2>
+<div class="why">
+<div class="proof">
+<div><b>Former Pearson QA Manager (2012–2015)</b>, who revitalized quality engineering for Pearson's education and digital publishing platforms.</div>
+<div><b>350+ engineers on governed AI in 13 months at S&amp;P Global</b>, on an AI developer platform stood up in 6 months, with production defects down 20% in 6 months.</div>
+<div><b>Features per PI up 30% and NPS up 5 points</b> after turning customer journeys into MVPs, features and BDD scenarios across 10 scrum teams.</div>
+<div><b>An AI decision-support product led to launch readiness</b> for S&amp;P Global Ratings, with human decision rights, explainable rationale, audit trail and drift and bias monitoring; analysts' time to a recommended rating fell 30% in UAT.</div>
+<div><b>Organizations built from scratch</b> at Prudential, Audible, TheMarkets.com and SanPulse; 17 promotions including 2 to Director at S&amp;P Global.</div>
+<div><b>Accessibility and non-functional quality at Audible</b> helped lift search ranking from 5th to 3rd and contributed $50M+ revenue.</div>
+</div>
+<div class="card">
+<h3 style="margin-top:0">What I'd learn first</h3>
+<ul>
+<li>Which Career Studio pilot signals matter most to districts, colleges and employers</li>
+<li>Where the Learn, Explore and Verify platforms already share data, and where they don't</li>
+<li>Which AI features already reach learners, and how they are evaluated today</li>
+<li>Which platforms carry the most revenue, so modernization protects them first</li>
+</ul>
+<p style="margin:12px 0 0"><button class="btn ghost" onclick="location.href='mailto:sonia.malik78@gmail.com?subject=TRAILHEAD%20%E2%80%93%20Pearson'">Talk it through with Sonia</button></p>
+</div>
+</div>
+</section>
+
+<footer>
+<p><b>About this work sample.</b> TRAILHEAD is an illustrative concept by Sonia Malik for the SVP, Product Engineering role. It is built only from public information about Pearson's Early Careers strategy (Learn, Explore, Verify), the Pearson Career Ready portfolio and the Career Studio products announced in October 2026. It does not use or represent Pearson data, systems or plans; all targets are illustrative.</p>
+<p>Public sources: <a href="https://www.pearson.com/en-us/career-ready/career-studio.html" target="_blank" rel="noopener">Pearson Career Studio</a> · <a href="https://plc.pearson.com/sites/pearson-corp/files/2026-05/introduction-to-pearson-2026.pdf" target="_blank" rel="noopener">Introduction to Pearson, May 2026</a></p>
+<p>© 2026 Sonia Malik · <a href="https://www.linkedin.com/in/sonia-malik-b059705" target="_blank" rel="noopener">LinkedIn</a></p>
+</footer>
+</div>
+
+<script>
+const J={
+maya:[
+{t:"Career exploration happens late and in separate tools; Maya's interests and grades don't connect to a pathway.",f:"A short career-interest assessment links to healthcare pathways and the courses that lead there, in one place her counselor also sees.",a:"Suggests 3 pathways with the reason for each, in plain language for a 13-year-old.",g:"Age-appropriate content checks; no profiling beyond what the district consents to.",m:"Students with a pathway plan by grade 9"},
+{t:"Elective and CTE courses aren't tied to her goal, so she can't see why they matter.",f:"eDynamic Learning courses and simulations are sequenced to her pathway, with an AI study helper inside the course.",a:"Explains concepts and points to the next lesson; it never gives assessment answers.",g:"Tutor answers pass golden-set and bias checks before release; teachers can see the conversation.",m:"Course completion and mastery by pathway"},
+{t:"Certifications feel far away for a middle schooler.",f:"Early, age-right milestones build toward a first industry certification in high school.",a:"Predicts readiness for the next milestone and flags support needs to the teacher.",g:"Readiness predictions are advisory; teachers decide.",m:"Students on track for a first certification"},
+{t:"Districts struggle to report outcomes beyond graduation.",f:"District dashboards show pathway progress and credential outcomes for reporting and program planning.",a:"Summarizes trends for district leaders, with sources.",g:"Aggregated, privacy-safe reporting only.",m:"District renewal and expansion"}],
+jordan:[
+{t:"Jordan doesn't know which IT roles fit his experience or how long retraining takes.",f:"A skills check maps what he already knows to IT support roles and shows a realistic timeline.",a:"Matches prior experience to role requirements and explains the gaps.",g:"Recommendations show their reasons; no hidden scoring.",m:"Enrolment to first module start"},
+{t:"Adult learners drop out when work and family get busy.",f:"Career Studio for Work training with an AI tutor and a human success coach who sees risk early.",a:"Flags drop-out risk and drafts a coach check-in.",g:"Coach approves every outreach; AI tutor evaluated against rubrics before release.",m:"Program completion rate"},
+{t:"Exam prep and the certification exam are separate journeys.",f:"Practice and the exam voucher are built into the program, leading to a Certiport certification and a Credly badge.",a:"Targets practice to his weakest objectives.",g:"Assessment integrity: practice never exposes live exam items.",m:"First-attempt certification pass rate"},
+{t:"A certificate on paper doesn't reach the hiring manager.",f:"A verified, portable badge employers recognize, linked to partner roles.",a:"Matches the credential to open roles at partner employers.",g:"Learner controls who sees the profile.",m:"Credential to interview to hire"}],
+employer:[
+{t:"The hospital can't find enough entry-level health and IT talent nearby.",f:"Partner pathways show local learners in the pipeline for its roles.",a:"Forecasts the regional talent pipeline by role.",g:"Only consented, aggregated learner data.",m:"Pipeline size per partner role"},
+{t:"Training isn't aligned to the skills the hospital actually needs.",f:"Program content maps to the employer's role skills, reviewed with its team.",a:"Highlights skill gaps between curriculum and role.",g:"Experts approve every curriculum change.",m:"Skills coverage versus role profile"},
+{t:"Hard to trust that a candidate's skills are real.",f:"Industry-recognized certifications and verified Credly badges.",a:"Verifies credential authenticity instantly.",g:"Tamper-evident credential records.",m:"Time to verify a candidate"},
+{t:"No line of sight from training spend to retention.",f:"Hire, 90-day retention and upskilling outcomes visible per program.",a:"Summarizes outcomes for workforce and HR leaders.",g:"Privacy-safe reporting.",m:"90-day retention of program hires"}]};
+let P="maya",S=0,timer=null;
+function render(){const d=J[P][S];
+document.getElementById('jt').textContent=d.t;document.getElementById('jf').textContent=d.f;
+document.getElementById('ja').textContent=d.a;document.getElementById('jg').textContent=d.g;document.getElementById('jm').textContent=d.m;
+document.querySelectorAll('.step').forEach((b,i)=>{b.classList.toggle('on',i===S);b.setAttribute('aria-selected',i===S)});
+document.querySelectorAll('.persona').forEach(b=>{const on=b.dataset.p===P;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});}
+document.querySelectorAll('.step').forEach(b=>b.onclick=()=>{stop();S=+b.dataset.s;render()});
+document.querySelectorAll('.persona').forEach(b=>b.onclick=()=>{stop();P=b.dataset.p;S=0;render()});
+function stop(){if(timer){clearInterval(timer);timer=null;document.getElementById('playBtn').textContent='▶ Play the journey'}}
+document.getElementById('playBtn').onclick=()=>{if(timer){stop();return}S=0;render();document.getElementById('playBtn').textContent='❚❚ Pause';timer=setInterval(()=>{if(S<3){S++;render()}else stop()},2600)};
+render();
+const T={
+school:[["Students with a pathway plan by grade 9","Product Director, Explore","Find the districts and grades where plans stall; fix onboarding or counselor workflow first"],["Course completion by pathway","Product Director, Learn","Check which modules lose students and whether the AI helper is used there"],["District dashboard weekly active leaders","Product Manager, district experience","Interview 3 low-use districts; ship the one report they ask for"],["AI tutor answers passing trusted-answer checks","Engineering Director, AI services","Block the release; add failing cases to the golden set"]],
+work:[["Program completion rate","Product Director, Career Studio for Work","Compare cohorts by coach load; rebalance before adding features"],["First-attempt certification pass rate","Product Director, Verify","Target practice to weakest objectives; review item quality"],["Credential to interview rate with partner employers","Partnerships Director","Review role mapping with the employers whose rates lag"],["Coach outreach approved within 24 hours","Engineering Manager, coach tools","Simplify the approval step; never auto-send"]],
+verify:[["Exam delivery incidents per 10K exams","Engineering Director, assessment platform","Root-cause by pattern; feed prevention tests"],["Badge verification time","Product Manager, credentials","Fix the slowest integration first"],["Item exposure and integrity alerts","Assessment integrity lead","Rotate items and tighten access"],["Accessibility issues found after release","QE Director","Make the failing check a release blocker"]],
+eng:[["Release cadence on modernized platforms","VP Engineering","Find the longest wait from story to customer and remove it"],["Customer-found defects per release","QE Director","Add tests where incidents cluster; review release score threshold"],["AI features with golden sets and evals","Engineering Director, AI services","No AI feature ships without one"],["Legacy capabilities moved behind APIs","Platform Director","Re-plan the next cutover with revenue owners"]]};
+function tab(k){document.getElementById('tbody').innerHTML=T[k].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===k))}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>tab(b.dataset.t));tab('school');
+</script>
+</body>
+</html>
