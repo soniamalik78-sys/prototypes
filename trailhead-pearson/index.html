@@ -120,7 +120,7 @@ footer{padding:22px 0 40px;color:var(--muted);font-size:12.5px}
 
 <!-- JOURNEY -->
 <section id="journey">
-<h2>Follow one learner from curiosity to credential to job</h2>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="margin:0">Follow one learner from curiosity to credential to job</h2><button class="btn" id="playAll" style="background:var(--brand);color:#fff;font-size:14px;padding:9px 16px">▶ Play the customer use case</button></div>
 <p class="sub">Pick a learner, then click a stage to see what changes, how AI helps, the guardrail, and the measure leaders act on. Illustrative scenario built from public Pearson information, not Pearson systems.</p>
 <div class="journey">
 <div class="personas" role="tablist" aria-label="Learners">
@@ -255,8 +255,11 @@ document.querySelectorAll('.step').forEach((b,i)=>{b.classList.toggle('on',i===S
 document.querySelectorAll('.persona').forEach(b=>{const on=b.dataset.p===P;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});}
 document.querySelectorAll('.step').forEach(b=>b.onclick=()=>{stop();S=+b.dataset.s;render()});
 document.querySelectorAll('.persona').forEach(b=>b.onclick=()=>{stop();P=b.dataset.p;S=0;render()});
-function stop(){if(timer){clearInterval(timer);timer=null;document.getElementById('playBtn').textContent='▶ Play the journey'}}
+function stop(){if(timer){clearInterval(timer);timer=null;document.getElementById('playBtn').textContent='▶ Play the journey';document.getElementById('playAll').textContent='▶ Play the customer use case'}}
+const ORDER=['maya','jordan','employer'];
+const playAll=()=>{if(timer){stop();return}P=ORDER[0];S=0;render();document.getElementById('journey').scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('playAll').textContent='❚❚ Pause';timer=setInterval(()=>{if(S<3){S++}else{const k=ORDER.indexOf(P);if(k<ORDER.length-1){P=ORDER[k+1];S=0}else{stop();return}}render()},2600)};
 document.getElementById('playBtn').onclick=()=>{if(timer){stop();return}S=0;render();document.getElementById('playBtn').textContent='❚❚ Pause';timer=setInterval(()=>{if(S<3){S++;render()}else stop()},2600)};
+document.getElementById('playAll').onclick=playAll;
 render();
 const T={
 school:[["Students with a pathway plan by grade 9","Product Director, Explore","Find the districts and grades where plans stall; fix onboarding or counselor workflow first"],["Course completion by pathway","Product Director, Learn","Check which modules lose students and whether the AI helper is used there"],["District dashboard weekly active leaders","Product Manager, district experience","Interview 3 low-use districts; ship the one report they ask for"],["AI tutor answers passing trusted-answer checks","Engineering Director, AI services","Block the release; add failing cases to the golden set"]],
