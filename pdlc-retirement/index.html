@@ -9,7 +9,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0}
 h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:14px}h3{font-size:18px;font-weight:500}
-.w{max-width:1240px;margin:0 auto;padding:0 20px}section{padding:40px 0;border-top:1px solid var(--line)}
+.w{max-width:1640px;margin:0 auto;padding:0 clamp(16px,3vw,48px)}section{padding:40px 0;border-top:1px solid var(--line)}
 .m{color:var(--mut)}.s{font-size:13px;color:var(--mut)}
 button{font:500 16px "Red Hat Text",sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:0;cursor:pointer}
 button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
@@ -23,7 +23,7 @@ nav.tabs a.on{background:var(--a);color:#fff}
 .pane{display:none}.pane.on{display:block}
 .hero{padding:30px 0 24px}.lead{font-size:19px;max-width:820px;margin:14px 0 0}
 .q{font:800 clamp(22px,3vw,30px)/1.15 "Red Hat Display",system-ui,sans-serif;color:var(--a);margin:18px 0 0}
-.today{margin-top:18px;background:var(--bg2);border-left:4px solid var(--a);padding:14px 16px;max-width:900px}
+.today{margin-top:18px;background:var(--bg2);border-left:4px solid var(--a);padding:14px 16px}
 .mi{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:8px}
 .ib{display:grid;gap:8px}
 .bar{background:var(--b);border-radius:10px;padding:14px 18px}.bar b{display:block;font:800 20px "Red Hat Display",system-ui,sans-serif}.bar i{font-style:normal;color:var(--a);font-weight:500}
@@ -40,9 +40,9 @@ nav.tabs a.on{background:var(--a);color:#fff}
 </div></nav>
 
 <div class="pane" id="p-why">
-<header class="hero"><div class="w">
+<style>@media(min-width:1100px){header.hero>.w{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);column-gap:40px}header.hero>.w>h1{grid-column:1/-1}header.hero .qs,header.hero .fixl{grid-column:1}header.hero .today{grid-column:2;grid-row:2/4;align-self:center;margin-top:14px;font-size:18px;padding:22px 24px}}</style><style>@media(min-width:1300px){#miw{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);column-gap:28px;align-items:start}#miw>h2,#miw>.next{grid-column:1/-1}#miw>.mi2{grid-column:1}#miw>.vp1{grid-column:2;margin-top:0;height:100%;display:flex;flex-direction:column;justify-content:center}}</style><header class="hero"><div class="w">
 <h1>Are We Building the Right Product for Our Customers, the Right Way?</h1>
-<style>.qs{margin:14px 0 0;padding-left:22px;font-size:18px;max-width:880px}.qs li{margin:6px 0}.fixl{font:500 18px "Red Hat Text",system-ui,sans-serif;margin:12px 0 0}</style>
+<style>.qs{margin:14px 0 0;padding-left:22px;font-size:18px}.qs li{margin:6px 0}.fixl{font:500 18px "Red Hat Text",system-ui,sans-serif;margin:12px 0 0}</style>
 <ul class="qs">
 <li>Does customer centricity reach the delivery floor, or stay at the leadership table?</li>
 <li>Do product and engineering teams see the customer problem, KPI and OKR behind every ticket?</li>
@@ -52,7 +52,7 @@ nav.tabs a.on{background:var(--a);color:#fff}
 <p class="fixl"><b style="color:var(--a)">The fix:</b> customer centricity that reaches every delivery team, with governed AI built in.</p>
 <div class="today">Today I'll take you through one retirement use case: shifting customer value and discovery to the start of the lifecycle, building with governed AI, hearing real users in UAT insight sessions, and closing the loop with CSAT and NPS to prove the impact. <span class="s">Sonia Malik · NJ / NYC</span></div>
 </div></header>
-<section style="border-top:0;padding-top:8px"><div class="w">
+<section style="border-top:0;padding-top:8px"><div class="w" id="miw">
 <h2>Model I: The Operating Model Behind It</h2>
 <div class="mi2" style="background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px"><svg viewBox="0 0 1000 520" width="100%" role="img" aria-label="Model I: customer centricity on top, thin delivery stem with AI agents, engineering excellence below, flow to quality gates, production and learnings, two loops back to both bars, foundation underneath" style="font-family:'Red Hat Text',system-ui,sans-serif">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#2a7a74" stroke-width="1.6" stroke-linecap="round"/></marker><pattern id="bricks" width="64" height="28" patternUnits="userSpaceOnUse"><path d="M0 0.5H64M0 14H64M0 27.5H64M0.5 0V14M32 14V28M64 0V14" fill="none" stroke="#a88a4e" stroke-width="1.2"/></pattern></defs>
@@ -274,7 +274,7 @@ nav.tabs a.on{background:var(--a);color:#fff}
 <div class="root"><b>Retirement roots: Prudential.</b> Led quality engineering for the Retirement business, moving manual COBOL/mainframe testing to automation; cut testing time 30% in 9 months with test environment and test data virtualization, and lowered QA cost 50%.</div>
 </div></section>
 <style>
-.vp{background:var(--y);color:var(--ink);padding:44px 0}.vp p{font:800 clamp(22px,3vw,30px)/1.2 "Red Hat Display",system-ui,sans-serif;margin:0;max-width:980px}.vp .q{font:500 18px "Red Hat Text",system-ui,sans-serif;margin-top:16px}
+.vp{background:var(--y);color:var(--ink);padding:44px 0}.vp p{font:800 clamp(22px,3vw,30px)/1.2 "Red Hat Display",system-ui,sans-serif;margin:0;}.vp .q{font:500 18px "Red Hat Text",system-ui,sans-serif;margin-top:16px}
 </style>
 <section class="vp"><div class="w"><p>Faster change your customers can trust</p><ul style="margin:10px 0 0;padding-left:22px;font:500 18px/1.5 'Red Hat Text',system-ui,sans-serif"><li>Sign-off in hours instead of days</li><li>Fewer production issues</li><li>Audit-ready evidence on every release</li><li>Delivery teams who see the customer outcome they move</li></ul>
 <p class="q">Where could this help your clients first?</p></div></section>
@@ -330,3 +330,4 @@ var n=t.dataset&&t.dataset.t?'tab/'+t.dataset.t:t.id=='play'?'play':t.id=='bB'?'
 </script>
 <script data-goatcounter="https://soniamalik78.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>
+
