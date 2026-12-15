@@ -77,6 +77,13 @@ pre{max-height:560px;overflow:auto;white-space:pre;font-size:12.5px}
 .nlist{margin-top:10px;display:grid;gap:6px}.nlist div{background:#fff;border:1px solid var(--line);border-left:4px solid var(--r);border-radius:6px;padding:7px 10px;font-size:13.5px}.nlist small{display:block;color:var(--mut);font-size:12px}
 .nl{margin-top:12px}.nl .tagl{display:inline-block;background:var(--b);border-radius:5px;padding:1px 6px;font-size:12px;margin-right:6px}
 .gl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gl div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13.5px}.gl b{display:block;color:var(--a);font:800 14px "Red Hat Display",system-ui,sans-serif}@media(max-width:1000px){.gl{grid-template-columns:1fr 1fr}}@media(max-width:560px){.gl{grid-template-columns:1fr}}
+.toolchip{background:var(--lav);border-radius:8px;padding:6px 10px;font-size:13px;margin:0 0 8px}
+.wf{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch}.wf div{flex:1 1 120px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px}.wf div b{display:block;color:var(--a);font:800 14px "Red Hat Display",system-ui,sans-serif}.wf span{align-self:center;color:var(--a)}
+.tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}.tl div{background:var(--b);border-radius:8px;padding:8px 10px;font-size:13px}.tl b{display:block;font:800 14px "Red Hat Display",system-ui,sans-serif}
+.dx{margin-top:12px}.dx .loop b{font-size:18px}
+@media(max-width:1000px){.tl{grid-template-columns:1fr 1fr}.wf span{display:none}}
+.tags b{display:inline;font:800 13px "Red Hat Display",system-ui,sans-serif;margin:0}.tags span{line-height:1.4}
+.mgoals{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;font-size:13px}.mgoals div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 9px}.mgoals b{color:var(--a)}
 </style>
 </head>
 <body>
@@ -88,9 +95,9 @@ pre{max-height:560px;overflow:auto;white-space:pre;font-size:12.5px}
 <div class="hero">
 <div class="card persona">
 <b>The Client Need</b>
-<q>I'm 58 and behind on saving. Can catch-up contributions get me on track, and what will it cost my take-home pay?</q>
-Maria, plan participant, logs in after her annual statement. Today she gets a generic contribution page with no projection; one in three participants like her calls the service center instead (sample figure).
-<div class="tags"><span>Goal: on-track retirement income</span><span>KPI (key performance indicator): catch-up enrollment, calls avoided</span><span>Guardrails: U.S. Department of Labor cybersecurity guidance (DOL EBSA), SPARK Institute data-security standards, protection of personal data (PII)</span></div>
+<q>I'm in my 50s and behind on retirement savings. I want to use the catch-up option to save more, but I need to see what it does to my take-home pay and taxes, and I want to do it myself, online, without calling anyone.</q>
+Maria, 58, plan participant. Today she gets a generic contribution page with no projection and no tax view, so she calls the service center, as one in three participants like her do (sample figure).
+<div class="tags"><span><b>Goal 1, client:</b> Maria self-serves catch-up online, with take-home pay and tax shown</span><span><b>Goal 2, developer experience:</b> work arrives ready in Jira, with evidence built in</span><span>KPI (key performance indicator): catch-up enrollment, calls avoided</span><span>Guardrails: U.S. Department of Labor cybersecurity guidance (DOL EBSA), SPARK Institute data-security standards, protection of personal data (PII)</span></div>
 </div>
 <div class="card">
 <div class="mi" aria-label="Model I, with the active part highlighted">
@@ -102,6 +109,7 @@ Maria, plan participant, logs in after her annual statement. Today she gets a ge
 </div>
 <div class="bar" id="m-ee"><b class="h">Engineering Excellence</b><small>Build it the right way: reusable frameworks, rubrics, test data</small></div>
 <div class="found">Foundation: talent, environments, test data, policies</div>
+<div class="mgoals"><div><b>Goal 1, client:</b> served by Customer Centricity at the top</div><div><b>Goal 2, developers:</b> served by Engineering Excellence and the Foundation</div></div>
 </div>
 </div>
 </div>
@@ -111,7 +119,7 @@ Maria, plan participant, logs in after her annual statement. Today she gets a ge
 
 <div class="grid">
 <div>
-<div class="panel"><h3><span class="dot" style="background:var(--a)"></span><span id="ctitle">Creator agent output</span></h3><div class="who" id="cwho"></div><pre id="out"></pre></div>
+<div class="panel"><h3><span class="dot" style="background:var(--a)"></span><span id="ctitle">Creator agent output</span></h3><div class="who" id="cwho"></div><div class="toolchip">⇄ <span id="tool"></span></div><pre id="out"></pre></div>
 </div>
 <div>
 <div class="panel"><h3><span class="dot" style="background:#a67c3d"></span>Judge Agent: Tunable Rubric</h3>
@@ -131,17 +139,25 @@ Maria, plan participant, logs in after her annual statement. Today she gets a ge
 <div id="chart"></div>
 <div class="note">As the gap closes, the judge is calibrating to how your reviewers think, so people can spend their time on the decisions that matter. Trend is illustrative.</div></div>
 
-<div class="panel" id="loopp"><h3><span class="dot" style="background:var(--y)"></span>Learnings: Did Maria Get What She Needed? (sample results)</h3>
+<div class="panel" id="flow"><h3><span class="dot" style="background:var(--lav)"></span>Connected to the Tools Teams Already Use: One Workflow Queue</h3>
+<div class="note" style="margin:-2px 0 10px">Agents don't add another system. Every artifact, score and comment lands in the team's existing queue, so developers work from one place.</div>
+<div class="wf"><div><b>Backlog</b>Journey and requirements drafted by agents</div><span>→</span><div><b>Judge Scored</b>rubric score attached to the Jira issue</div><span>→</span><div><b>Human Approved</b>score + comment, one click</div><span>→</span><div><b>Ready for Dev</b>DoR met, tests and test data linked</div><span>→</span><div><b>In Dev / PR</b>code-review agent in the pull request</div><span>→</span><div><b>Gate Passed</b>evidence posted automatically</div><span>→</span><div><b>Released</b>outcomes tracked back to the journey</div></div>
+<div class="tl"><div><b>Jira</b>epics, stories, defects; workflow states above; judge score and human comment as fields</div><div><b>Confluence</b>specs and MVP definitions, linked to Jira</div><div><b>GitHub, GitLab or Azure DevOps</b>code, pull requests, CI/CD quality gates</div><div><b>ServiceNow</b>change records and incidents, filled from gate evidence</div><div><b>Teams or Slack</b>alerts when a gate holds or a human review is due</div></div>
+<div class="dx"><b class="h">Goal 2: Developer Experience, Alongside Client Centricity</b>
+<div class="loop" style="margin-top:8px"><div><b>Ready</b>Stories arrive with acceptance criteria, tests and test data, so less back-and-forth</div><div><b>One queue</b>No hunting across tools: Jira holds the work, the score and the why</div><div><b>Faster reviews</b>Code-review agent handles the routine; people review what matters</div><div><b>No evidence chores</b>Audit and compliance evidence builds itself in the pipeline</div></div></div>
+</div>
+<div class="panel" id="loopp"><h3><span class="dot" style="background:var(--y)"></span>Learnings: Did Maria Get What She Needed, and Did the Team Get Faster? (sample results)</h3>
 <div class="loop">
 <div><b>+12 pts</b>Client satisfaction (CSAT) on the contribution journey</div>
 <div><b>−28%</b>Service-center calls about catch-up</div>
 <div><b>+9%</b>Eligible participants enrolling in catch-up</div>
-<div><b>0</b>Releases exposing personal data (PII) in projections</div>
+<div><b>84%</b>Elections done online, with no call</div>
 </div>
+<div class="loop" style="margin-top:10px"><div><b>93%</b>Stories accepted by developers first time</div><div><b>−40%</b>Time developers wait for story clarification</div><div><b>0</b>Releases exposing personal data (PII)</div><div><b>+11 pts</b>Developer satisfaction (team survey)</div></div>
 <div class="nl"><b class="h">Reviewer Comments Captured for Learning</b><div class="note" style="margin:2px 0 6px">Every human score comes with a reason. The comments retrain the judge rubric and feed the next release’s backlog.</div><div id="allnotes"></div></div>
 <div class="note">These feed back up to Customer Centricity ("Did we build the right product?") and down to Engineering Excellence ("Did we build it the right way?"), so the next release starts smarter.</div></div>
 
-<div class="panel" id="terms"><h3><span class="dot" style="background:var(--a)"></span>Terms Explained</h3><div class="gl"><div><b>PDLC</b>Product Development Lifecycle: every step from idea to release and learning</div><div><b>MVP</b>Minimum Viable Product: the smallest release that solves the client's problem</div><div><b>BR / FR / NFR</b>Business, Functional and Non-Functional Requirements (what the business needs, what the system does, how well it must do it)</div><div><b>BDD / Gherkin</b>Behavior-Driven Development: tests written as plain-English scenarios (Given / When / Then) that also run automatically</div><div><b>DoR / DoD</b>Definition of Ready / Definition of Done: the checklist before work starts and before it counts as finished</div><div><b>QE / QA</b>Quality Engineering / Quality Assurance: the teams and stage that test the product</div><div><b>SRE</b>Site Reliability Engineering: keeps systems fast, stable and available</div><div><b>UAT</b>User Acceptance Testing: real users try the product before release</div><div><b>Dev / Prod</b>Development (where it is built) and Production (what clients use)</div><div><b>CI/CD</b>Continuous Integration / Continuous Delivery: the automated pipeline that tests and releases software</div><div><b>SAST / DAST</b>Security scans of the code itself (static) and of the running application (dynamic)</div><div><b>API</b>Application Programming Interface: how two systems talk to each other</div><div><b>SLO / p95</b>Service-level objective; p95 = what 95% of users experience (e.g., response under 2 seconds)</div><div><b>WCAG 2.1 AA</b>Web Content Accessibility Guidelines: the accessibility standard for people with disabilities</div><div><b>PII / SSN</b>Personally Identifiable Information, such as a Social Security Number</div><div><b>DOL EBSA</b>U.S. Department of Labor, Employee Benefits Security Administration: issues cybersecurity guidance for retirement plans</div><div><b>SPARK</b>SPARK Institute: retirement-industry data-security control standards for recordkeepers</div><div><b>SECURE 2.0</b>The 2022 U.S. retirement law that sets current catch-up contribution rules</div><div><b>KPI</b>Key Performance Indicator: the business measure a change must move</div><div><b>CSAT / NPS</b>Client Satisfaction score / Net Promoter Score (how likely clients are to recommend)</div><div><b>CX</b>Client (Customer) Experience</div><div><b>Creator / judge agent</b>AI that drafts the work / AI that scores it against a rubric; people make the final call</div></div></div>
+<div class="panel" id="terms"><h3><span class="dot" style="background:var(--a)"></span>Terms Explained</h3><div class="gl"><div><b>PDLC</b>Product Development Lifecycle: every step from idea to release and learning</div><div><b>MVP</b>Minimum Viable Product: the smallest release that solves the client's problem</div><div><b>BR / FR / NFR</b>Business, Functional and Non-Functional Requirements (what the business needs, what the system does, how well it must do it)</div><div><b>BDD / Gherkin</b>Behavior-Driven Development: tests written as plain-English scenarios (Given / When / Then) that also run automatically</div><div><b>DoR / DoD</b>Definition of Ready / Definition of Done: the checklist before work starts and before it counts as finished</div><div><b>QE / QA</b>Quality Engineering / Quality Assurance: the teams and stage that test the product</div><div><b>SRE</b>Site Reliability Engineering: keeps systems fast, stable and available</div><div><b>UAT</b>User Acceptance Testing: real users try the product before release</div><div><b>Dev / Prod</b>Development (where it is built) and Production (what clients use)</div><div><b>CI/CD</b>Continuous Integration / Continuous Delivery: the automated pipeline that tests and releases software</div><div><b>SAST / DAST</b>Security scans of the code itself (static) and of the running application (dynamic)</div><div><b>API</b>Application Programming Interface: how two systems talk to each other</div><div><b>SLO / p95</b>Service-level objective; p95 = what 95% of users experience (e.g., response under 2 seconds)</div><div><b>WCAG 2.1 AA</b>Web Content Accessibility Guidelines: the accessibility standard for people with disabilities</div><div><b>PII / SSN</b>Personally Identifiable Information, such as a Social Security Number</div><div><b>DOL EBSA</b>U.S. Department of Labor, Employee Benefits Security Administration: issues cybersecurity guidance for retirement plans</div><div><b>SPARK</b>SPARK Institute: retirement-industry data-security control standards for recordkeepers</div><div><b>SECURE 2.0</b>The 2022 U.S. retirement law that sets current catch-up contribution rules</div><div><b>KPI</b>Key Performance Indicator: the business measure a change must move</div><div><b>CSAT / NPS</b>Client Satisfaction score / Net Promoter Score (how likely clients are to recommend)</div><div><b>Jira / Confluence</b>Work-tracking and documentation tools most delivery teams already use</div><div><b>DevEx</b>Developer Experience: how easily engineers can do good work without friction</div><div><b>PR</b>Pull request: a proposed code change, reviewed before it is merged</div><div><b>CX</b>Client (Customer) Experience</div><div><b>Creator / judge agent</b>AI that drafts the work / AI that scores it against a rubric; people make the final call</div></div></div>
 <div class="foot">Work sample by Sonia Malik · NJ / NYC · All data is illustrative. Plan rules shown (age-50 catch-up, the higher ages 60–63 catch-up, Roth catch-up for higher earners) follow SECURE 2.0; confirm current IRS limits before any build.</div>
 </div>
 
@@ -156,9 +172,10 @@ const DIMSETS={
 const S=[
 {key:'req',t:'Requirements',who:'Requirements agent · owner: Product Owner · format: international requirements standard (ISO/IEC/IEEE 29148) · BR = business, FR = functional, NFR = non-functional requirement',hl:['m-cc','m-dt'],ds:'doc',sname:'Requirement Stability Index',
 out:`REQUIREMENTS SPECIFICATION  v0.3 (draft for review)
-Journey:  J-RET-07 "Am I on track, and what does catch-up cost me?"
+Journey:  J-RET-07 "Catch-up, self-serve: take-home pay and taxes"
 Persona:  Plan participant, age 50+, behind on savings
 Business objective: raise catch-up enrollment; reduce service calls
+DevEx objective: stories reach developers ready, in the Jira queue
 
 ID       Type  Priority  Requirement                                   Source
 BR-01    BR    Must      Increase eligible-participant catch-up        Journey KPI
@@ -170,7 +187,11 @@ FR-02    FR    Must      The system shall project monthly retirement   Journey
                          income at the current deferral and with
                          catch-up added.
 FR-03    FR    Must      The system shall display the change to        Journey
-                         per-paycheck deferral before confirmation.
+                         take-home pay and the estimated tax effect
+                         (pre-tax vs. Roth) before confirmation.
+FR-06    FR    Must      The system shall let the participant elect    Journey
+                         catch-up online end to end, with no call
+                         to the service center.
 FR-04    FR    Should    The system shall explain the Roth catch-up    SECURE 2.0
                          requirement for higher earners.
 FR-05    FR    Must      The system shall record each projection and   DOL EBSA
@@ -191,8 +212,9 @@ Problem       Participants 50+ cannot see whether catch-up gets them on
 Hypothesis    If they see income today vs. with catch-up, plus the
               paycheck impact, more will enroll without calling.
 
-In scope      FR-01 eligibility · FR-02 projection · FR-03 paycheck
-              impact · FR-05 audit log · NFR-01..03
+In scope      FR-01 eligibility · FR-02 projection · FR-03 take-home
+              pay and tax effect · FR-05 audit log · FR-06 online
+              election · NFR-01..03
 Out of scope  FR-04 Roth catch-up guidance → Release 2
               (needs payroll wage feed + legal review of explainer)
 
@@ -200,6 +222,8 @@ Success metrics (30 days)
   · Catch-up enrollment among eligible viewers   target +5%
   · Catch-up calls to service center             target −20%
   · Journey CSAT                                 target +8 pts
+  · Elections completed online, no call          target 80%
+  · Stories accepted by developers first time    target 90%
 Assumptions   Plan catch-up provision available via plan-rules API
 Risks         Projection misread as a guarantee → disclosure + UAT test
 Exit to build Product, Risk and Compliance sign-off on scope`,
@@ -211,8 +235,8 @@ out:`EPIC  EP-12  Catch-up confidence for participants 50+
 ID    Feature                  Reqs          Data   Depends on        Owner
 F-1   Eligibility service      FR-01         PII    Plan-rules API    Eng
 F-2   Projection engine        FR-02,NFR-01  PII    Balance service   Eng
-F-3   Paycheck impact preview  FR-03         PII    Payroll calendar  Eng
-F-4   Election + undo window   FR-03,FR-05   PII    Recordkeeping API Eng
+F-3   Take-home + tax preview  FR-03         PII    Payroll + tax tables Eng
+F-4   Online election + undo   FR-05,FR-06   PII    Recordkeeping API Eng
 F-5   Audit trail              FR-05         PII    Log platform      SRE
 F-6   Accessible UI            NFR-02,NFR-03  –     Design system     UX
 
@@ -246,12 +270,17 @@ Feature: Catch-up contribution projection
       | 50  | offered     |
       | 58  | offered     |
 
-  Scenario: Eligible participant sees both projections
+  @FR-03 @FR-06
+  Scenario: Eligible participant sees take-home pay and tax, then elects online
     Given a participant aged 58 with a 6% deferral
+    And she chooses a pre-tax catch-up of $5,000 a year
     When she opens "Am I on track?"
-    Then she sees monthly income at 6%
-    And she sees monthly income with catch-up added
-    And she sees the change to each paycheck before confirming
+    Then she sees monthly income at 6% and with catch-up added
+    And she sees the change to her take-home pay per paycheck
+    And she sees the estimated tax saved per paycheck
+    When she selects "Add catch-up to my plan"
+    Then the election is saved without a call to the service center
+    And she can undo it for 3 days
 
   @NFR-02
   Scenario: Sensitive data stays masked
@@ -260,7 +289,7 @@ Feature: Catch-up contribution projection
 j:[94,95,88,96,90],h:92,hist:[[63,60],[69,66],[74,72],[79,77],[84,82],[87,86],[90,89]]},
 
 {key:'code',t:'Code + Unit Tests',who:'Coding agent · reviewed by a code-review agent and an engineer · Python, with unit tests that check each rule automatically',hl:['m-dt','m-ee'],sname:'Code Quality Score',ds:'code',
-out:`# projection.py  (implements F-1, F-2, F-3)
+out:`# projection.py  (implements F-1, F-2, F-3)   PR #482 → JIRA EP-12
 from dataclasses import dataclass
 
 @dataclass(frozen=True)
@@ -286,6 +315,11 @@ def monthly_income(balance, salary, deferral_pct, years,
 def paycheck_change(catch_up, pay_periods=26):
     return round(catch_up / pay_periods, 2)
 
+def take_home_change(catch_up, tax_rate, roth=False, pay_periods=26):
+    """Pre-tax lowers taxable pay, so take-home drops by less."""
+    gross = catch_up / pay_periods
+    return round(gross if roth else gross * (1 - tax_rate), 2)
+
 # test_projection.py
 def test_age_49_not_eligible():
     assert not is_catch_up_eligible(49, PlanRules())
@@ -299,15 +333,19 @@ def test_catch_up_raises_income():
     assert more > base
 
 def test_paycheck_change_biweekly():
-    assert paycheck_change(5_200) == 200.00`,
+    assert paycheck_change(5_200) == 200.00
+
+def test_pre_tax_take_home_drops_less_than_roth():
+    assert take_home_change(5_200, 0.22) == 156.00
+    assert take_home_change(5_200, 0.22, roth=True) == 200.00`,
 j:[93,90,88,91,89],h:88,hist:[[57,54],[63,60],[69,66],[74,72],[79,77],[83,82],[86,86]]},
 
 {key:'gate',t:'Quality Gates',who:'Gate agent · owners: QE (Quality Engineering) + SRE (Site Reliability Engineering) · people approve on evidence',hl:['m-qg'],sname:'Release Quality Score',ds:'gate',
 out:`RELEASE R1  Pipeline: Dev → QA → UAT → Prod
 
-Dev   Entry: DoR met        Exit: unit tests 4/4 pass · coverage 92%
+Dev   Entry: DoR met        Exit: unit tests 5/5 pass · coverage 92%
       ✓ code-review agent: 0 high · SAST clean · secrets scan clean
-QA    Entry: Dev exit met   Exit: BDD 9/9 scenarios pass
+QA    Entry: Dev exit met   Exit: BDD 10/10 scenarios pass
       ✓ DAST incl. negative inputs · PII masking verified (NFR-02)
       ✓ performance: p95 1.4 s at peak load (NFR-01 < 2 s)
 UAT   Entry: QA exit met    Exit: business sign-off
@@ -330,6 +368,8 @@ Outcome vs. MVP targets
   Catch-up enrollment (eligible viewers)   +9%     target +5%   ✓
   Catch-up calls to service center         −28%    target −20%  ✓
   Journey CSAT                             +12 pts target +8    ✓
+  Elections completed online, no call      84%     target 80%   ✓
+  Stories accepted by developers 1st time  93%     target 90%   ✓
   Incidents                                1 minor (copy), fixed in 2 days
 
 Loop 1 → Customer Centricity ("Did we build the right product?")
@@ -342,6 +382,7 @@ Loop 2 → Engineering Excellence ("Did we build it the right way?")
   · Judge vs. human gap now ≤ 2 pts → fewer manual reviews`,
 j:[90,89,88,91,92],h:90,hist:[[60,57],[66,63],[71,69],[76,74],[81,79],[85,84],[88,88]]}
 ];
+const TOOLS={"req": "Jira: EP-12 created \u00b7 6 requirement issues \u2192 \"Judge Scored\" \u00b7 spec page in Confluence", "mvp": "Jira: release R1 scope set \u00b7 FR-04 moved to R2 backlog \u00b7 status \"Human Approved\"", "feat": "Jira: 6 feature issues under EP-12, each with DoR checklist \u2192 \"Ready for Dev\"", "bdd": "Jira: scenarios linked to stories \u00b7 test cases synced to the test-management tool", "code": "GitHub / GitLab / Azure DevOps: PR #482 linked to Jira \u00b7 code-review agent comments in the PR", "gate": "CI/CD pipeline: gate results and evidence pack posted to the Jira release \u00b7 ServiceNow change record auto-filled", "app": "Jira: R1 released \u00b7 UAT insights logged as Jira issues \u00b7 Teams/Slack alert to the squad", "learn": "Jira: R2 backlog updated from learnings \u00b7 judge-vs-human gaps tracked on the team dashboard"};
 const W={};Object.keys(DIMSETS).forEach(k=>W[k]=[20,20,20,20,20]);
 let cur=0,timer=null,seen=new Set([0]);const STEP_MS=15000;
 const H={};S.forEach(s=>H[s.key]=s.hist.slice());
@@ -364,24 +405,27 @@ function appHTML(){return `<div class="app">
 <label>Balance today<input id="a-bal" type="number" step="1000" value="180000"></label>
 <label>Retire at age<input id="a-ret" type="number" value="67"></label>
 <label>Catch-up per year<input id="a-cu" type="number" step="500" value="5000"></label>
+<label>Tax bracket % (estimate)<input id="a-tx" type="number" step="1" value="22"></label>
+<label>Catch-up type<select id="a-ty" style="font:500 15px \'Red Hat Text\',system-ui,sans-serif;padding:6px 8px;border:1px solid var(--line);border-radius:6px"><option value="pre">Pre-tax</option><option value="roth">Roth (after-tax)</option></select></label>
 </div>
 <div id="a-res"></div>
-<div class="appnote">Illustration only, not a guarantee. Assumes 5% yearly growth, 4% yearly withdrawal, 26 paychecks a year; amounts before taxes. The annual catch-up limit is set by the IRS each year.</div>
+<div class="appnote">Illustration only, not a guarantee. Assumes 5% yearly growth, 4% yearly withdrawal, 26 paychecks a year, and your estimated tax bracket. Not tax advice. The annual catch-up limit is set by the IRS each year.</div>
 </div>`}
 function calc(){
  const g=id=>+$(id).value||0,age=g('a-age'),sal=g('a-sal'),def=g('a-def')/100,bal=g('a-bal'),ret=g('a-ret'),cu=g('a-cu');
  const yrs=Math.max(0,ret-age),fv=(c)=>{let v=bal;for(let i=0;i<yrs;i++)v=v*1.05+c;return v},mi=c=>fv(c)*0.04/12;
- const el=age>=50,base=mi(sal*def),more=mi(sal*def+(el?cu:0)),pc=el?cu/26:0;
- $('a-res').innerHTML=el?`<div class="appout"><div><small>Monthly income today</small><b>${fmt(base)}</b></div><div><small>With catch-up</small><b class="up">${fmt(more)}</b></div><div><small>Each paycheck</small><b>−${fmt(pc)}</b></div></div>
-<div class="appmsg">You're eligible for catch-up. Adding ${fmt(cu)} a year could raise your retirement income by about <b>${fmt(more-base)} a month</b>.</div><button class="btn" type="button" onclick="this.textContent='✓ Election saved · you can undo for 3 days';this.disabled=true">Add catch-up to my plan</button>`
+ const tx=g('a-tx')/100,roth=$('a-ty').value==='roth';
+ const el=age>=50,base=mi(sal*def),more=mi(sal*def+(el?cu:0)),pc=el?cu/26:0,th=roth?pc:pc*(1-tx),ts=pc-th;
+ $('a-res').innerHTML=el?`<div class="appout"><div><small>Monthly income today</small><b>${fmt(base)}</b></div><div><small>With catch-up</small><b class="up">${fmt(more)}</b></div><div><small>Take-home per paycheck</small><b>−${fmt(th)}</b></div></div><div class="appout" style="margin-top:0"><div><small>Saved per paycheck</small><b>${fmt(pc)}</b></div><div><small>${roth?"Tax now":"Est. tax saved per paycheck"}</small><b class="up">${roth?"None saved now; tax-free later":fmt(ts)}</b></div><div><small>Done online</small><b class="up">No call needed</b></div></div>
+<div class="appmsg">You're eligible for catch-up. Adding ${fmt(cu)} a year could raise your retirement income by about <b>${fmt(more-base)} a month</b>.</div><button class="btn" type="button" onclick="this.textContent='✓ Saved online, no call needed · undo within 3 days';this.disabled=true">Add catch-up to my plan</button>`
  :`<div class="appmsg">Catch-up starts at age 50. You can still raise your regular deferral: each extra 1% is about ${fmt(sal*0.01/26)} per paycheck.</div>`;
 }
 function render(){
  const s=S[cur],dims=DIMSETS[s.ds];
  document.querySelectorAll('#steps button').forEach((b,i)=>{b.classList.toggle('on',i===cur);b.classList.toggle('done',seen.has(i))});
  ['m-cc','m-dt','m-qg','m-ln','m-ee'].forEach(id=>$(id).classList.toggle('on',s.hl.includes(id)));
- $('ctitle').textContent=s.key==='app'?'Working Product: Maria’s Catch-up Planner':'Creator agent: '+s.t;$('cwho').textContent=s.who;
- if(s.key==='app'){$('out').outerHTML='<div id="out">'+appHTML()+'</div>';['a-age','a-sal','a-def','a-bal','a-ret','a-cu'].forEach(i=>$(i).oninput=calc);calc();}
+ $('ctitle').textContent=s.key==='app'?'Working Product: Maria’s Catch-up Planner':'Creator agent: '+s.t;$('cwho').textContent=s.who;$('tool').textContent=TOOLS[s.key];
+ if(s.key==='app'){$('out').outerHTML='<div id="out">'+appHTML()+'</div>';['a-age','a-sal','a-def','a-bal','a-ret','a-cu','a-tx','a-ty'].forEach(i=>{$(i).oninput=calc;$(i).onchange=calc});calc();}
  else{if($('out').tagName!=='PRE')$('out').outerHTML='<pre id="out"></pre>';$('out').textContent=s.out;}
  $('sname').textContent=s.sname;$('where').textContent='Step '+(cur+1)+' of '+S.length+(timer?' · auto-advance every 15 s':'');
  $('rub').innerHTML=dims.map((d,i)=>`<div class="rr"><span>${d}</span><input type="range" min="0" max="40" value="${W[s.ds][i]}" data-i="${i}"><span class="js" id="w-${i}">${W[s.ds][i]}</span><span class="js">${s.j[i]}</span></div>`).join('');
