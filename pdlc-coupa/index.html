@@ -112,7 +112,7 @@ nav.tabs a.on{background:var(--a);color:#fff}
 <div><b><i>1</i>Checked while written</b>A judge agent scores each change before the pull request.</div>
 <div><b><i>2</i>Judge gets full context</b>One versioned knowledge base every agent retrieves from.</div>
 <div><b><i>3</i>Independent tests</b>A separate agent writes tests from the spec.</div>
-<div><b><i>4</i>Gates tiered by risk</b>Low risk merges on passing checks; money path needs a named approver.</div>
+<div><b><i>4</i>Gates tiered by risk</b>Low: automated checks, then merge. Medium: plus judge review. Money path: named approver and staged rollout.</div>
 <div><b><i>5</i>Labelled and measured</b>AI changes are compared with similar human changes.</div>
 <div><b><i>6</i>Learnings loop back</b>Incidents and corrections update the judge.</div>
 </div>
@@ -120,7 +120,7 @@ nav.tabs a.on{background:var(--a);color:#fff}
 <div><b>1 Knowledge base (KB)</b>Versioned specs, standards, incidents, security rules.</div>
 <div><b>2 Retrieval-augmented generation (RAG)</b>Pulls what each change needs; cites sources.</div>
 <div><b>3 Judge</b>Tunable rubric; escalates by risk tier.</div>
-<div><b>4 Evaluation harness</b>Replays a golden set of labelled changes; ships only if it beats baseline.</div>
+<div><b>4 Evaluation harness</b>Replays a golden set of labelled changes; tracks judge agreement with human reviewers; ships only if it beats baseline.</div>
 </div><p class="jfl"><b>Loop:</b> human overrides update the KB and golden set.</p></div>
 <details class="xp"><summary>How the judge works, in detail <em>Show</em></summary><ul>
 <li><b>Knowledge base (KB).</b> A versioned bundle of specs, acceptance criteria (Gherkin), coding standards, architecture decisions, past incidents and security rules, curated and owned per domain.</li>
@@ -139,7 +139,7 @@ nav.tabs a.on{background:var(--a);color:#fff}
 <tr><td>Near-duplicate code that drifts apart</td><td>Duplication check and a judge rubric line: “matches the existing pattern”</td></tr>
 <tr><td>Bugs that show up as wrong numbers, not crashes</td><td>Feature flags, small rollouts, automatic rollback on business signals (duplicate attempts, approval and exception rates)</td></tr>
 </tbody></table></details>
-<p class="lfs" style="margin-top:6px"><b>Reviewer time goes where risk is:</b> automation proves every change; people review the money path.</p>
+<p class="lfs" style="margin-top:6px"><b>Reviewer time goes where risk is:</b> automation proves every change; people review the money path.</p><p class="lfs" style="margin-top:4px"><b>How we’d know it works:</b> escaped defects and change failure rate flat or down while release frequency rises; review and CI wait times fall; the gap between AI and human code closes.</p>
 <p class="lfs" style="margin-top:8px"><b>What I’d learn first (days 1–30):</b> which guardrails Coupa already runs, and where engineers wait.</p>
 <details class="xp"><summary>Proof behind each check <em>Show</em></summary><ul>
 <li><b>1.</b> Incident-pattern tool built at Audible, rebuilt at DoubleVerify; S&amp;P creator and judge agents with human validation. A judge reviews acceptance criteria, security rules and past incident patterns.</li>
