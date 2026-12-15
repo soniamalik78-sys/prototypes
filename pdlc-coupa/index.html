@@ -56,7 +56,19 @@ details.xp ul{margin:4px 0 8px;padding-left:20px;font-size:14px}details.xp li{ma
 .fw2 .chips span{padding:5px 10px;font-size:14px}
 .gik div{margin:3px 0}
 
-</style></head><body>
+</style><style>
+.dx{margin-top:12px}.dxg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:8px}
+.dxg div{background:#fff;border-radius:8px;padding:8px 10px;font-size:13.5px;line-height:1.3;color:var(--mut)}
+.dxg div b{display:block;font:800 clamp(18px,1.9vw,24px)/1.1 "Red Hat Display",system-ui,sans-serif;color:var(--a);margin-bottom:3px}
+@media(max-width:1100px){.dxg{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.dxg{grid-template-columns:1fr 1fr}}
+.hyp{display:inline-block;background:var(--y);border-radius:6px;padding:3px 10px;font:500 13.5px "Red Hat Text",system-ui,sans-serif;margin:0 0 8px}
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px}
+.tl>div{position:relative;background:#fff;border-radius:8px;padding:10px 12px;font-size:14px}
+.tl>div:not(:last-child):after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--a);font:800 18px system-ui;z-index:1}
+.tl b{display:block;font:800 15px "Red Hat Display",system-ui,sans-serif;color:var(--ink)}.tl i{font-style:normal;font-weight:800;color:var(--a);display:block;font-size:13px}
+@media(max-width:820px){.tl{grid-template-columns:1fr}.tl>div:not(:last-child):after{content:"↓";right:auto;left:50%;top:auto;bottom:-16px;transform:translateX(-50%)}}
+</style>
+</head><body>
 <style>
 nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav.tabs .w{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
@@ -91,7 +103,7 @@ nav.tabs a.on{background:var(--a);color:#fff}
 <div><b><i>5</i>Labelled and measured</b>AI changes are compared with similar human changes.</div>
 <div><b><i>6</i>Learnings loop back</b>Incidents and corrections update the judge.</div>
 </div>
-<p class="lfs" style="margin-top:8px"><b>What I’d learn first:</b> which guardrails Coupa already runs, and where engineers wait.</p>
+<p class="lfs" style="margin-top:8px"><b>What I’d learn first (days 1–30):</b> which guardrails Coupa already runs, and where engineers wait.</p>
 <details class="xp"><summary>Proof behind each check <em>Show</em></summary><ul>
 <li><b>1.</b> Incident-pattern tool built at Audible, rebuilt at DoubleVerify; S&amp;P creator and judge agents with human validation. A judge reviews acceptance criteria, security rules and past incident patterns.</li>
 <li><b>2.</b> At S&amp;P Global, I experimented with Google’s Open Knowledge Format (OKF) to package that context. The bundle holds acceptance criteria, coding standards, architecture notes, runbooks, past incidents and metric definitions.</li>
@@ -100,6 +112,14 @@ nav.tabs a.on{background:var(--a);color:#fff}
 <li><b>5.</b> AI-generated commits are tagged and compared with human code on escaped defects, change failure rate, rollbacks and rework within 30 days. Without that, no one can say whether 75% helps or adds rework.</li>
 <li><b>6.</b> S&amp;P human approval deltas fed back into the agents; incidents and reviewer corrections update the judge rubrics, prompts and knowledge bundle.</li>
 </ul></details>
+<div class="dx"><b class="lfh">Developer Experience: Proof From S&amp;P Global</b><div class="dxg">
+<div><b>−20%</b>Onboarding</div>
+<div><b>9 → 4 days</b>Regression in 3 months, then daily automated runs</div>
+<div><b>Weekly → twice-weekly</b>Releases</div>
+<div><b>3 days → same day</b>Regulated sign-off, within 8 months</div>
+<div><b>8–10 tools</b>Consolidated into in-house tools</div>
+<div><b>350+ engineers</b>On governed AI within 13 months</div>
+</div></div>
 </div></div></section>
 <section style="border-top:0;padding-top:8px"><div class="w" id="miw">
 <h2>My Proposed Solution: Model I</h2>
@@ -182,6 +202,17 @@ nav.tabs a.on{background:var(--a);color:#fff}
 <li><b>Orchestration:</b> human approval enforced for every production deploy.</li>
 </ul></details>
 </div></div></section>
+<section style="border-top:0;padding-top:6px"><div class="w"><div class="lf"><b class="lfh">My First 90 Days at Coupa</b>
+<div class="tl">
+<div><i>Days 1–30</i><b>Listen and measure</b>Map where developers wait; pick one pilot team.</div>
+<div><i>Days 31–60</i><b>First wins</b>Risk-tiered gates and a judge agent in the pilot pipeline.</div>
+<div><i>Days 61–90</i><b>Scale</b>3–5 more teams; results and a 12-month plan.</div>
+</div>
+<details class="xp"><summary>The plan in detail <em>Show</em></summary><ul>
+<li><b>Days 1–30, listen and measure:</b> meet engineering leads, map where developers wait, baseline CI time, flaky tests, escaped defects and how AI code is reviewed today, and pick one pilot team.</li>
+<li><b>Days 31–60, first wins:</b> risk-tiered gates and a judge agent in the pilot pipeline, fix the top 3 developer delays, and publish a weekly scorecard.</li>
+<li><b>Days 61–90, scale:</b> 3–5 more teams, targets set with the CTO, and results plus a 12-month plan.</li>
+</ul></details></div></div></section>
 
 
 
@@ -238,6 +269,17 @@ nav.tabs a.on{background:var(--a);color:#fff}
 <div class="card"><h3>Security</h3><div class="tiers"><span>Static and runtime scans</span><span>Pen tests per major release</span><span>OWASP Top 10 for LLM apps</span><span>Masked test data</span></div></div>
 <div class="card"><h3>Quality Gates on DevOps / CI-CD</h3><div class="tiers"><span>Dev</span><span>System</span><span>QA</span><span>UAT</span><span>Pre-prod</span><span>Production</span></div>
 <p class="s" style="margin-top:10px">A quality score blocks promotion until the evidence is there. Human approval enforced for every production deploy.</p></div>
+</div></section>
+<section><div class="w">
+<h2>How Model I Would Plug Into Coupa’s Release Process</h2>
+<span class="hyp">Starting hypothesis — to validate with Coupa’s team</span>
+<div class="cards">
+<div class="card"><h3>Feature flags per customer</h3><p class="m" style="margin:6px 0 0">1% → 10% → all</p></div>
+<div class="card"><h3>Canary releases</h3><p class="m" style="margin:6px 0 0">Automatic rollback when error rate rises</p></div>
+<div class="card"><h3>Tenant isolation tests</h3><p class="m" style="margin:6px 0 0">Customer A never sees customer B’s data</p></div>
+<div class="card"><h3>Top customer configurations</h3><p class="m" style="margin:6px 0 0">Tested before release</p></div>
+<div class="card"><h3>Release health by customer</h3><p class="m" style="margin:6px 0 0">With a stop-the-release control</p></div>
+</div>
 </div></section>
 
 <style>
