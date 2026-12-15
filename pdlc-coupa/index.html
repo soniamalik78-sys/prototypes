@@ -38,9 +38,24 @@ ul.bl li:before{content:"";position:absolute;left:2px;top:14px;width:7px;height:
 ul.bl li b{font-weight:800}ul.bl .pf{display:block;color:var(--a);font-size:13.5px;margin-top:2px}
 @media(max-width:900px){ul.bl{grid-template-columns:1fr}}
 h1.crisp{font-size:clamp(18px,1.7vw,26px)!important;max-width:none!important}
-.cl .b4{display:block;color:#8a3b2c;padding-bottom:5px;margin-bottom:5px;border-bottom:1px dashed var(--line)}.cl .af{display:block;color:#1d5a55}
-.cl .b4:before{content:"Before: ";font-weight:800}.cl .af:before{content:"After: ";font-weight:800}
-#say2{grid-template-columns:1fr 1fr}#say2 div.bf{border-left-color:var(--r)}
+.cl .b4{display:none;color:#8a3b2c;padding-bottom:5px;margin-bottom:5px;border-bottom:1px dashed var(--line)}.cl .af{display:block;color:#1d5a55}
+#ucw.sb .cl .b4{display:block}#ucw.sb .cl .b4:before{content:"Before: ";font-weight:800}#ucw.sb .cl .af:before{content:"After: ";font-weight:800}
+.cl{min-height:44px}
+#say2{grid-template-columns:1fr}#ucw.sb #say2{grid-template-columns:1fr 1fr}#say2 div.bf{border-left-color:var(--r)}
+#bShow{background:var(--bg2);border:1px solid var(--line);color:var(--ink)}#bShow[aria-pressed="true"]{background:var(--r);border-color:var(--r);color:#fff}
+.ai75 .lfg{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1100px){.ai75 .lfg{grid-template-columns:1fr 1fr}}@media(max-width:560px){.ai75 .lfg{grid-template-columns:1fr}}
+.ai75 .lfg div{padding:8px 12px}.ai75 .lfg div b{margin-bottom:2px}
+details.xp{margin-top:8px}details.xp>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:800 15px "Red Hat Display",system-ui,sans-serif;color:var(--a);list-style:revert}
+details.xp>summary:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+details.xp>summary em{font:500 13px "Red Hat Text",system-ui,sans-serif;font-style:normal;color:var(--mut)}
+details.xp.big>summary{font-size:clamp(24px,3.4vw,34px);color:var(--ink);line-height:1.1}
+details.xp ul{margin:4px 0 8px;padding-left:20px;font-size:14px}details.xp li{margin:3px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}.chips span{background:var(--lav);border-radius:6px;padding:3px 9px;font-size:13.5px}
+.chips.g span{background:#bfe0db}
+.fw2 .chips span{padding:5px 10px;font-size:14px}
+.gik div{margin:3px 0}
+
 </style></head><body>
 <style>
 nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -67,10 +82,27 @@ nav.tabs a.on{background:var(--a);color:#fff}
 </div></nav>
 
 <div class="pane" id="p-why">
-<section style="border-top:0;padding:18px 0 0"><div class="w"><p class="eyb">How Coupa Ships AI Agents Customers Can Trust · Model I, by Sonia Malik for the CTO · Illustrative, not Coupa data</p><h1 class="crisp">Are we building the right product for our customers, the right way, now that AI writes 75% of the code?</h1></div></section>
-<section style="border-top:0;padding:8px 0 6px"><div class="w"><div class="lf ai75"><b class="lfh">75% of Code Is AI-Written: How We Keep It Trustworthy</b><p class="lfs">AI code is treated as untrusted until proven.</p><ul class="bl"><li><b>Check it while it’s written.</b> A judge agent reviews every change from the code-writing agent before it becomes a pull request: acceptance criteria, security rules and the coding patterns behind past incidents. <span class="pf">Proof: incident-pattern tool built at Audible, rebuilt at DoubleVerify and S&amp;P Global; S&amp;P creator and judge agents with human validation.</span></li><li><b>Give the judge agent full context.</b> A judge is only as good as what it knows: acceptance criteria, coding standards, architecture notes, runbooks, past incidents and metric definitions, kept as one versioned knowledge bundle every agent reads. <span class="pf">Proof: at S&amp;P Global we experimented with Google’s Open Knowledge Format (OKF) to package this context for agents.</span></li><li><b>Independent tests.</b> The same AI never writes the code and its tests. Tests come from the spec (Gherkin acceptance criteria); mutation testing proves they actually catch bugs. <span class="pf">Why: if one agent writes both, the tests only confirm what the code already does.</span></li><li><b>Gates tiered by risk.</b> Low-risk changes (UI text, internal tools) merge automatically once they pass. The money path (invoice matching, approvals, payments, supplier bank details) gets extra tests, security scans and a named human approver. <span class="pf">Proof: S&amp;P release quality score gating Dev, QA, UAT, Prod; 4-stage security framework on 100+ scrum teams.</span></li><li><b>Label it, measure it.</b> AI-generated commits are tagged, so AI code is compared with human code on escaped defects, change failure rate, rollbacks and code reworked within 30 days. <span class="pf">Why: without it, no one can say whether 75% is helping or adding hidden rework.</span></li><li><b>Learnings loop back.</b> Incidents and reviewer corrections update the judge rubrics, prompts and the knowledge bundle, so the same mistake is not generated twice. <span class="pf">Proof: S&amp;P human approval deltas fed back into the agents.</span></li></ul></div></div></section>
+<section style="border-top:0;padding:18px 0 0"><div class="w"><p class="eyb">Model I, by Sonia Malik for Coupa’s CTO · Illustrative, not Coupa data</p><h1 class="crisp">Are we building the right product, the right way, now that AI writes about 75% of the code?</h1></div></section>
+<section style="border-top:0;padding:8px 0 6px"><div class="w"><div class="lf ai75"><b class="lfh">About 75% AI-Written Code: Six Checks Keep It Trustworthy</b><div class="lfg">
+<div><b><i>1</i>Checked while written</b>A judge agent reviews each change before the pull request.</div>
+<div><b><i>2</i>Judge gets full context</b>One versioned knowledge bundle every agent reads.</div>
+<div><b><i>3</i>Independent tests</b>A separate agent writes tests from the spec.</div>
+<div><b><i>4</i>Gates tiered by risk</b>Low risk merges on passing checks; money path needs a named approver.</div>
+<div><b><i>5</i>Labelled and measured</b>AI changes are compared with similar human changes.</div>
+<div><b><i>6</i>Learnings loop back</b>Incidents and corrections update the judge.</div>
+</div>
+<p class="lfs" style="margin-top:8px"><b>What I’d learn first:</b> which guardrails Coupa already runs, and where engineers wait.</p>
+<details class="xp"><summary>Proof behind each check <em>Show</em></summary><ul>
+<li><b>1.</b> Incident-pattern tool built at Audible, rebuilt at DoubleVerify; S&amp;P creator and judge agents with human validation. A judge reviews acceptance criteria, security rules and past incident patterns.</li>
+<li><b>2.</b> At S&amp;P Global, I experimented with Google’s Open Knowledge Format (OKF) to package that context. The bundle holds acceptance criteria, coding standards, architecture notes, runbooks, past incidents and metric definitions.</li>
+<li><b>3.</b> Tests come from the spec (Gherkin acceptance criteria), so they do not just confirm what the code already does. Mutation testing shows how many injected bugs the tests catch.</li>
+<li><b>4.</b> Human approval enforced for every production deploy. S&amp;P release quality score gating Dev, QA, UAT and Prod; 4-stage security testing framework adopted by 100+ scrum teams. Extra tests, security scans and a named approver on invoice matching, approvals, payments and supplier bank details.</li>
+<li><b>5.</b> AI-generated commits are tagged and compared with human code on escaped defects, change failure rate, rollbacks and rework within 30 days. Without that, no one can say whether 75% helps or adds rework.</li>
+<li><b>6.</b> S&amp;P human approval deltas fed back into the agents; incidents and reviewer corrections update the judge rubrics, prompts and knowledge bundle.</li>
+</ul></details>
+</div></div></section>
 <section style="border-top:0;padding-top:8px"><div class="w" id="miw">
-<h2>My Proposed Solution: Model I, a PDLC Framework for the Quality and Developer Experience Coupa Is Looking For</h2>
+<h2>My Proposed Solution: Model I</h2>
 <div class="mi2" style="background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px"><svg viewBox="0 0 1000 520" width="100%" role="img" aria-label="Model I: customer centricity on top, thin delivery stem with AI agents, engineering excellence below, flow to quality gates, production and learnings, two loops back to both bars, foundation underneath" style="font-family:'Red Hat Text',system-ui,sans-serif">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#2a7a74" stroke-width="1.6" stroke-linecap="round"/></marker><pattern id="bricks" width="64" height="28" patternUnits="userSpaceOnUse"><path d="M0 0.5H64M0 14H64M0 27.5H64M0.5 0V14M32 14V28M64 0V14" fill="none" stroke="#a88a4e" stroke-width="1.2"/></pattern></defs>
 <style>.h{fill:#22343b;font:800 19px 'Red Hat Display',system-ui,sans-serif}.h2{fill:#22343b;font:800 16px 'Red Hat Display',system-ui,sans-serif}.k{fill:#2a7a74;font-size:14.5px;font-weight:500}.m{fill:#4f6168;font-size:13.5px}.ln{stroke:#2a7a74;stroke-width:1.6;fill:none}.lp{stroke:#2a7a74;stroke-width:1.6;fill:none;stroke-dasharray:6 5}</style>
@@ -122,15 +154,34 @@ nav.tabs a.on{background:var(--a);color:#fff}
 <text class="k" x="40" y="474">Happy teams make happy customers: the foundation supports every part of the I.</text>
 </svg>
 </div>
-<div class="vp1"><a class="live act" href="live/"><small>See It Working</small><b>▶ Model I in Action, Agent by Agent</b><span>One invoice-exception journey: requirements, Gherkin, code and tests, risk-tiered gates and Dana's working screen.</span><span><b>Developer work queue, agents built in:</b> each item arrives ready, with its risk tier, gate path and context packet.</span><span><b>DevEx Index</b>, measured every sprint next to CSAT and NPS, plus AI-written vs human code.</span><em>Open the live demo →</em></a>
+<div class="vp1"><a class="live act" href="live/"><small>See It Working</small><b>▶ Model I in Action, Agent by Agent</b><span>One invoice exception from requirement to release, plus the developer queue and DevEx Index.</span><em>Open the live demo →</em></a>
 <small style="margin-top:14px">Value Proposition</small><p>Faster change your customers can trust</p>
 <ul style="margin:10px 0 6px;padding-left:22px;font:500 18px/1.5 'Red Hat Text',system-ui,sans-serif">
-<li>Sign-off the same day, not three days later</li><li>Fewer production issues</li><li>Audit-ready evidence on every release</li><li>Delivery teams who see the customer outcome they move</li></ul>
-<p style="font-size:19px">Happier customers, happier delivery teams.</p></div>
+<li>Sign-off the same day: at S&amp;P Global, 3 days to same day within 8 months</li><li>Fewer production issues</li><li>Audit-ready evidence on every release</li><li>Delivery teams who see the customer outcome they move</li></ul></div>
 <p class="next"><a href="#usecase">Next: See It on a Customer Use Case →</a> &nbsp;·&nbsp; <a class="live" href="live/">▶ See Model I in Action</a></p>
 </div></section>
-<section style="border-top:0;padding-top:4px"><div class="w"><div class="lf"><b class="lfh">What Coupa Is Looking For, and Where It Lives in Model I</b><ul class="bl"><li><b>Guardrails at scale, built into an AI-native SDLC.</b> Quality gates at every tier, agent evaluations and guardrail tests in the pipeline, one release score in every market. <span class="pf">Proof: security framework on 100+ scrum teams; regulated sign-off 3 days to same day.</span></li><li><b>Autonomous orchestration: humans and machines working together.</b> Creator agents build, judge agents check against rubrics, people approve what matters and above set thresholds. <span class="pf">Proof: creator agents wrote 50–60% of test cases on 2 projects; no autonomous production deploys.</span></li><li><b>Scale fueled by AI agents, measured in productivity.</b> Lead time, review wait, CI time, AI-assisted share and engineering hours returned, net of AI cost. <span class="pf">Proof: 350+ engineers on governed AI within 13 months; onboarding −20%; flaky tests −60%.</span></li><li><b>Hands-on tooling: Python, Playwright, CI/CD release sign-off.</b> Test automation frameworks in Python and Playwright, quality scores in CI/CD pipelines, release sign-off on evidence. <span class="pf">Proof: designed the Playwright, Postman and browser-use framework hands-on; regression 9 days to 4 in 3 months, then daily in the next 3.</span></li></ul></div></div></section>
-<style>@media(min-width:1100px){header.hero>.w{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);column-gap:40px}header.hero>.w>h1{grid-column:1/-1}header.hero .qs,header.hero .fixl{grid-column:1}header.hero .today{grid-column:2;grid-row:2/4;align-self:center;margin-top:14px;font-size:18px;padding:22px 24px}}</style><style>@media(min-width:1300px){#miw{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);column-gap:28px;align-items:start}#miw>h2,#miw>.next{grid-column:1/-1}#miw>.mi2{grid-column:1}#miw>.vp1{grid-column:2;margin-top:0;height:100%;display:flex;flex-direction:column;justify-content:center}}</style><section style="border-top:0;padding-top:6px"><div class="w"><div class="jmap"><b class="lfh">Model I, Mapped to the Role: Your Priorities, My Proof</b><p class="lfs">Each card: a Model I layer, what the role asks for (highlighted), and where I have already done it. Cybersecurity, resilience and the other non-functional qualities run through every gate.</p><div class="jg"><div class="jr"><b>Customer Centricity</b><p class="jk"><span>Quality in every SDLC stage, with Product</span> <span>Quality, productivity and AI ROI reported to executives and the Board</span></p><p class="jp"><i>Proof</i>Journey-led delivery at S&amp;P Global tied to CSAT and NPS: NPS +5 points, features per PI +30% across 10 scrum teams.</p></div><div class="jr"><b>Delivery Teams + Creator and Judge Agents</b><p class="jk"><span>AI-driven test generation</span> <span>Multi-agent workflow testing</span> <span>Golden datasets, evals, agent guardrails, RBAC</span> <span>Throughput through an AI-driven SDLC</span></p><p class="jp"><i>Proof</i>Creator agents wrote 50–60% of test cases on 2 projects, judge agents scored them with human validation; AI developer platform designed to serve ~1,200 engineers.</p></div><div class="jr"><b>Quality Gates</b><p class="jk"><span>Metrics and SLAs: cycle time, automation, coverage, regression, throughput</span> <span>Production certification on a fixed release cadence</span> <span>Shift-left</span> <span>OWASP Top 10 for LLM</span></p><p class="jp"><i>Proof</i>Release quality score gating Dev, QA, UAT and Prod; regulated sign-off from 3 days to the same day; 4-stage security testing framework on 100+ scrum teams.</p></div><div class="jr"><b>Learnings</b><p class="jk"><span>Closed-loop incident management with Support and Cloud</span></p><p class="jp"><i>Proof</i>Incident-pattern tool built at Audible, rebuilt at DoubleVerify and S&amp;P Global: warns developers before past failure patterns repeat.</p></div><div class="jr"><b>Engineering Excellence</b><p class="jk"><span>Playwright, Cypress, browser-use, Postman</span> <span>Build vs. buy, open source</span> <span>Developer experience</span></p><p class="jp"><i>Proof</i>Designed the Playwright, Postman and browser-use framework hands-on; consolidated 8–10 tools into in-house frameworks; 350+ engineers on governed AI within 13 months, onboarding −20%, flaky tests −60%.</p></div><div class="jr"><b>Foundation</b><p class="jk"><span>Lead QE, DevEx, platform and release teams</span> <span>Compliance with GRC: ISO, SOC, accessibility</span></p><p class="jp"><i>Proof</i>Led embedded QE leaders plus a 32+ engineer central platform team; 17 promotions; at Audible, a non-functional CoE led by accessibility drove $50M+ in revenue.</p></div></div></div></div></section>
+
+<style>@media(min-width:1100px){header.hero>.w{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);column-gap:40px}header.hero>.w>h1{grid-column:1/-1}header.hero .qs,header.hero .fixl{grid-column:1}header.hero .today{grid-column:2;grid-row:2/4;align-self:center;margin-top:14px;font-size:18px;padding:22px 24px}}</style><style>@media(min-width:1300px){#miw{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);column-gap:28px;align-items:start}#miw>h2,#miw>.next{grid-column:1/-1}#miw>.mi2{grid-column:1}#miw>.vp1{grid-column:2;margin-top:0;height:100%;display:flex;flex-direction:column;justify-content:center}}</style><section style="border-top:0;padding-top:6px"><div class="w"><div class="jmap"><b class="lfh">Coupa’s Priorities, Mapped to Model I: My Proof</b>
+<p class="chips g"><span>Guardrails at scale</span><span>Humans and machines together</span><span>Scale measured in productivity</span><span>Python, Playwright, CI/CD</span></p>
+<div class="jg">
+<div class="jr"><b>Customer Centricity</b><p class="jk"><span>Quality in every SDLC stage</span> <span>Quality, productivity and AI ROI reported to executives</span></p><p class="jp"><i>Proof</i>NPS +5 points; features per program increment (PI) +30% across 10 scrum teams.</p></div>
+<div class="jr"><b>Delivery Teams + Creator and Judge Agents</b><p class="jk"><span>AI-driven test generation</span> <span>Multi-agent workflow testing</span> <span>Golden datasets, evals, guardrails</span></p><p class="jp"><i>Proof</i>Creator agents wrote 50–60% of test cases on 2 projects.</p></div>
+<div class="jr"><b>Quality Gates</b><p class="jk"><span>Shift-left</span> <span>Release cadence</span> <span>OWASP Top 10 for LLM</span></p><p class="jp"><i>Proof</i>Regulated sign-off from 3 days to same day.</p></div>
+<div class="jr"><b>Learnings</b><p class="jk"><span>Closed-loop incident management</span></p><p class="jp"><i>Proof</i>Incident-pattern tool built at Audible, rebuilt at DoubleVerify.</p></div>
+<div class="jr"><b>Engineering Excellence</b><p class="jk"><span>Playwright, Cypress, browser-use, Postman</span> <span>Developer experience</span></p><p class="jp"><i>Proof</i>Designed the Playwright, Postman and browser-use framework hands-on; regression from 9 days to 4 in 3 months, then to daily automated runs.</p></div>
+<div class="jr"><b>Foundation</b><p class="jk"><span>Lead QE, DevEx, platform and release teams</span> <span>GRC: ISO, SOC, accessibility</span></p><p class="jp"><i>Proof</i>Led embedded QE leaders plus a 32+ engineer central platform team.</p></div>
+</div>
+<details class="xp"><summary>More proof behind each layer <em>Show</em></summary><ul>
+<li><b>Customer Centricity:</b> journey-led delivery at S&amp;P Global tied to CSAT and NPS.</li>
+<li><b>Delivery Teams:</b> judge agents scored the creator agents’ test cases with human validation; AI developer platform designed to serve ~1,200 engineers.</li>
+<li><b>Quality Gates:</b> release quality score gating Dev, QA, UAT and Prod; 4-stage security testing framework on 100+ scrum teams.</li>
+<li><b>Learnings:</b> the tool warns developers before past failure patterns repeat.</li>
+<li><b>Engineering Excellence:</b> consolidated 8–10 tools into in-house frameworks; 350+ engineers on governed AI within 13 months, onboarding −20%, flaky tests −60%.</li>
+<li><b>Foundation:</b> 17 promotions; at Audible, a non-functional CoE led by accessibility drove $50M+ in revenue.</li>
+<li><b>Scale:</b> 350+ engineers on governed AI within 13 months; onboarding −20%.</li>
+<li><b>Orchestration:</b> human approval enforced for every production deploy.</li>
+</ul></details>
+</div></div></section>
 
 
 
@@ -159,20 +210,20 @@ nav.tabs a.on{background:var(--a);color:#fff}
 </style>
 <section style="border-top:0"><div class="w" id="ucw">
 <div class="top"><h2 style="margin:0">One Customer Problem, Before and After</h2>
-<div style="display:flex;gap:10px;flex-wrap:wrap"><span class="s" style="align-self:center">Before and after, side by side</span><button id="play">▶ Play</button></div></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button id="bShow" aria-pressed="false">Show before</button><button id="play">▶ Play</button></div></div>
 <div class="prob">
-<div class="pq"><span class="s">The Customer Problem</span><p>"Our supplier invoices arrive in every format. I want them matched to purchase orders and approved automatically, with an agent flagging only the real exceptions and showing me why, so we pay on time, never pay twice, and my team stops chasing paper."</p><span class="s">An accounts-payable manager at a mid-size manufacturer, illustrative</span></div>
-<div class="gik"><div><b>Goal:</b> pay every valid invoice on time, touchless where possible</div><div><b>Intent:</b> trust the agent’s decisions, and see the reason behind each exception</div><div><b>KPIs:</b> touchless invoice rate, on-time payment, duplicate payments caught, exception handling time, CSAT and NPS</div><div><b>Team KPI:</b> cycle time, customer-found defects, developer experience</div></div>
+<div class="pq"><span class="s">The Customer Problem</span><p>"Our supplier invoices arrive in every format. I want them matched and approved automatically, with only real exceptions flagged and the reason shown, so we pay on time and never pay twice."</p><span class="s">An accounts-payable manager at a mid-size manufacturer, illustrative</span></div>
+<div class="gik"><div><b>Goal:</b> pay on time, touchless where possible</div><div><b>KPIs:</b> touchless rate, duplicates caught, on-time payment</div><div><b>Team:</b> cycle time, customer-found defects, developer experience</div></div>
 </div>
 <div class="sd" id="sd"></div>
 <div id="say2"></div>
-<div class="evx"><b>Evidence at every step, health at the C-suite’s fingertips.</b> Each artifact, test, scan and approval adds to one evidence trail. The same trail rolls up into one software quality health view, so the CTO, CFO, CISO and the Board see cost, risk, quality and customer outcomes live, not in a quarterly deck.</div>
-<p class="s">Illustrative scenario: a spend-management platform shipping an AI invoice-exception agent through its product development lifecycle; not Coupa data or systems. Actors: Product, Development (Dev), Quality Engineering (QE), Site Reliability Engineering (SRE) and CloudOps, engineering leaders, and executives (CTO, CFO, CISO, the Board).</p>
+<div class="evx"><b>One evidence trail</b> rolls up into one health view for the CTO, CFO and CISO.</div>
+<p class="s">Illustrative scenario: a spend-management platform shipping an AI invoice-exception agent; not Coupa data or systems.</p>
 </div></section>
 </div>
 <div class="pane" id="p-governed"><style>.sl{background:var(--a);color:#fff;padding:26px 0}.sl p{margin:0;font:800 clamp(22px,3vw,32px)/1.2 "Red Hat Display",system-ui,sans-serif}.sl .sub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px;font:500 17px/1.4 "Red Hat Text",system-ui,sans-serif}.sl .sub div{background:rgba(255,255,255,.14);border-radius:10px;padding:12px 14px}@media(max-width:720px){.sl .sub{grid-template-columns:1fr}}</style>
-<div class="sl"><div class="w"><p>Shift left: start with the customer, and build the evidence in as you go, not at the end.</p>
-<div class="sub"><div><b>Customer value and discovery</b> move to the very start of the lifecycle.</div><div><b>Security, compliance and quality evidence</b> run inside the pipeline, at every gate.</div></div></div></div>
+<div class="sl"><div class="w"><p>Shift left: start with the customer, build evidence as you go.</p>
+<div class="sub"><div><b>Customer value and discovery</b> move to the start.</div><div><b>Security, compliance and quality evidence</b> run inside the pipeline.</div></div></div></div>
 <style>
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:18px}
@@ -183,18 +234,10 @@ nav.tabs a.on{background:var(--a);color:#fff}
 <section id="controls"><div class="w">
 <h2>Controls Built In, Not Bolted On</h2>
 <div class="cards">
-<div class="card"><h3>Audit, Legal and Compliance</h3><ul>
-<li>AI governance forum with security, risk, compliance and legal</li>
-<li>Evidence produced by the pipeline, so approvers decide from objective metrics</li>
-<li>Full audit trail; AI recommends, people decide</li></ul></div>
-<div class="card"><h3>Security</h3><ul>
-<li>Static scans plus runtime tests, positive and negative</li>
-<li>Penetration testing tied to each major release</li>
-<li>OWASP Top 10 for LLM apps: prompt injection, jailbreak, data leakage</li>
-<li>Customer, supplier and bank data masked in test environments</li></ul></div>
-<div class="card"><h3>Quality Gates on DevOps / CI-CD</h3><p class="m" style="margin:8px 0 0">A quality score at every tier blocks promotion until the evidence is there.</p>
-<div class="tiers"><span>Dev</span><span>System</span><span>QA</span><span>UAT</span><span>Pre-prod</span><span>Production</span></div>
-<p class="s" style="margin-top:10px">No autonomous production deploys.</p></div>
+<div class="card"><h3>Audit, Legal and Compliance</h3><div class="tiers"><span>AI governance forum</span><span>Pipeline evidence for approvers</span><span>AI recommends, people decide</span></div></div>
+<div class="card"><h3>Security</h3><div class="tiers"><span>Static and runtime scans</span><span>Pen tests per major release</span><span>OWASP Top 10 for LLM apps</span><span>Masked test data</span></div></div>
+<div class="card"><h3>Quality Gates on DevOps / CI-CD</h3><div class="tiers"><span>Dev</span><span>System</span><span>QA</span><span>UAT</span><span>Pre-prod</span><span>Production</span></div>
+<p class="s" style="margin-top:10px">A quality score blocks promotion until the evidence is there. Human approval enforced for every production deploy.</p></div>
 </div></section>
 
 <style>
@@ -215,9 +258,8 @@ nav.tabs a.on{background:var(--a);color:#fff}
 .fx{background:var(--bg2);border:1px solid var(--line);border-left:4px solid var(--a);border-radius:0;padding:12px 14px}.fx b{display:block}
 @media(max-width:820px){.hr{grid-template-columns:1fr}.gt{margin-left:0}.gc,.dora,.fw{grid-template-columns:1fr}}
 </style>
-<section><div class="w">
-<h2>Software Engineering Health Index: Every PDLC Phase</h2>
-<p class="m" style="margin-top:0">One holistic score built from metrics across the whole lifecycle, so leadership sees health in one view and every gate decision rests on evidence. <span class="s">Targets shown are examples, set per firm.</span></p>
+<section><div class="w"><details class="xp big"><summary>Software Engineering Health Index: Every PDLC Phase <em>Show by phase</em></summary>
+<p class="m" style="margin-top:0">One score from metrics across every phase. <span class="s">Targets are examples, set per firm.</span></p>
 <div class="hx">
 <div class="hr"><div class="hp">Plan</div><div class="hm"><span>Stories linked to a customer journey and KPI</span><span>Definition of Ready met</span><span>BDD acceptance criteria per story</span></div><div class="ht">100% of stories carry journey, KPI and acceptance criteria</div></div>
 <div class="hr"><div class="hp">Build</div><div class="hm"><span>Unit test coverage</span><span>First-time right</span><span>Static code and security scan (SAST)</span><span>Code review turnaround</span><span>Build success rate</span></div><div class="ht">Unit coverage ≥80% on changed code; no critical or high SAST findings</div></div>
@@ -227,37 +269,34 @@ nav.tabs a.on{background:var(--a);color:#fff}
 <div class="gt">QE exit gate = UAT entry gate</div>
 <div class="hr"><div class="hp">UAT</div><div class="hm"><span>User-insight sessions with real users</span><span>Business scenario pass rate</span><span>Usability findings resolved</span><span>Business sign-off</span></div><div class="ht">Critical business scenarios pass; usability blockers fixed; Product signs off</div></div>
 <div class="gt">UAT exit gate = release readiness</div>
-<div class="hr"><div class="hp">Release</div><div class="hm"><span>Quality score per tier</span><span>Evidence pack complete</span><span>Change approval with human sign-off</span></div><div class="ht">Score meets threshold at every tier; no autonomous production deploys</div></div>
+<div class="hr"><div class="hp">Release</div><div class="hm"><span>Quality score per tier</span><span>Evidence pack complete</span><span>Change approval with human sign-off</span></div><div class="ht">Score meets threshold at every tier; human approval enforced for every production deploy</div></div>
 <div class="hr"><div class="hp">Operate (SRE)</div><div class="hm"><span>DORA four keys</span><span>SLOs and error budgets</span><span>Sev1 and Sev2 incidents</span><span>Repeat incidents</span><span>Defect escape rate</span><span>CSAT and NPS per journey</span></div><div class="ht">SLOs met; repeat incidents trending down; CSAT and NPS rising</div></div>
 </div>
-</div></section>
+</details></div></section>
 
-<section><div class="w">
-<h2>Quality Gates: Entry and Exit Criteria</h2>
+<section><div class="w"><details class="xp big"><summary>Quality Gates: Entry and Exit Criteria <em>Show</em></summary>
 <div class="gc">
 <div class="card"><h3>QE Entry</h3><ul><li>Build deployed to a stable QA environment</li><li>Unit tests pass; coverage threshold met</li><li>No critical or high static-scan findings</li><li>Test data ready, masked, on demand</li><li>Acceptance criteria present for every story</li></ul></div>
 <div class="card"><h3>QE Exit / UAT Entry</h3><ul><li>All critical journeys pass, functional and non-functional</li><li>No open Sev1 or Sev2 defects</li><li>Performance within SLA; security and accessibility clean</li><li>Regression automated and green</li><li>Quality score at or above threshold</li></ul></div>
 <div class="card"><h3>UAT Exit / Release Ready</h3><ul><li>User-insight sessions completed, findings triaged</li><li>Business scenarios pass; Product sign-off</li><li>Evidence pack ready for audit and compliance</li><li>Rollback plan tested; SRE readiness confirmed</li><li>Human approval recorded</li></ul></div>
 </div>
-</div></section>
+</details></div></section>
 
 <section><div class="w">
-<h2>Production: SRE Metrics Aligned with DORA</h2>
+<h2>Production: Reliability Metrics (DORA)</h2>
 <div class="dora">
-<div class="dk"><b>Deployment Frequency</b>How often changes reach production safely</div>
-<div class="dk"><b>Lead Time for Changes</b>From commit to running in production</div>
-<div class="dk"><b>Change Failure Rate</b>Share of releases that cause an incident or rollback</div>
-<div class="dk"><b>Time to Restore</b>How fast service recovers after a failure (MTTR)</div>
+<div class="dk"><b>Deployment Frequency</b></div>
+<div class="dk"><b>Lead Time for Changes</b></div>
+<div class="dk"><b>Change Failure Rate</b></div>
+<div class="dk"><b>Failed Deployment Recovery Time</b></div>
 </div>
-<p class="m">Plus SLOs and error budgets, repeat-incident rate and CSAT/NPS per journey, so speed is always read alongside stability and customer outcome. Incident learnings feed back into tests and coding patterns.</p>
+<p class="m">Read with SLOs, repeat incidents and CSAT/NPS per journey.</p>
 </div></section>
 
-<section><div class="w">
+<section><div class="w fw2">
 <h2>Trust Frameworks for an Enterprise Spend Platform</h2>
-<p class="m" style="margin-top:0">Mapped into the same gates and evidence, so one pipeline serves every framework. Which apply depends on the product and market; shown as examples, not as claims about Coupa.</p>
-<div class="fw">
-<div class="fx"><b>SOC 1 and SOC 2 Type II</b>Control reports enterprise customers and their auditors rely on</div><div class="fx"><b>ISO/IEC 27001</b>Information security management system</div><div class="fx"><b>NIST Cybersecurity Framework</b>The backbone for the security program and controls</div><div class="fx"><b>NIST AI Risk Management Framework</b>For governed AI agents: inventory, risk tiers, human decision rights, monitoring</div><div class="fx"><b>GDPR and privacy laws</b>Customer and supplier personal data across regions</div><div class="fx"><b>PCI DSS</b>Where card or payment data is in scope</div><div class="fx"><b>OWASP Top 10 and OWASP Top 10 for LLM Apps</b>Application and AI agent security testing standards</div><div class="fx"><b>WCAG 2.1 AA</b>Accessibility for buyer, approver and supplier users</div>
-</div>
+<p class="chips"><span>SOC 1 and SOC 2 Type II</span><span>ISO/IEC 27001</span><span>NIST Cybersecurity Framework</span><span>NIST AI Risk Management Framework</span><span>GDPR and privacy laws</span><span>PCI DSS</span><span>OWASP Top 10 and Top 10 for LLM Apps</span><span>WCAG 2.1 AA</span></p>
+<p class="s" style="margin-top:8px">Examples, not claims about Coupa. One pipeline serves every framework that applies.</p>
 </div></section>
 </div>
 <div class="pane" id="p-proof"><style>
@@ -270,31 +309,29 @@ nav.tabs a.on{background:var(--a);color:#fff}
 @media(max-width:900px){.pf{grid-template-columns:1fr}}
 </style>
 <section><div class="w">
-<h2>Proven in Three Firms: Tech-Advanced and Regulated</h2>
-<p class="m" style="margin-top:0">The same approach, customer journeys at the top, engineering excellence at the base, governed AI in between, delivered results in very different settings.</p>
+<h2>Proven Across Four Firms: Tech-Advanced and Regulated</h2>
 <div class="pf">
 <div class="fc"><h3>S&amp;P Global Ratings</h3><span class="tag r">Regulated · SEC-supervised</span><div class="st2">
-<div><b>3 days → same day</b><span>Regulated release sign-off, with evidence built into the pipeline</span></div>
-<div><b>350+ engineers</b><span>On governed AI within 13 months, with no autonomous production deploys</span></div>
-<div><b>−20% defects</b><span>Production defects in 6 months; release cadence doubled in 3 months</span></div>
-<div><b>+30% features</b><span>Delivered per PI; engagement up from 85% to 95%</span></div></div></div>
+<div><b>3 days → same day</b><span>Regulated sign-off, within 8 months</span></div>
+<div><b>350+ engineers</b><span>On governed AI within 13 months; human approval enforced for every production deploy</span></div>
+<div><b>−20% defects</b><span>Production defects in 6 months; releases weekly to twice-weekly in 3 months</span></div>
+<div><b>+30% features</b><span>Per PI; engagement 85% to 95%</span></div></div></div>
 <div class="fc"><h3>DoubleVerify</h3><span class="tag">Tech-advanced · Ad-tech</span><div class="st2">
 <div><b>−25% manual effort</b><span>From AI-assisted engineering</span></div>
-<div><b>−20% test cycles</b><span>Faster feedback for delivery teams</span></div>
+<div><b>−20% test cycles</b><span>Faster feedback</span></div>
 <div><b>Global capability center</b><span>Built the India delivery center as VP of Product and Engineering</span></div></div></div>
 <div class="fc"><h3>Audible, an Amazon company</h3><span class="tag">Tech-advanced · Consumer</span><div class="st2">
-<div><b>$50M+ revenue</b><span>From non-functional quality: accessibility lifted search ranking</span></div>
-<div><b>−30%</b><span>Sev2 incidents, security vulnerabilities and launch risk each</span></div>
-<div><b>5 days → 2</b><span>Regression cycle; manual effort −60% across 17 teams</span></div>
-<div><b>550K listeners</b><span>New annual active listeners from geo-customized global launches</span></div></div></div>
+<div><b>$50M+ revenue</b><span>Non-functional quality; accessibility lifted search ranking</span></div>
+<div><b>−30%</b><span>Sev2s, security vulnerabilities, launch risk each</span></div>
+<div><b>5 days → 2</b><span>Regression; manual effort −60% across 17 teams</span></div>
+<div><b>550K new users</b><span>From geo-customized global launches</span></div></div></div>
 </div>
-<div class="root"><b>Many products, one standard: Prudential.</b> Set up Customer Office quality engineering as a horizontal, reusable framework across business units; cut testing time 30% in 9 months with test environment and test data virtualization, and lowered QA cost 50%. The same pattern fits every Coupa market on one platform.</div>
+<div class="root"><b>Many products, one standard: Prudential.</b> Reusable quality engineering across business units; testing time −30% in 9 months; QA cost −50%. The same pattern can serve every Coupa market on one platform.</div>
 </div></section>
 <style>
 .vp{background:var(--y);color:var(--ink);padding:44px 0}.vp p{font:800 clamp(22px,3vw,30px)/1.2 "Red Hat Display",system-ui,sans-serif;margin:0;}.vp .q{font:500 18px "Red Hat Text",system-ui,sans-serif;margin-top:16px}
 </style>
-<section class="vp"><div class="w"><p>Faster change your customers can trust</p><ul style="margin:10px 0 0;padding-left:22px;font:500 18px/1.5 'Red Hat Text',system-ui,sans-serif"><li>Sign-off the same day, not three days later</li><li>Fewer production issues</li><li>Audit-ready evidence on every release</li><li>Delivery teams who see the customer outcome they move</li></ul>
-<p class="q">Where could this help Coupa’s customers first?</p></div></section>
+<section class="vp"><div class="w"><p class="q" style="font-weight:800;font-size:clamp(20px,2.6vw,26px)">Where could this help Coupa’s customers first?</p></div></section>
 
 </div>
 <script>{
@@ -308,12 +345,12 @@ const C={B:[
 ["Status from slide decks","Chases updates across markets","Learns of slips late","Go or no-go on opinion","Reads post-mortems weeks later"],
 ["Funds AI with no outcome measure","No view of where agents act on money, or their risk","Security and quality evidence not visible","Customer audit evidence assembled by hand","Hears about problems from customers and renewals"]],
 A:[
-["Maps the AP manager’s journey: goal, intent, KPI","Reviews agent-drafted MVP and BDD stories","Joins UAT sessions with real AP teams","Approves on evidence and KPI readiness","Tracks touchless rate, CSAT and NPS"],
-["Sees the journey and OKR behind every story","Builds with AI agents on reusable frameworks","Fast feedback from test and review agents","Pipeline gates, no last-minute rush","Fixes patterns, not repeats"],
-["Turns the journey into acceptance criteria and agent evals","Creator agents draft tests, judge agents check","Automated, incl. duplicate-payment, fraud and prompt-injection cases","Quality score per tier is the evidence","Adds tests and eval cases where incidents occurred"],
-["Sets reliability targets for the journey","Environments and test data ready on demand","Performance and resilience tested early","Automated deploys with human approval","Incident learnings feed every team"],
-["Sees journey, scope and risk in one queue","Live progress from the workflow, no status chasing","Same release score in every market, early warnings","Go or no-go on the evidence pack","Outcomes vs. targets, market by market"],
-["CFO: every AI investment tied to a customer KPI","CTO: every agent output scored, people approve what matters","CISO: security and agent guardrail checks in every build","Board: evidence built at every step, audit-ready","CTO and CFO: quality health, AI return and CSAT on one scorecard"]]};
+["Maps the AP journey, goal and KPI","Reviews agent-drafted MVP and BDD","Joins UAT with real AP teams","Approves on evidence","Tracks touchless rate, CSAT, NPS"],
+["Sees journey and OKR per story","Builds with agents on shared frameworks","Fast feedback from agents","Pipeline gates, no rush","Fixes patterns, not repeats"],
+["Journey becomes acceptance criteria","Creator drafts, judge checks","Duplicate, fraud and injection cases automated","Quality score is the evidence","Tests added where incidents occurred"],
+["Reliability targets per journey","Environments ready on demand","Performance tested early","Automated deploys, human approval","Incident learnings shared"],
+["One queue: journey, scope, risk","Live progress, no chasing","One release score, every market","Go or no-go on evidence","Outcomes vs targets"],
+["CFO: AI spend tied to customer KPI","CTO: agent outputs scored","CISO: guardrail checks every build","Board: audit-ready evidence","One scorecard: quality, AI return, CSAT"]]};
 const SAY={B:[
 ["Nobody Owns the Customer Outcome","\"Auto-approve invoices\" arrives as a ticket. No one asks what the AP manager needs to trust the agent, so no one plans for the \"why\".","Teams start without context and guess at intent."],
 ["Silos Build to Different Readings","Matching, agent and payment teams each build their piece. The exception explanation the AP manager needs never gets built.","Rework piles up when the pieces meet."],
@@ -321,22 +358,23 @@ const SAY={B:[
 ["On Time, on Paper","It ships on the date, but no one proved the agent was accurate or safe before it touched payments.","Weekend deploys and evidence gathered by hand."],
 ["Customers Find the Problems","A duplicate payment, a late supplier, an AP team that turns the agent off.","Hotfixes, firefighting and burnout."]],
 A:[
-["Everyone Starts from the Customer's Goal","Pay on time, never twice, with the reason behind every exception, measured by touchless rate and accuracy.","Every role sees the journey, KPI and OKR behind its work."],
-["AI Speeds the Build on Shared Building Blocks","The exception explanation is in the MVP from day one.","Agents draft stories and tests; reusable frameworks cut rework."],
-["Quality and Security Move Earlier","Real users try it in UAT insight sessions before release.","Fast feedback for Dev; QE focuses on risk, not repetition."],
-["Evidence, Not Heroics","Customers get an agent proven accurate and safe before it touches payments.","Same-day sign-off from the quality score; leaders see the same evidence live, no weekend crunch."],
-["Learn and Improve","CSAT, NPS and touchless rate show whether customers succeeded.","Fewer repeat incidents; teams see the customer outcome they moved."]]};
+["Start from the customer’s goal","Pay on time, never twice, with the reason shown.","Every role sees the journey and KPI."],
+["AI speeds the build","The exception explanation ships in the MVP.","Agents draft; shared frameworks cut rework."],
+["Quality and security move earlier","Real users try it in UAT before release.","QE focuses on risk, not repetition."],
+["Evidence, not heroics","An agent proven accurate and safe before it touches payments.","Same-day sign-off from the quality score."],
+["Learn and improve","CSAT, NPS and touchless rate show success.","Fewer repeat incidents."]]};
 const sd=document.getElementById('sd'),say=document.getElementById('say2'),w=document.getElementById('ucw'),p=document.getElementById('play');
 let mode='B',cur=0,tm=null;
 function draw(){sd.innerHTML='<div class="sp"></div>'+P.map((x,i)=>'<button class="ph" data-i="'+i+'">'+x+'</button>').join('')+ACT.map((a,r)=>'<div class="ac">'+a+'</div>'+C.A[r].map((c,i)=>'<div class="cl" data-c="'+i+'"><span class="b4">'+C.B[r][i]+'</span><span class="af">'+c+'</span></div>').join('')).join('')}
 function show(i){cur=i;sd.querySelectorAll('.ph').forEach((b,j)=>b.classList.toggle('on',j==i));sd.querySelectorAll('.cl').forEach(c=>c.classList.toggle('hi',+c.dataset.c==i));const b=SAY.B[i],s=SAY.A[i];
-say.innerHTML='<div class="bf"><b>Before: '+b[0]+'</b><span class="s">For the customer</span><br>'+b[1]+'<br><span class="s">Cost to the teams</span><br>'+b[2]+'</div><div><b>After: '+s[0]+'</b><span class="s">For the customer</span><br>'+s[1]+'<br><span class="s">Win for the teams</span><br>'+s[2]+'</div>'}
+const sb=w.classList.contains('sb');say.innerHTML=(sb?'<div class="bf"><b>Before: '+b[0]+'</b><span class="s">Customer</span><br>'+b[1]+'<br><span class="s">Teams</span><br>'+b[2]+'</div>':'')+'<div><b>'+(sb?'After: ':'')+s[0]+'</b><span class="s">Customer</span><br>'+s[1]+'<br><span class="s">Teams</span><br>'+s[2]+'</div>'}
 function stop(){clearInterval(tm);tm=null;p.textContent='▶ Play'}
 
 function tick(){if(cur<P.length-1){show(cur+1);return}stop()}
 
 sd.addEventListener('click',e=>{const b=e.target.closest('.ph');if(!b)return;stop();show(+b.dataset.i)});
 p.addEventListener('click',()=>{if(tm){stop();return}show(0);p.textContent='❚❚ Pause';tm=setInterval(tick,4000)});
+const bs=document.getElementById('bShow');bs.addEventListener('click',()=>{const on=w.classList.toggle('sb');bs.setAttribute('aria-pressed',on?'true':'false');bs.textContent=on?'Hide before':'Show before';show(cur)});
 draw();show(0);
 }</script>
 
@@ -347,8 +385,8 @@ document.addEventListener('DOMContentLoaded',function(){var s=new URLSearchParam
 (function(){var s=new URLSearchParams(location.search).get('src')||'';var base=location.pathname.replace(/\/(index)\.html$/,'/').replace(/\/$/,'');
 window.goatcounter={path:function(p){return location.pathname+(s?'?src='+s:'')}};
 function ev(n){if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:base+'/'+n+(s?'?src='+s:''),title:n,event:true});}
-document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('nav.tabs a,#play,#bB,#bA,.next a');if(!t)return;
-var n=t.dataset&&t.dataset.t?'tab/'+t.dataset.t:t.id=='play'?'play':t.id=='bB'?'toggle/before':t.id=='bA'?'toggle/after':'next';ev(n);},true);})();
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('nav.tabs a,#play,#bB,#bA,#bShow,.next a');if(!t)return;
+var n=t.dataset&&t.dataset.t?'tab/'+t.dataset.t:t.id=='play'?'play':t.id=='bB'||t.id=='bShow'?'toggle/before':t.id=='bA'?'toggle/after':'next';ev(n);},true);})();
 </script>
 <script data-goatcounter="https://soniamalik78.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>
