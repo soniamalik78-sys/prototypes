@@ -73,14 +73,15 @@ svg.chart{width:100%;height:auto}
 .steps{grid-template-columns:repeat(8,minmax(0,1fr))!important}
 @media(max-width:1000px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 @media(max-width:560px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}.appgrid,.appout{grid-template-columns:1fr 1fr}}
-pre{max-height:560px;overflow:auto}
+pre{max-height:560px;overflow:auto;white-space:pre;font-size:12.5px}
 .nlist{margin-top:10px;display:grid;gap:6px}.nlist div{background:#fff;border:1px solid var(--line);border-left:4px solid var(--r);border-radius:6px;padding:7px 10px;font-size:13.5px}.nlist small{display:block;color:var(--mut);font-size:12px}
 .nl{margin-top:12px}.nl .tagl{display:inline-block;background:var(--b);border-radius:5px;padding:1px 6px;font-size:12px;margin-right:6px}
+.gl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gl div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13.5px}.gl b{display:block;color:var(--a);font:800 14px "Red Hat Display",system-ui,sans-serif}@media(max-width:1000px){.gl{grid-template-columns:1fr 1fr}}@media(max-width:560px){.gl{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="w">
-<div class="top"><span>Model I in Action · Sample data, illustrative</span><a id="back" href="../#why">← Back to the PDLC overview</a></div>
+<div class="top"><span>Model I in Action · Sample data, illustrative</span><span><a href="#terms" style="margin-right:16px">Terms explained ↓</a><a id="back" href="../#why">← Back to the PDLC overview</a></span></div>
 <h1>Model I in Action: One Retirement Journey, From Client Need to Release</h1>
 <p class="lead">Creator agents draft each artifact, judge agents score it against a rubric you can tune, a person validates what matters, and the quality gate decides whether it moves forward. Watch the highlighted part of Model I as each step runs, from requirements to code to the product Maria uses.</p>
 
@@ -89,15 +90,15 @@ pre{max-height:560px;overflow:auto}
 <b>The Client Need</b>
 <q>I'm 58 and behind on saving. Can catch-up contributions get me on track, and what will it cost my take-home pay?</q>
 Maria, plan participant, logs in after her annual statement. Today she gets a generic contribution page with no projection; one in three participants like her calls the service center instead (sample figure).
-<div class="tags"><span>Goal: on-track retirement income</span><span>KPI: catch-up enrollment, calls avoided</span><span>Guardrails: DOL EBSA, SPARK, PII</span></div>
+<div class="tags"><span>Goal: on-track retirement income</span><span>KPI (key performance indicator): catch-up enrollment, calls avoided</span><span>Guardrails: U.S. Department of Labor cybersecurity guidance (DOL EBSA), SPARK Institute data-security standards, protection of personal data (PII)</span></div>
 </div>
 <div class="card">
 <div class="mi" aria-label="Model I, with the active part highlighted">
-<div class="bar" id="m-cc"><b class="h">Customer Centricity</b><small>Build the right product: journeys, value, KPIs</small></div>
+<div class="bar" id="m-cc"><b class="h">Customer Centricity</b><small>Build the right product: client journeys, value, key metrics (KPIs)</small></div>
 <div class="row">
 <div class="stem" id="m-dt"><b class="h">Delivery Teams</b><small>+ creator and judge agents</small></div>
-<div class="gate" id="m-qg"><b class="h" style="width:100%;text-align:center">Quality Gates</b><i>Dev</i>→<i>QA</i>→<i>UAT</i>→<i>Prod</i></div>
-<div class="learn" id="m-ln"><b class="h">Learnings</b><small>CSAT, NPS, incidents</small></div>
+<div class="gate" id="m-qg"><b class="h" style="width:100%;text-align:center">Quality Gates</b><i>Dev</i>→<i>QA</i>→<i>UAT</i>→<i>Prod</i><small style="width:100%;text-align:center">Development → Quality Assurance → User Acceptance Testing → Production</small></div>
+<div class="learn" id="m-ln"><b class="h">Learnings</b><small>Satisfaction (CSAT), Net Promoter (NPS), incidents</small></div>
 </div>
 <div class="bar" id="m-ee"><b class="h">Engineering Excellence</b><small>Build it the right way: reusable frameworks, rubrics, test data</small></div>
 <div class="found">Foundation: talent, environments, test data, policies</div>
@@ -132,14 +133,15 @@ Maria, plan participant, logs in after her annual statement. Today she gets a ge
 
 <div class="panel" id="loopp"><h3><span class="dot" style="background:var(--y)"></span>Learnings: Did Maria Get What She Needed? (sample results)</h3>
 <div class="loop">
-<div><b>+12 pts</b>CSAT on the contribution journey</div>
+<div><b>+12 pts</b>Client satisfaction (CSAT) on the contribution journey</div>
 <div><b>−28%</b>Service-center calls about catch-up</div>
 <div><b>+9%</b>Eligible participants enrolling in catch-up</div>
-<div><b>0</b>Releases with PII exposed in projections</div>
+<div><b>0</b>Releases exposing personal data (PII) in projections</div>
 </div>
 <div class="nl"><b class="h">Reviewer Comments Captured for Learning</b><div class="note" style="margin:2px 0 6px">Every human score comes with a reason. The comments retrain the judge rubric and feed the next release’s backlog.</div><div id="allnotes"></div></div>
 <div class="note">These feed back up to Customer Centricity ("Did we build the right product?") and down to Engineering Excellence ("Did we build it the right way?"), so the next release starts smarter.</div></div>
 
+<div class="panel" id="terms"><h3><span class="dot" style="background:var(--a)"></span>Terms Explained</h3><div class="gl"><div><b>PDLC</b>Product Development Lifecycle: every step from idea to release and learning</div><div><b>MVP</b>Minimum Viable Product: the smallest release that solves the client's problem</div><div><b>BR / FR / NFR</b>Business, Functional and Non-Functional Requirements (what the business needs, what the system does, how well it must do it)</div><div><b>BDD / Gherkin</b>Behavior-Driven Development: tests written as plain-English scenarios (Given / When / Then) that also run automatically</div><div><b>DoR / DoD</b>Definition of Ready / Definition of Done: the checklist before work starts and before it counts as finished</div><div><b>QE / QA</b>Quality Engineering / Quality Assurance: the teams and stage that test the product</div><div><b>SRE</b>Site Reliability Engineering: keeps systems fast, stable and available</div><div><b>UAT</b>User Acceptance Testing: real users try the product before release</div><div><b>Dev / Prod</b>Development (where it is built) and Production (what clients use)</div><div><b>CI/CD</b>Continuous Integration / Continuous Delivery: the automated pipeline that tests and releases software</div><div><b>SAST / DAST</b>Security scans of the code itself (static) and of the running application (dynamic)</div><div><b>API</b>Application Programming Interface: how two systems talk to each other</div><div><b>SLO / p95</b>Service-level objective; p95 = what 95% of users experience (e.g., response under 2 seconds)</div><div><b>WCAG 2.1 AA</b>Web Content Accessibility Guidelines: the accessibility standard for people with disabilities</div><div><b>PII / SSN</b>Personally Identifiable Information, such as a Social Security Number</div><div><b>DOL EBSA</b>U.S. Department of Labor, Employee Benefits Security Administration: issues cybersecurity guidance for retirement plans</div><div><b>SPARK</b>SPARK Institute: retirement-industry data-security control standards for recordkeepers</div><div><b>SECURE 2.0</b>The 2022 U.S. retirement law that sets current catch-up contribution rules</div><div><b>KPI</b>Key Performance Indicator: the business measure a change must move</div><div><b>CSAT / NPS</b>Client Satisfaction score / Net Promoter Score (how likely clients are to recommend)</div><div><b>CX</b>Client (Customer) Experience</div><div><b>Creator / judge agent</b>AI that drafts the work / AI that scores it against a rubric; people make the final call</div></div></div>
 <div class="foot">Work sample by Sonia Malik · NJ / NYC · All data is illustrative. Plan rules shown (age-50 catch-up, the higher ages 60–63 catch-up, Roth catch-up for higher earners) follow SECURE 2.0; confirm current IRS limits before any build.</div>
 </div>
 
@@ -152,7 +154,7 @@ const DIMSETS={
  out:['KPI Movement','Client Feedback','Stability','Learning Captured','Compliance']
 };
 const S=[
-{key:'req',t:'Requirements',who:'Requirements agent · owner: Product Owner · format: ISO/IEC/IEEE 29148 style',hl:['m-cc','m-dt'],ds:'doc',sname:'Requirement Stability Index',
+{key:'req',t:'Requirements',who:'Requirements agent · owner: Product Owner · format: international requirements standard (ISO/IEC/IEEE 29148) · BR = business, FR = functional, NFR = non-functional requirement',hl:['m-cc','m-dt'],ds:'doc',sname:'Requirement Stability Index',
 out:`REQUIREMENTS SPECIFICATION  v0.3 (draft for review)
 Journey:  J-RET-07 "Am I on track, and what does catch-up cost me?"
 Persona:  Plan participant, age 50+, behind on savings
@@ -182,7 +184,7 @@ NFR-03   NFR   Must      All screens shall meet WCAG 2.1 AA.           Accessibi
 Acceptance criteria and test IDs are linked in the traceability matrix.`,
 j:[92,86,84,88,93],h:86,hist:[[61,55],[66,60],[71,66],[75,71],[79,76],[83,80],[86,84]]},
 
-{key:'mvp',t:'MVP',who:'MVP agent · owner: Product Owner · format: MVP definition (Lean canvas)',hl:['m-cc','m-dt'],sname:'MVP Value-vs-Risk Score',ds:'doc',
+{key:'mvp',t:'MVP (Minimum Viable Product)',who:'MVP (Minimum Viable Product) agent · owner: Product Owner · format: MVP definition, the smallest release that answers the client need',hl:['m-cc','m-dt'],sname:'MVP Value-vs-Risk Score',ds:'doc',
 out:`MVP DEFINITION  Release 1
 Problem       Participants 50+ cannot see whether catch-up gets them on
               track, so they call the service center or do nothing.
@@ -203,7 +205,7 @@ Risks         Projection misread as a guarantee → disclosure + UAT test
 Exit to build Product, Risk and Compliance sign-off on scope`,
 j:[90,91,80,86,87],h:89,hist:[[58,62],[64,66],[69,70],[74,75],[78,80],[82,84],[85,87]]},
 
-{key:'feat',t:'Features',who:'Features agent · owner: Product + Engineering · format: feature specification',hl:['m-dt','m-ee'],sname:'Feature Readiness Score',ds:'doc',
+{key:'feat',t:'Features',who:'Features agent · owner: Product + Engineering · format: feature specification · DoR / DoD = Definition of Ready / Done',hl:['m-dt','m-ee'],sname:'Feature Readiness Score',ds:'doc',
 out:`EPIC  EP-12  Catch-up confidence for participants 50+
 
 ID    Feature                  Reqs          Data   Depends on        Owner
@@ -222,7 +224,7 @@ Definition of Done
   ✓ evidence attached to release record`,
 j:[89,85,86,88,84],h:83,hist:[[52,49],[58,54],[63,59],[68,64],[72,69],[77,74],[81,78]]},
 
-{key:'bdd',t:'Feature Files (BDD)',who:'BDD agent · owner: QE · format: Gherkin (Cucumber)',hl:['m-dt','m-ee'],sname:'Story Testability Score',ds:'doc',
+{key:'bdd',t:'Feature Files (Behavior-Driven Tests)',who:'BDD (Behavior-Driven Development) agent · owner: QE (Quality Engineering) · format: Gherkin, plain-English test scenarios that run as automated tests',hl:['m-dt','m-ee'],sname:'Story Testability Score',ds:'doc',
 out:`@F-2 @FR-02 @FR-03
 Feature: Catch-up contribution projection
   As a plan participant aged 50 or older
@@ -257,7 +259,7 @@ Feature: Catch-up contribution projection
     Then the SSN and account number show only the last 4 digits`,
 j:[94,95,88,96,90],h:92,hist:[[63,60],[69,66],[74,72],[79,77],[84,82],[87,86],[90,89]]},
 
-{key:'code',t:'Code + Unit Tests',who:'Coding agent · reviewed by code-review agent + engineer · Python',hl:['m-dt','m-ee'],sname:'Code Quality Score',ds:'code',
+{key:'code',t:'Code + Unit Tests',who:'Coding agent · reviewed by a code-review agent and an engineer · Python, with unit tests that check each rule automatically',hl:['m-dt','m-ee'],sname:'Code Quality Score',ds:'code',
 out:`# projection.py  (implements F-1, F-2, F-3)
 from dataclasses import dataclass
 
@@ -300,7 +302,7 @@ def test_paycheck_change_biweekly():
     assert paycheck_change(5_200) == 200.00`,
 j:[93,90,88,91,89],h:88,hist:[[57,54],[63,60],[69,66],[74,72],[79,77],[83,82],[86,86]]},
 
-{key:'gate',t:'Quality Gates',who:'Gate agent · owner: QE + SRE · humans approve on evidence',hl:['m-qg'],sname:'Release Quality Score',ds:'gate',
+{key:'gate',t:'Quality Gates',who:'Gate agent · owners: QE (Quality Engineering) + SRE (Site Reliability Engineering) · people approve on evidence',hl:['m-qg'],sname:'Release Quality Score',ds:'gate',
 out:`RELEASE R1  Pipeline: Dev → QA → UAT → Prod
 
 Dev   Entry: DoR met        Exit: unit tests 4/4 pass · coverage 92%
@@ -321,7 +323,7 @@ j:[93,92,90,91,95],h:91,hist:[[66,62],[71,68],[76,73],[80,78],[84,83],[88,87],[9
 {key:'app',t:'The Product for Maria',who:'What Maria actually uses · built from F-1 to F-6 · try it',hl:['m-cc','m-qg'],sname:'Client Experience Score',ds:'app',
 j:[94,92,93,95,90],h:93,hist:[[60,58],[67,64],[73,71],[79,77],[84,83],[88,88],[91,92]]},
 
-{key:'learn',t:'Learnings',who:'Learning agent · owner: Product + CX · feeds both loops',hl:['m-ln','m-cc','m-ee'],sname:'Outcome Score',ds:'out',
+{key:'learn',t:'Learnings',who:'Learning agent · owners: Product + CX (Client Experience) · feeds both loops',hl:['m-ln','m-cc','m-ee'],sname:'Outcome Score',ds:'out',
 out:`POST-RELEASE REVIEW  R1, 30 days (sample)
 
 Outcome vs. MVP targets
