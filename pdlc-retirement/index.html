@@ -109,7 +109,7 @@ nav.tabs a.on{background:var(--a);color:#fff}
 <ul style="margin:10px 0 6px;padding-left:22px;font:500 18px/1.5 'Red Hat Text',system-ui,sans-serif">
 <li>Sign-off in hours instead of days</li><li>Fewer production issues</li><li>Audit-ready evidence on every release</li><li>Delivery teams who see the customer outcome they move</li></ul>
 <p style="font-size:19px">Happier customers, happier delivery teams.</p></div>
-<p class="next"><a href="#usecase">Next: See It on a Retirement Use Case →</a></p>
+<p class="next"><a href="#usecase">Next: See It on a Retirement Use Case →</a> &nbsp;·&nbsp; <a class="live" href="live/" style="display:inline-block;background:var(--a);color:#fff;border-radius:8px;padding:7px 14px;text-decoration:none">▶ See Model I in Action, Agent by Agent</a></p>
 </div></section>
 </div>
 <div class="pane" id="p-usecase"><div style="padding-top:26px"></div>
@@ -322,6 +322,7 @@ setMode('B');
 
 <script>{const P=['why','usecase','governed','proof'];function go(){const h=(location.hash||'#why').slice(1),t=P.includes(h)?h:'why';P.forEach(p=>document.getElementById('p-'+p).classList.toggle('on',p==t));document.querySelectorAll('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t==t));window.scrollTo(0,0)}addEventListener('hashchange',go);go()}</script>
 <script>
+document.addEventListener('DOMContentLoaded',function(){var s=new URLSearchParams(location.search).get('src');if(s)document.querySelectorAll('a.live').forEach(function(a){a.href='live/?src='+encodeURIComponent(s)});});
 (function(){var s=new URLSearchParams(location.search).get('src')||'';var base=location.pathname.replace(/\/(index)\.html$/,'/').replace(/\/$/,'');
 window.goatcounter={path:function(p){return location.pathname+(s?'?src='+s:'')}};
 function ev(n){if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:base+'/'+n+(s?'?src='+s:''),title:n,event:true});}

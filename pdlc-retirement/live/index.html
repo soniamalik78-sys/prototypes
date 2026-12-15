@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Model I in Action: One Retirement Journey, Agent by Agent | Sonia Malik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;800&family=Red+Hat+Text:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#dfe9e6;--bg2:#eef4f2;--ink:#22343b;--mut:#4f6168;--line:#bccfca;--a:#2a7a74;--b:#c6dfdb;--y:#e6d3a8;--r:#b9604f;--lav:#d6d2ec}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Red Hat Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,b.h{font-family:"Red Hat Display",system-ui,sans-serif}
+.w{max-width:1400px;margin:0 auto;padding:26px clamp(16px,3vw,44px) 50px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.top a{color:var(--a);font-weight:500}
+h1{font-weight:800;font-size:clamp(24px,3vw,34px);line-height:1.15;margin:10px 0 6px}
+.lead{max-width:900px;margin:0 0 16px;font-size:17px}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.persona b{display:block;font:800 17px "Red Hat Display",system-ui,sans-serif;margin-bottom:4px}
+.persona q{display:block;font:500 18px/1.4 "Red Hat Display",system-ui,sans-serif;color:var(--a);margin:6px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tags span{background:var(--b);border-radius:6px;padding:3px 8px;font-size:13px}
+/* Model I mini */
+.mi{display:grid;grid-template-columns:1fr;gap:6px;font-size:13px}
+.mi .bar{border-radius:8px;padding:7px 10px;background:var(--b);border:2px solid transparent;transition:all .25s}
+.mi .row{display:grid;grid-template-columns:110px 1fr 90px;gap:6px;align-items:stretch}
+.mi .stem{background:var(--lav);border-radius:8px;padding:7px;text-align:center;border:2px solid transparent;transition:all .25s}
+.mi .gate{background:#fff;border:2px solid var(--line);border-radius:8px;padding:6px 8px;display:flex;gap:4px;align-items:center;justify-content:center;flex-wrap:wrap;transition:all .25s}
+.mi .gate i{font-style:normal;background:var(--b);border-radius:5px;padding:2px 6px}
+.mi .learn{background:var(--y);border-radius:8px;padding:7px;text-align:center;border:2px solid transparent;transition:all .25s}
+.mi .found{background:var(--y);border-radius:8px;padding:6px 10px;opacity:.85}
+.mi .on{border-color:var(--r)!important;box-shadow:0 0 0 3px rgba(185,96,79,.18)}
+.mi small{display:block;color:var(--mut)}
+/* stepper */
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:18px 0 12px}
+.steps button{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-align:left;cursor:pointer;font:500 14px "Red Hat Text",system-ui,sans-serif;color:var(--ink);min-height:58px}
+.steps button span{display:block;font:800 12px "Red Hat Display",system-ui,sans-serif;color:var(--a)}
+.steps button.on{background:var(--a);color:#fff;border-color:var(--a)}.steps button.on span{color:#d8efe9}
+.steps button.done:not(.on){background:#d3e8e2}
+.ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.btn{border:0;border-radius:8px;padding:8px 14px;font:500 14px "Red Hat Text",system-ui,sans-serif;cursor:pointer;background:var(--a);color:#fff}
+.btn.alt{background:var(--y);color:var(--ink)}
+.ctrl .s{font-size:13px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.panel h3{margin:0 0 8px;font-size:16px;display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%}
+.who{font-size:13px;color:var(--mut);margin:-4px 0 8px}
+pre{white-space:pre-wrap;font:400 13.5px/1.55 "IBM Plex Mono",monospace;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;margin:0;min-height:260px}
+.rr{display:grid;grid-template-columns:120px 1fr 34px 46px;gap:8px;align-items:center;margin:5px 0;font-size:14px}
+.rr input{accent-color:#a67c3d}.rr .js{font:500 13px "IBM Plex Mono",monospace;color:var(--mut);text-align:right}
+.score{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+.score .v{font:800 28px "Red Hat Display",system-ui,sans-serif;color:#8c6a2e}
+.hr{display:flex;gap:10px;align-items:center}.hr input{flex:1;accent-color:var(--r)}.hr .v{font:500 18px "IBM Plex Mono",monospace;width:36px;text-align:right}
+.verdict{margin-top:10px;border-radius:8px;padding:9px 12px;font-size:14px}
+.verdict.pass{background:#d3e8e2;border-left:4px solid var(--a)}
+.verdict.hold{background:#f3ddd7;border-left:4px solid var(--r)}
+.note{font-size:12.5px;color:var(--mut);margin-top:6px}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mut)}.legend i{display:inline-block;width:14px;height:3px;margin-right:5px;vertical-align:middle}
+svg.chart{width:100%;height:auto}
+.loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.loop div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+.loop b{display:block;font:800 22px "Red Hat Display",system-ui,sans-serif;color:var(--a)}
+.foot{margin-top:18px;font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:10px}
+@media(max-width:1000px){.hero,.grid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.loop{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.rr{grid-template-columns:100px 1fr 30px 40px}}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="top"><span>Model I in Action · Sample data, illustrative</span><a id="back" href="../#why">← Back to the PDLC overview</a></div>
+<h1>Model I in Action: One Retirement Journey, From Client Need to Release</h1>
+<p class="lead">Creator agents draft each artifact, judge agents score it against a rubric you can tune, a person validates what matters, and the quality gate decides whether it moves forward. Watch the highlighted part of Model I as each step runs.</p>
+
+<div class="hero">
+<div class="card persona">
+<b>The Client Need</b>
+<q>I'm 58 and behind on saving. Can catch-up contributions get me on track, and what will it cost my take-home pay?</q>
+Maria, plan participant, logs in after her annual statement. Today she gets a generic contribution page with no projection; one in three participants like her calls the service center instead (sample figure).
+<div class="tags"><span>Goal: on-track retirement income</span><span>KPI: catch-up enrollment, calls avoided</span><span>Guardrails: DOL EBSA, SPARK, PII</span></div>
+</div>
+<div class="card">
+<div class="mi" aria-label="Model I, with the active part highlighted">
+<div class="bar" id="m-cc"><b class="h">Customer Centricity</b><small>Build the right product: journeys, value, KPIs</small></div>
+<div class="row">
+<div class="stem" id="m-dt"><b class="h">Delivery Teams</b><small>+ creator and judge agents</small></div>
+<div class="gate" id="m-qg"><b class="h" style="width:100%;text-align:center">Quality Gates</b><i>Dev</i>→<i>QA</i>→<i>UAT</i>→<i>Prod</i></div>
+<div class="learn" id="m-ln"><b class="h">Learnings</b><small>CSAT, NPS, incidents</small></div>
+</div>
+<div class="bar" id="m-ee"><b class="h">Engineering Excellence</b><small>Build it the right way: reusable frameworks, rubrics, test data</small></div>
+<div class="found">Foundation: talent, environments, test data, policies</div>
+</div>
+</div>
+</div>
+
+<div class="steps" id="steps"></div>
+<div class="ctrl"><button class="btn" id="play">▶ Play the Journey</button><button class="btn alt" id="next">Next Step →</button><span class="s" id="where"></span></div>
+
+<div class="grid">
+<div>
+<div class="panel"><h3><span class="dot" style="background:var(--a)"></span><span id="ctitle">Creator agent output</span></h3><div class="who" id="cwho"></div><pre id="out"></pre></div>
+</div>
+<div>
+<div class="panel"><h3><span class="dot" style="background:#a67c3d"></span>Judge Agent: Tunable Rubric</h3>
+<div class="note" style="margin:-2px 0 6px">Slider = weight you give each dimension · right column = judge's score</div>
+<div id="rub"></div>
+<div class="score"><span id="sname">Requirement Stability Index</span><span class="v" id="jv">0</span></div></div>
+<div class="panel"><h3><span class="dot" style="background:var(--r)"></span>Human Validation</h3>
+<div class="hr"><input type="range" min="0" max="100" id="hs"><span class="v" id="hv">0</span></div>
+<button class="btn" id="sub" style="margin-top:8px">Submit Human Score</button>
+<div class="verdict" id="ver"></div></div>
+</div>
+</div>
+
+<div class="panel"><h3><span class="dot" style="background:var(--mut)"></span><span id="ttitle">Judge vs. human, cycle over cycle</span></h3>
+<div class="legend"><span><i style="background:#a67c3d"></i>Judge agent score</span><span><i style="background:var(--r)"></i>Human score</span></div>
+<div id="chart"></div>
+<div class="note">As the gap closes, the judge is calibrating to how your reviewers think, so people can spend their time on the decisions that matter. Trend is illustrative.</div></div>
+
+<div class="panel" id="loopp"><h3><span class="dot" style="background:var(--y)"></span>Learnings: Did Maria Get What She Needed? (sample results)</h3>
+<div class="loop">
+<div><b>+12 pts</b>CSAT on the contribution journey</div>
+<div><b>−28%</b>Service-center calls about catch-up</div>
+<div><b>+9%</b>Eligible participants enrolling in catch-up</div>
+<div><b>0</b>Releases with PII exposed in projections</div>
+</div>
+<div class="note">These feed back up to Customer Centricity ("Did we build the right product?") and down to Engineering Excellence ("Did we build it the right way?"), so the next release starts smarter.</div></div>
+
+<div class="foot">Work sample by Sonia Malik · NJ / NYC · All data is illustrative. Plan rules shown (age-50 catch-up, the higher ages 60–63 catch-up, Roth catch-up for higher earners) follow SECURE 2.0; confirm current IRS limits before any build.</div>
+</div>
+
+<script>
+const DIMS=[{k:'trace',l:'Traceability'},{k:'clar',l:'Clarity'},{k:'comp',l:'Completeness'},{k:'feas',l:'Feasibility'},{k:'reg',l:'Compliance'}];
+const S=[
+{key:'req',t:'Requirements',who:'Requirements agent · owner: Product',hl:['m-cc','m-dt'],sname:'Requirement Stability Index',
+out:`Journey: "Am I on track, and what does catch-up cost me?"
+
+REQ-01  Show eligibility for catch-up contributions from the
+        participant's age and plan rules (age 50+; higher
+        catch-up window for ages 60-63).
+REQ-02  Project retirement income at today's rate vs. with
+        catch-up, in monthly income, not account balance.
+REQ-03  Show the change to take-home pay per paycheck before
+        the participant confirms.
+REQ-04  Flag the Roth catch-up rule for higher earners and
+        explain it in plain language.
+REQ-05  Log every projection and election with inputs used,
+        for audit; mask SSN and account numbers everywhere.`,
+j:{trace:92,clar:86,comp:84,feas:90,reg:93},h:86,hist:[[61,55],[66,60],[71,66],[75,71],[79,76],[83,80],[86,84]]},
+{key:'mvp',t:'MVP',who:'MVP agent · owner: Product',hl:['m-cc','m-dt'],sname:'MVP Value-vs-Risk Score',
+out:`MVP (release 1), chosen for the most relief at the least risk:
+
+  ✓ Eligibility check (REQ-01)
+  ✓ Income projection, today vs. with catch-up (REQ-02)
+  ✓ Paycheck impact preview (REQ-03)
+  ✓ Audit log and PII masking (REQ-05)
+  ✗ Roth catch-up guidance → release 2 (needs payroll
+    wage data feed; legal review of the explainer text)
+
+Rationale: answers Maria's question end to end in one
+session; defers the item that depends on a new data feed.`,
+j:{trace:90,clar:91,comp:80,feas:94,reg:87},h:89,hist:[[58,62],[64,66],[69,70],[74,75],[78,80],[82,84],[85,87]]},
+{key:'feat',t:'Features',who:'Features agent · owner: Product + Engineering',hl:['m-dt','m-ee'],sname:'Feature Readiness Score',
+out:`F1  Eligibility service: age + plan-rule lookup (API)
+F2  Projection engine: income today vs. with catch-up
+F3  Paycheck impact preview (payroll deduction calc)
+F4  One-click election with confirmation + undo window
+F5  Audit trail: inputs, outputs, election, timestamp
+F6  Accessibility: WCAG 2.1 AA, screen-reader tested
+
+Each feature tagged: data class (PII), owner, test data
+set, and the KPI it moves (catch-up enrollment, calls).`,
+j:{trace:89,clar:85,comp:86,feas:88,reg:84},h:83,hist:[[52,49],[58,54],[63,59],[68,64],[72,69],[77,74],[81,78]]},
+{key:'bdd',t:'Feature Files (BDD)',who:'BDD agent · owner: QE',hl:['m-dt','m-ee'],sname:'Story Testability Score',
+out:`Feature: Catch-up contribution projection
+
+  Scenario: Eligible participant sees both projections
+    Given a participant aged 58 in a plan that allows catch-up
+    And a current deferral of 6%
+    When she opens "Am I on track?"
+    Then she sees monthly retirement income at 6%
+    And she sees monthly income with catch-up added
+    And she sees the change to each paycheck
+
+  Scenario: Participant under 50 is not offered catch-up
+    Given a participant aged 44
+    When she opens "Am I on track?"
+    Then catch-up is not offered
+    And she is shown how to raise her regular deferral
+
+  Scenario: Sensitive data stays masked
+    Given any projection or election screen
+    Then SSN and account numbers show only the last 4 digits
+    And the audit log records the inputs used`,
+j:{trace:94,clar:95,comp:88,feas:92,reg:90},h:92,hist:[[63,60],[69,66],[74,72],[79,77],[84,82],[87,86],[90,89]]},
+{key:'gate',t:'Quality Gates',who:'Gate agent · owner: QE + SRE · humans approve',hl:['m-qg'],sname:'Release Quality Score',
+out:`Pipeline: Dev → QA → UAT → Prod
+
+Dev   ✓ unit + API tests 96% pass · code review agent: 0 high
+      ✓ SAST clean · secrets scan clean
+QA    ✓ 18/18 BDD scenarios pass · regression 2h (was 2 days)
+      ✓ DAST incl. negative inputs · PII masking verified
+      ✓ performance: projection < 1.5s at peak load
+UAT   ✓ 12 participants in user-insight sessions
+      ! 3 of 12 misread "paycheck impact" → copy fixed, retested
+      ✓ WCAG 2.1 AA checks pass
+Prod  ✓ evidence pack auto-built for audit and compliance
+      ✓ release owner signs off on evidence, same day
+      ✓ feature flag on for 10% of participants first`,
+j:{trace:93,clar:90,comp:91,feas:89,reg:95},h:91,hist:[[66,62],[71,68],[76,73],[80,78],[84,83],[88,87],[90,90]]},
+{key:'learn',t:'Learnings',who:'Learning agent · owner: Product + CX · feeds both loops',hl:['m-ln','m-cc','m-ee'],sname:'Outcome Score',
+out:`30 days after release (sample):
+
+  CSAT on the journey          +12 pts
+  Catch-up calls to service    −28%
+  Eligible participants
+    enrolling in catch-up      +9%
+  Incidents                    1 minor (copy), fixed in 2 days
+
+Back to Customer Centricity (right product?):
+  → Release 2: Roth catch-up guidance moves up the backlog
+Back to Engineering Excellence (right way?):
+  → "Plain-language check" added to the judge rubric
+  → Paycheck-impact test data added to shared test set`,
+j:{trace:91,clar:89,comp:87,feas:90,reg:92},h:90,hist:[[60,57],[66,63],[71,69],[76,74],[81,79],[85,84],[88,88]]}
+];
+let W={trace:20,clar:20,comp:20,feas:20,reg:20},cur=0,timer=null,seen=new Set([0]);
+const H={};S.forEach(s=>H[s.key]=s.hist.slice());
+const $=id=>document.getElementById(id);
+const rsi=j=>{let a=0,b=0;DIMS.forEach(d=>{a+=W[d.k];b+=W[d.k]*j[d.k]});return a?Math.round(b/a):0};
+S.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML='<span>Step '+(i+1)+'</span>'+s.t;b.onclick=()=>{stop();go(i)};$('steps').appendChild(b)});
+function go(i){cur=i;seen.add(i);render();}
+function render(){
+ const s=S[cur];
+ document.querySelectorAll('#steps button').forEach((b,i)=>{b.classList.toggle('on',i===cur);b.classList.toggle('done',seen.has(i))});
+ ['m-cc','m-dt','m-qg','m-ln','m-ee'].forEach(id=>$(id).classList.toggle('on',s.hl.includes(id)));
+ $('ctitle').textContent='Creator agent: '+s.t;$('cwho').textContent=s.who;$('out').textContent=s.out;$('sname').textContent=s.sname;
+ $('where').textContent='Step '+(cur+1)+' of '+S.length;
+ $('rub').innerHTML=DIMS.map(d=>`<div class="rr"><span>${d.l}</span><input type="range" min="0" max="40" value="${W[d.k]}" data-k="${d.k}"><span class="js" id="w-${d.k}">${W[d.k]}</span><span class="js">${s.j[d.k]}</span></div>`).join('');
+ document.querySelectorAll('#rub input').forEach(r=>r.oninput=()=>{W[r.dataset.k]=+r.value;$('w-'+r.dataset.k).textContent=r.value;upd()});
+ $('hs').value=s.h;$('hv').textContent=s.h;$('hs').oninput=()=>{$('hv').textContent=$('hs').value;upd()};
+ $('ttitle').textContent=s.t+': judge vs. human, cycle over cycle';
+ upd();chart();
+}
+function upd(){
+ const s=S[cur],j=rsi(s.j),h=+$('hs').value,d=Math.abs(j-h);$('jv').textContent=j;
+ const pass=j>=85&&h>=80&&d<=6;
+ $('ver').className='verdict '+(pass?'pass':'hold');
+ $('ver').innerHTML=pass?`<b>Gate: pass.</b> Judge ${j}, human ${h}, gap ${d} pt${d===1?"":"s"}. Moves to the next step with its evidence attached.`
+ :`<b>Gate: hold.</b> Judge ${j}, human ${h}, gap ${d} pt${d===1?"":"s"}. ${d>6?'The gap is large, so the judge is flagged for recalibration and a person reviews it.':'Below the bar (judge 85+, human 80+), so it goes back to the creator agent with the judge’s notes.'}`;
+}
+$('sub').onclick=()=>{const s=S[cur];H[s.key].push([rsi(s.j),+$('hs').value]);chart()};
+function chart(){
+ const s=S[cur],h=H[s.key],w=900,ht=200,p=32,n=h.length;
+ const x=i=>p+(i/(n-1))*(w-2*p),y=v=>ht-p-((v-40)/60)*(ht-1.5*p);
+ let g='';[40,60,80,100].forEach(v=>{g+=`<line x1="${p}" x2="${w-p}" y1="${y(v)}" y2="${y(v)}" stroke="#bccfca"/><text x="${p-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="#4f6168">${v}</text>`});
+ const pl=(k,c,da)=>`<polyline fill="none" stroke="${c}" stroke-width="2.4" ${da?'stroke-dasharray="6 5"':''} points="${h.map((q,i)=>x(i)+','+y(q[k])).join(' ')}"/>`+h.map((q,i)=>`<circle cx="${x(i)}" cy="${y(q[k])}" r="3.4" fill="${c}"/>`).join('');
+ $('chart').innerHTML=`<svg class="chart" viewBox="0 0 ${w} ${ht}" role="img" aria-label="Judge versus human scores">${g}${pl(0,'#a67c3d')}${pl(1,'#b9604f',1)}<text x="${w-p}" y="${ht-6}" text-anchor="end" font-size="11" fill="#4f6168">cycle ${n}</text></svg>`;
+}
+function stop(){if(timer){clearInterval(timer);timer=null;$('play').textContent='▶ Play the Journey'}}
+$('play').onclick=()=>{if(timer){stop();return}$('play').textContent='❚❚ Pause';go(0);timer=setInterval(()=>{if(cur>=S.length-1){stop();return}go(cur+1)},4500)};
+$('next').onclick=()=>{stop();go((cur+1)%S.length)};
+const src=new URLSearchParams(location.search).get('src');if(src)$('back').href='../?src='+encodeURIComponent(src)+'#why';
+render();
+</script>
+<script>
+(function(){var s=new URLSearchParams(location.search).get('src')||'';var base=location.pathname.replace(/\/(index)\.html$/,'/').replace(/\/$/,'');
+window.goatcounter={path:function(p){return location.pathname+(s?'?src='+s:'')}};
+function ev(n){if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:base+'/'+n+(s?'?src='+s:''),title:n,event:true});}
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#steps button,#play,#sub');if(!t)return;ev(t.id||('step/'+[].indexOf.call(t.parentNode.children,t)));},true);})();
+</script>
+<script data-goatcounter="https://soniamalik78.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
