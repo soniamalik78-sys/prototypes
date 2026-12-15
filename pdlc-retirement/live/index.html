@@ -65,13 +65,22 @@ svg.chart{width:100%;height:auto}
 .foot{margin-top:18px;font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:10px}
 @media(max-width:1000px){.hero,.grid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.loop{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.rr{grid-template-columns:100px 1fr 30px 40px}}
+.app{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;min-height:260px}
+.apphd{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px}.apphd b{font:800 18px "Red Hat Display",system-ui,sans-serif;color:var(--a)}.apphd span{font-size:13px;color:var(--mut)}
+.appgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px}.appgrid label{font-size:13px;color:var(--mut);display:flex;flex-direction:column;gap:3px}.appgrid input{font:500 15px "Red Hat Text",system-ui,sans-serif;padding:6px 8px;border:1px solid var(--line);border-radius:6px;color:var(--ink)}
+.appout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 8px}.appout div{background:var(--bg2);border-radius:8px;padding:8px 10px}.appout small{display:block;color:var(--mut)}.appout b{font:800 22px "Red Hat Display",system-ui,sans-serif}.appout b.up{color:var(--a)}
+.appmsg{background:#d3e8e2;border-radius:8px;padding:9px 12px;margin:8px 0;font-size:15px}.appnote{font-size:12px;color:var(--mut);margin-top:8px}
+.steps{grid-template-columns:repeat(8,minmax(0,1fr))!important}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:560px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}.appgrid,.appout{grid-template-columns:1fr 1fr}}
+pre{max-height:560px;overflow:auto}
 </style>
 </head>
 <body>
 <div class="w">
 <div class="top"><span>Model I in Action · Sample data, illustrative</span><a id="back" href="../#why">← Back to the PDLC overview</a></div>
 <h1>Model I in Action: One Retirement Journey, From Client Need to Release</h1>
-<p class="lead">Creator agents draft each artifact, judge agents score it against a rubric you can tune, a person validates what matters, and the quality gate decides whether it moves forward. Watch the highlighted part of Model I as each step runs.</p>
+<p class="lead">Creator agents draft each artifact, judge agents score it against a rubric you can tune, a person validates what matters, and the quality gate decides whether it moves forward. Watch the highlighted part of Model I as each step runs, from requirements to code to the product Maria uses.</p>
 
 <div class="hero">
 <div class="card persona">
@@ -131,126 +140,253 @@ Maria, plan participant, logs in after her annual statement. Today she gets a ge
 </div>
 
 <script>
-const DIMS=[{k:'trace',l:'Traceability'},{k:'clar',l:'Clarity'},{k:'comp',l:'Completeness'},{k:'feas',l:'Feasibility'},{k:'reg',l:'Compliance'}];
+const DIMSETS={
+ doc:['Traceability','Clarity','Completeness','Testability','Compliance'],
+ code:['Correctness','Readability','Test Coverage','Security','Compliance'],
+ gate:['Test Evidence','Security','Performance','Accessibility','Audit Readiness'],
+ app:['Answers the Need','Plain Language','Accessibility','Data Protection','Accuracy'],
+ out:['KPI Movement','Client Feedback','Stability','Learning Captured','Compliance']
+};
 const S=[
-{key:'req',t:'Requirements',who:'Requirements agent · owner: Product',hl:['m-cc','m-dt'],sname:'Requirement Stability Index',
-out:`Journey: "Am I on track, and what does catch-up cost me?"
+{key:'req',t:'Requirements',who:'Requirements agent · owner: Product Owner · format: ISO/IEC/IEEE 29148 style',hl:['m-cc','m-dt'],ds:'doc',sname:'Requirement Stability Index',
+out:`REQUIREMENTS SPECIFICATION  v0.3 (draft for review)
+Journey:  J-RET-07 "Am I on track, and what does catch-up cost me?"
+Persona:  Plan participant, age 50+, behind on savings
+Business objective: raise catch-up enrollment; reduce service calls
 
-REQ-01  Show eligibility for catch-up contributions from the
-        participant's age and plan rules (age 50+; higher
-        catch-up window for ages 60-63).
-REQ-02  Project retirement income at today's rate vs. with
-        catch-up, in monthly income, not account balance.
-REQ-03  Show the change to take-home pay per paycheck before
-        the participant confirms.
-REQ-04  Flag the Roth catch-up rule for higher earners and
-        explain it in plain language.
-REQ-05  Log every projection and election with inputs used,
-        for audit; mask SSN and account numbers everywhere.`,
-j:{trace:92,clar:86,comp:84,feas:90,reg:93},h:86,hist:[[61,55],[66,60],[71,66],[75,71],[79,76],[83,80],[86,84]]},
-{key:'mvp',t:'MVP',who:'MVP agent · owner: Product',hl:['m-cc','m-dt'],sname:'MVP Value-vs-Risk Score',
-out:`MVP (release 1), chosen for the most relief at the least risk:
+ID       Type  Priority  Requirement                                   Source
+BR-01    BR    Must      Increase eligible-participant catch-up        Journey KPI
+                         enrollment and reduce catch-up service calls.
+FR-01    FR    Must      The system shall determine catch-up           Plan rules
+                         eligibility from the participant's age and
+                         the plan's catch-up provision.
+FR-02    FR    Must      The system shall project monthly retirement   Journey
+                         income at the current deferral and with
+                         catch-up added.
+FR-03    FR    Must      The system shall display the change to        Journey
+                         per-paycheck deferral before confirmation.
+FR-04    FR    Should    The system shall explain the Roth catch-up    SECURE 2.0
+                         requirement for higher earners.
+FR-05    FR    Must      The system shall record each projection and   DOL EBSA
+                         election with inputs, user and timestamp.
+NFR-01   NFR   Must      Projection response time shall be < 2 s       SRE SLO
+                         at the 95th percentile.
+NFR-02   NFR   Must      SSN and account numbers shall be masked to    SPARK / PII
+                         the last 4 digits on every screen and log.
+NFR-03   NFR   Must      All screens shall meet WCAG 2.1 AA.           Accessibility
 
-  ✓ Eligibility check (REQ-01)
-  ✓ Income projection, today vs. with catch-up (REQ-02)
-  ✓ Paycheck impact preview (REQ-03)
-  ✓ Audit log and PII masking (REQ-05)
-  ✗ Roth catch-up guidance → release 2 (needs payroll
-    wage data feed; legal review of the explainer text)
+Acceptance criteria and test IDs are linked in the traceability matrix.`,
+j:[92,86,84,88,93],h:86,hist:[[61,55],[66,60],[71,66],[75,71],[79,76],[83,80],[86,84]]},
 
-Rationale: answers Maria's question end to end in one
-session; defers the item that depends on a new data feed.`,
-j:{trace:90,clar:91,comp:80,feas:94,reg:87},h:89,hist:[[58,62],[64,66],[69,70],[74,75],[78,80],[82,84],[85,87]]},
-{key:'feat',t:'Features',who:'Features agent · owner: Product + Engineering',hl:['m-dt','m-ee'],sname:'Feature Readiness Score',
-out:`F1  Eligibility service: age + plan-rule lookup (API)
-F2  Projection engine: income today vs. with catch-up
-F3  Paycheck impact preview (payroll deduction calc)
-F4  One-click election with confirmation + undo window
-F5  Audit trail: inputs, outputs, election, timestamp
-F6  Accessibility: WCAG 2.1 AA, screen-reader tested
+{key:'mvp',t:'MVP',who:'MVP agent · owner: Product Owner · format: MVP definition (Lean canvas)',hl:['m-cc','m-dt'],sname:'MVP Value-vs-Risk Score',ds:'doc',
+out:`MVP DEFINITION  Release 1
+Problem       Participants 50+ cannot see whether catch-up gets them on
+              track, so they call the service center or do nothing.
+Hypothesis    If they see income today vs. with catch-up, plus the
+              paycheck impact, more will enroll without calling.
 
-Each feature tagged: data class (PII), owner, test data
-set, and the KPI it moves (catch-up enrollment, calls).`,
-j:{trace:89,clar:85,comp:86,feas:88,reg:84},h:83,hist:[[52,49],[58,54],[63,59],[68,64],[72,69],[77,74],[81,78]]},
-{key:'bdd',t:'Feature Files (BDD)',who:'BDD agent · owner: QE',hl:['m-dt','m-ee'],sname:'Story Testability Score',
-out:`Feature: Catch-up contribution projection
+In scope      FR-01 eligibility · FR-02 projection · FR-03 paycheck
+              impact · FR-05 audit log · NFR-01..03
+Out of scope  FR-04 Roth catch-up guidance → Release 2
+              (needs payroll wage feed + legal review of explainer)
+
+Success metrics (30 days)
+  · Catch-up enrollment among eligible viewers   target +5%
+  · Catch-up calls to service center             target −20%
+  · Journey CSAT                                 target +8 pts
+Assumptions   Plan catch-up provision available via plan-rules API
+Risks         Projection misread as a guarantee → disclosure + UAT test
+Exit to build Product, Risk and Compliance sign-off on scope`,
+j:[90,91,80,86,87],h:89,hist:[[58,62],[64,66],[69,70],[74,75],[78,80],[82,84],[85,87]]},
+
+{key:'feat',t:'Features',who:'Features agent · owner: Product + Engineering · format: feature specification',hl:['m-dt','m-ee'],sname:'Feature Readiness Score',ds:'doc',
+out:`EPIC  EP-12  Catch-up confidence for participants 50+
+
+ID    Feature                  Reqs          Data   Depends on        Owner
+F-1   Eligibility service      FR-01         PII    Plan-rules API    Eng
+F-2   Projection engine        FR-02,NFR-01  PII    Balance service   Eng
+F-3   Paycheck impact preview  FR-03         PII    Payroll calendar  Eng
+F-4   Election + undo window   FR-03,FR-05   PII    Recordkeeping API Eng
+F-5   Audit trail              FR-05         PII    Log platform      SRE
+F-6   Accessible UI            NFR-02,NFR-03  –     Design system     UX
+
+Definition of Ready (each feature)
+  ✓ linked requirement IDs   ✓ acceptance criteria   ✓ test data set
+  ✓ data classification      ✓ NFRs stated           ✓ owner named
+Definition of Done
+  ✓ BDD scenarios pass  ✓ code review  ✓ security scans clean
+  ✓ evidence attached to release record`,
+j:[89,85,86,88,84],h:83,hist:[[52,49],[58,54],[63,59],[68,64],[72,69],[77,74],[81,78]]},
+
+{key:'bdd',t:'Feature Files (BDD)',who:'BDD agent · owner: QE · format: Gherkin (Cucumber)',hl:['m-dt','m-ee'],sname:'Story Testability Score',ds:'doc',
+out:`@F-2 @FR-02 @FR-03
+Feature: Catch-up contribution projection
+  As a plan participant aged 50 or older
+  I want to see my retirement income with and without catch-up
+  So that I can decide whether to contribute more
+
+  Background:
+    Given the plan allows catch-up contributions
+    And the participant is signed in
+
+  Scenario Outline: Eligibility is decided by age
+    Given a participant aged <age>
+    When she opens "Am I on track?"
+    Then catch-up is <offered>
+
+    Examples:
+      | age | offered     |
+      | 49  | not offered |
+      | 50  | offered     |
+      | 58  | offered     |
 
   Scenario: Eligible participant sees both projections
-    Given a participant aged 58 in a plan that allows catch-up
-    And a current deferral of 6%
+    Given a participant aged 58 with a 6% deferral
     When she opens "Am I on track?"
-    Then she sees monthly retirement income at 6%
+    Then she sees monthly income at 6%
     And she sees monthly income with catch-up added
-    And she sees the change to each paycheck
+    And she sees the change to each paycheck before confirming
 
-  Scenario: Participant under 50 is not offered catch-up
-    Given a participant aged 44
-    When she opens "Am I on track?"
-    Then catch-up is not offered
-    And she is shown how to raise her regular deferral
-
+  @NFR-02
   Scenario: Sensitive data stays masked
     Given any projection or election screen
-    Then SSN and account numbers show only the last 4 digits
-    And the audit log records the inputs used`,
-j:{trace:94,clar:95,comp:88,feas:92,reg:90},h:92,hist:[[63,60],[69,66],[74,72],[79,77],[84,82],[87,86],[90,89]]},
-{key:'gate',t:'Quality Gates',who:'Gate agent · owner: QE + SRE · humans approve',hl:['m-qg'],sname:'Release Quality Score',
-out:`Pipeline: Dev → QA → UAT → Prod
+    Then the SSN and account number show only the last 4 digits`,
+j:[94,95,88,96,90],h:92,hist:[[63,60],[69,66],[74,72],[79,77],[84,82],[87,86],[90,89]]},
 
-Dev   ✓ unit + API tests 96% pass · code review agent: 0 high
-      ✓ SAST clean · secrets scan clean
-QA    ✓ 18/18 BDD scenarios pass · regression 2h (was 2 days)
-      ✓ DAST incl. negative inputs · PII masking verified
-      ✓ performance: projection < 1.5s at peak load
-UAT   ✓ 12 participants in user-insight sessions
+{key:'code',t:'Code + Unit Tests',who:'Coding agent · reviewed by code-review agent + engineer · Python',hl:['m-dt','m-ee'],sname:'Code Quality Score',ds:'code',
+out:`# projection.py  (implements F-1, F-2, F-3)
+from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class PlanRules:
+    catch_up_age: int = 50          # from plan-rules API
+    allows_catch_up: bool = True
+    annual_catch_up: float = 0.0    # set yearly from IRS limit, never hard-coded
+
+def is_catch_up_eligible(age: int, plan: PlanRules) -> bool:
+    return plan.allows_catch_up and age >= plan.catch_up_age
+
+def future_value(balance, annual_contrib, years, rate):
+    fv = balance
+    for _ in range(years):
+        fv = fv * (1 + rate) + annual_contrib
+    return fv
+
+def monthly_income(balance, salary, deferral_pct, years,
+                   rate=0.05, draw=0.04, catch_up=0.0):
+    contrib = salary * deferral_pct + catch_up
+    return future_value(balance, contrib, years, rate) * draw / 12
+
+def paycheck_change(catch_up, pay_periods=26):
+    return round(catch_up / pay_periods, 2)
+
+# test_projection.py
+def test_age_49_not_eligible():
+    assert not is_catch_up_eligible(49, PlanRules())
+
+def test_age_50_eligible():
+    assert is_catch_up_eligible(50, PlanRules())
+
+def test_catch_up_raises_income():
+    base = monthly_income(180_000, 92_000, 0.06, 9)
+    more = monthly_income(180_000, 92_000, 0.06, 9, catch_up=5_000)
+    assert more > base
+
+def test_paycheck_change_biweekly():
+    assert paycheck_change(5_200) == 200.00`,
+j:[93,90,88,91,89],h:88,hist:[[57,54],[63,60],[69,66],[74,72],[79,77],[83,82],[86,86]]},
+
+{key:'gate',t:'Quality Gates',who:'Gate agent · owner: QE + SRE · humans approve on evidence',hl:['m-qg'],sname:'Release Quality Score',ds:'gate',
+out:`RELEASE R1  Pipeline: Dev → QA → UAT → Prod
+
+Dev   Entry: DoR met        Exit: unit tests 4/4 pass · coverage 92%
+      ✓ code-review agent: 0 high · SAST clean · secrets scan clean
+QA    Entry: Dev exit met   Exit: BDD 9/9 scenarios pass
+      ✓ DAST incl. negative inputs · PII masking verified (NFR-02)
+      ✓ performance: p95 1.4 s at peak load (NFR-01 < 2 s)
+UAT   Entry: QA exit met    Exit: business sign-off
+      ✓ 12 participants in user-insight sessions
       ! 3 of 12 misread "paycheck impact" → copy fixed, retested
-      ✓ WCAG 2.1 AA checks pass
-Prod  ✓ evidence pack auto-built for audit and compliance
-      ✓ release owner signs off on evidence, same day
+      ✓ WCAG 2.1 AA checks pass (NFR-03)
+Prod  Entry: UAT exit met   Exit: release owner sign-off
+      ✓ evidence pack auto-built: tests, scans, UAT, approvals
+      ✓ signed off the same day on evidence
       ✓ feature flag on for 10% of participants first`,
-j:{trace:93,clar:90,comp:91,feas:89,reg:95},h:91,hist:[[66,62],[71,68],[76,73],[80,78],[84,83],[88,87],[90,90]]},
-{key:'learn',t:'Learnings',who:'Learning agent · owner: Product + CX · feeds both loops',hl:['m-ln','m-cc','m-ee'],sname:'Outcome Score',
-out:`30 days after release (sample):
+j:[93,92,90,91,95],h:91,hist:[[66,62],[71,68],[76,73],[80,78],[84,83],[88,87],[90,90]]},
 
-  CSAT on the journey          +12 pts
-  Catch-up calls to service    −28%
-  Eligible participants
-    enrolling in catch-up      +9%
-  Incidents                    1 minor (copy), fixed in 2 days
+{key:'app',t:'The Product for Maria',who:'What Maria actually uses · built from F-1 to F-6 · try it',hl:['m-cc','m-qg'],sname:'Client Experience Score',ds:'app',
+j:[94,92,93,95,90],h:93,hist:[[60,58],[67,64],[73,71],[79,77],[84,83],[88,88],[91,92]]},
 
-Back to Customer Centricity (right product?):
-  → Release 2: Roth catch-up guidance moves up the backlog
-Back to Engineering Excellence (right way?):
-  → "Plain-language check" added to the judge rubric
-  → Paycheck-impact test data added to shared test set`,
-j:{trace:91,clar:89,comp:87,feas:90,reg:92},h:90,hist:[[60,57],[66,63],[71,69],[76,74],[81,79],[85,84],[88,88]]}
+{key:'learn',t:'Learnings',who:'Learning agent · owner: Product + CX · feeds both loops',hl:['m-ln','m-cc','m-ee'],sname:'Outcome Score',ds:'out',
+out:`POST-RELEASE REVIEW  R1, 30 days (sample)
+
+Outcome vs. MVP targets
+  Catch-up enrollment (eligible viewers)   +9%     target +5%   ✓
+  Catch-up calls to service center         −28%    target −20%  ✓
+  Journey CSAT                             +12 pts target +8    ✓
+  Incidents                                1 minor (copy), fixed in 2 days
+
+Loop 1 → Customer Centricity ("Did we build the right product?")
+  · FR-04 Roth catch-up guidance moves up for Release 2
+  · New journey insight: spouses ask the same question → J-RET-08
+
+Loop 2 → Engineering Excellence ("Did we build it the right way?")
+  · "Plain-language check" added to the judge rubric
+  · Paycheck-impact cases added to the shared test data set
+  · Judge vs. human gap now ≤ 2 pts → fewer manual reviews`,
+j:[90,89,88,91,92],h:90,hist:[[60,57],[66,63],[71,69],[76,74],[81,79],[85,84],[88,88]]}
 ];
-let W={trace:20,clar:20,comp:20,feas:20,reg:20},cur=0,timer=null,seen=new Set([0]);
+const W={};Object.keys(DIMSETS).forEach(k=>W[k]=[20,20,20,20,20]);
+let cur=0,timer=null,seen=new Set([0]);const STEP_MS=15000;
 const H={};S.forEach(s=>H[s.key]=s.hist.slice());
 const $=id=>document.getElementById(id);
-const rsi=j=>{let a=0,b=0;DIMS.forEach(d=>{a+=W[d.k];b+=W[d.k]*j[d.k]});return a?Math.round(b/a):0};
+const score=s=>{const w=W[s.ds];let a=0,b=0;w.forEach((x,i)=>{a+=x;b+=x*s.j[i]});return a?Math.round(b/a):0};
 S.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML='<span>Step '+(i+1)+'</span>'+s.t;b.onclick=()=>{stop();go(i)};$('steps').appendChild(b)});
 function go(i){cur=i;seen.add(i);render();}
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+function appHTML(){return `<div class="app">
+<div class="apphd"><b>Am I on track?</b><span>Account •••• 4821</span></div>
+<div class="appgrid">
+<label>Age<input id="a-age" type="number" min="18" max="75" value="58"></label>
+<label>Salary per year<input id="a-sal" type="number" step="1000" value="92000"></label>
+<label>Current deferral %<input id="a-def" type="number" step="0.5" value="6"></label>
+<label>Balance today<input id="a-bal" type="number" step="1000" value="180000"></label>
+<label>Retire at age<input id="a-ret" type="number" value="67"></label>
+<label>Catch-up per year<input id="a-cu" type="number" step="500" value="5000"></label>
+</div>
+<div id="a-res"></div>
+<div class="appnote">Illustration only, not a guarantee. Assumes 5% yearly growth, 4% yearly withdrawal, 26 paychecks a year; amounts before taxes. The annual catch-up limit is set by the IRS each year.</div>
+</div>`}
+function calc(){
+ const g=id=>+$(id).value||0,age=g('a-age'),sal=g('a-sal'),def=g('a-def')/100,bal=g('a-bal'),ret=g('a-ret'),cu=g('a-cu');
+ const yrs=Math.max(0,ret-age),fv=(c)=>{let v=bal;for(let i=0;i<yrs;i++)v=v*1.05+c;return v},mi=c=>fv(c)*0.04/12;
+ const el=age>=50,base=mi(sal*def),more=mi(sal*def+(el?cu:0)),pc=el?cu/26:0;
+ $('a-res').innerHTML=el?`<div class="appout"><div><small>Monthly income today</small><b>${fmt(base)}</b></div><div><small>With catch-up</small><b class="up">${fmt(more)}</b></div><div><small>Each paycheck</small><b>−${fmt(pc)}</b></div></div>
+<div class="appmsg">You're eligible for catch-up. Adding ${fmt(cu)} a year could raise your retirement income by about <b>${fmt(more-base)} a month</b>.</div><button class="btn" type="button" onclick="this.textContent='✓ Election saved · you can undo for 3 days';this.disabled=true">Add catch-up to my plan</button>`
+ :`<div class="appmsg">Catch-up starts at age 50. You can still raise your regular deferral: each extra 1% is about ${fmt(sal*0.01/26)} per paycheck.</div>`;
+}
 function render(){
- const s=S[cur];
+ const s=S[cur],dims=DIMSETS[s.ds];
  document.querySelectorAll('#steps button').forEach((b,i)=>{b.classList.toggle('on',i===cur);b.classList.toggle('done',seen.has(i))});
  ['m-cc','m-dt','m-qg','m-ln','m-ee'].forEach(id=>$(id).classList.toggle('on',s.hl.includes(id)));
- $('ctitle').textContent='Creator agent: '+s.t;$('cwho').textContent=s.who;$('out').textContent=s.out;$('sname').textContent=s.sname;
- $('where').textContent='Step '+(cur+1)+' of '+S.length;
- $('rub').innerHTML=DIMS.map(d=>`<div class="rr"><span>${d.l}</span><input type="range" min="0" max="40" value="${W[d.k]}" data-k="${d.k}"><span class="js" id="w-${d.k}">${W[d.k]}</span><span class="js">${s.j[d.k]}</span></div>`).join('');
- document.querySelectorAll('#rub input').forEach(r=>r.oninput=()=>{W[r.dataset.k]=+r.value;$('w-'+r.dataset.k).textContent=r.value;upd()});
+ $('ctitle').textContent=s.key==='app'?'Working Product: Maria’s Catch-up Planner':'Creator agent: '+s.t;$('cwho').textContent=s.who;
+ if(s.key==='app'){$('out').outerHTML='<div id="out">'+appHTML()+'</div>';['a-age','a-sal','a-def','a-bal','a-ret','a-cu'].forEach(i=>$(i).oninput=calc);calc();}
+ else{if($('out').tagName!=='PRE')$('out').outerHTML='<pre id="out"></pre>';$('out').textContent=s.out;}
+ $('sname').textContent=s.sname;$('where').textContent='Step '+(cur+1)+' of '+S.length+(timer?' · auto-advance every 15 s':'');
+ $('rub').innerHTML=dims.map((d,i)=>`<div class="rr"><span>${d}</span><input type="range" min="0" max="40" value="${W[s.ds][i]}" data-i="${i}"><span class="js" id="w-${i}">${W[s.ds][i]}</span><span class="js">${s.j[i]}</span></div>`).join('');
+ document.querySelectorAll('#rub input').forEach(r=>r.oninput=()=>{W[s.ds][+r.dataset.i]=+r.value;$('w-'+r.dataset.i).textContent=r.value;upd()});
  $('hs').value=s.h;$('hv').textContent=s.h;$('hs').oninput=()=>{$('hv').textContent=$('hs').value;upd()};
  $('ttitle').textContent=s.t+': judge vs. human, cycle over cycle';
  upd();chart();
 }
 function upd(){
- const s=S[cur],j=rsi(s.j),h=+$('hs').value,d=Math.abs(j-h);$('jv').textContent=j;
- const pass=j>=85&&h>=80&&d<=6;
+ const s=S[cur],j=score(s),h=+$('hs').value,d=Math.abs(j-h);$('jv').textContent=j;
+ const pass=j>=85&&h>=80&&d<=6,pt=d===1?'pt':'pts';
  $('ver').className='verdict '+(pass?'pass':'hold');
- $('ver').innerHTML=pass?`<b>Gate: pass.</b> Judge ${j}, human ${h}, gap ${d} pt${d===1?"":"s"}. Moves to the next step with its evidence attached.`
- :`<b>Gate: hold.</b> Judge ${j}, human ${h}, gap ${d} pt${d===1?"":"s"}. ${d>6?'The gap is large, so the judge is flagged for recalibration and a person reviews it.':'Below the bar (judge 85+, human 80+), so it goes back to the creator agent with the judge’s notes.'}`;
+ $('ver').innerHTML=pass?`<b>Gate: pass.</b> Judge ${j}, human ${h}, gap ${d} ${pt}. Moves to the next step with its evidence attached.`
+ :`<b>Gate: hold.</b> Judge ${j}, human ${h}, gap ${d} ${pt}. ${d>6?'The gap is large, so the judge is flagged for recalibration and a person reviews it.':'Below the bar (judge 85+, human 80+), so it goes back to the creator agent with the judge’s notes.'}`;
 }
-$('sub').onclick=()=>{const s=S[cur];H[s.key].push([rsi(s.j),+$('hs').value]);chart()};
+$('sub').onclick=()=>{const s=S[cur];H[s.key].push([score(s),+$('hs').value]);chart()};
 function chart(){
  const s=S[cur],h=H[s.key],w=900,ht=200,p=32,n=h.length;
  const x=i=>p+(i/(n-1))*(w-2*p),y=v=>ht-p-((v-40)/60)*(ht-1.5*p);
@@ -258,11 +394,12 @@ function chart(){
  const pl=(k,c,da)=>`<polyline fill="none" stroke="${c}" stroke-width="2.4" ${da?'stroke-dasharray="6 5"':''} points="${h.map((q,i)=>x(i)+','+y(q[k])).join(' ')}"/>`+h.map((q,i)=>`<circle cx="${x(i)}" cy="${y(q[k])}" r="3.4" fill="${c}"/>`).join('');
  $('chart').innerHTML=`<svg class="chart" viewBox="0 0 ${w} ${ht}" role="img" aria-label="Judge versus human scores">${g}${pl(0,'#a67c3d')}${pl(1,'#b9604f',1)}<text x="${w-p}" y="${ht-6}" text-anchor="end" font-size="11" fill="#4f6168">cycle ${n}</text></svg>`;
 }
-function stop(){if(timer){clearInterval(timer);timer=null;$('play').textContent='▶ Play the Journey'}}
-$('play').onclick=()=>{if(timer){stop();return}$('play').textContent='❚❚ Pause';go(0);timer=setInterval(()=>{if(cur>=S.length-1){stop();return}go(cur+1)},4500)};
+function stop(){if(timer){clearInterval(timer);timer=null;$('play').textContent='▶ Play the Journey';render()}}
+$('play').onclick=()=>{if(timer){stop();return}$('play').textContent='❚❚ Pause';timer=setInterval(()=>{if(cur>=S.length-1){stop();return}go(cur+1)},STEP_MS);go(0)};
 $('next').onclick=()=>{stop();go((cur+1)%S.length)};
 const src=new URLSearchParams(location.search).get('src');if(src)$('back').href='../?src='+encodeURIComponent(src)+'#why';
 render();
+
 </script>
 <script>
 (function(){var s=new URLSearchParams(location.search).get('src')||'';var base=location.pathname.replace(/\/(index)\.html$/,'/').replace(/\/$/,'');
