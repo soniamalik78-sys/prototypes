@@ -57,6 +57,7 @@ details.xp ul{margin:4px 0 8px;padding-left:20px;font-size:14px}details.xp li{ma
 .gik div{margin:3px 0}
 
 table.aw{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px;background:#fff}table.aw td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}table.aw td:first-child{width:38%;font-weight:600;color:#8a3b2c}
+.dxw{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.dxw div{background:#fff;border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.4}.dxw div b{display:block;font:800 16px "Red Hat Display",system-ui,sans-serif;color:var(--a);margin-bottom:3px}.dxw span{display:block;color:var(--a);font-size:13px;margin-top:4px}@media(max-width:800px){.dxw{grid-template-columns:1fr}}
 </style><style>
 .dx{margin-top:12px}.dxg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:8px}
 .dxg div{background:#fff;border-radius:8px;padding:8px 10px;font-size:13.5px;line-height:1.3;color:var(--mut)}
@@ -148,13 +149,16 @@ nav.tabs a.on{background:var(--a);color:#fff}
 <li><b>5.</b> AI-generated commits are tagged and compared with human code on escaped defects, change failure rate, rollbacks and rework within 30 days. Without that, no one can say whether 75% helps or adds rework.</li>
 <li><b>6.</b> S&amp;P human approval deltas fed back into the agents; incidents and reviewer corrections update the judge rubrics, prompts and knowledge bundle.</li>
 </ul></details>
-<div class="dx"><b class="lfh">Developer Experience: Proof From S&amp;P Global</b><div class="dxg">
+<div class="dx"><b class="lfh">Developer Experience: Proof From S&amp;P Global and Prudential</b><div class="dxg">
 <div><b>−20%</b>Onboarding</div>
 <div><b>9 → 4 days</b>Regression in 3 months, then daily automated runs</div>
 <div><b>Weekly → twice-weekly</b>Releases, within 3 months</div>
 <div><b>3 days → same day</b>Regulated sign-off</div>
 <div><b>8–10 tools</b>Consolidated into in-house tools</div>
 <div><b>350+ engineers</b>On governed AI within 13 months</div>
+</div><div class="dxw">
+<div><b>A work queue with context, not bare tickets</b>Developers pick up work ranked by production incidents, customer impact and program-increment (PI) priority. Each item arrives with its journey, acceptance criteria, linked incidents and test data, instead of a Jira ticket to decode. <span>Proof: S&amp;P Global journey-led workflow, where stories, defects and incidents fed one prioritized, agent-assisted developer queue.</span></div>
+<div><b>Test data on demand</b>Test data virtualization gives testers and developers ready, masked data for every scenario, instead of waiting days to find or build it. <span>Proof: at Prudential, built first, testing time −30% in 9 months; also at S&amp;P Global.</span></div>
 </div></div>
 </div></div></section>
 <section style="border-top:0;padding-top:8px"><div class="w" id="miw">
