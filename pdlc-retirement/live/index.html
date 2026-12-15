@@ -74,6 +74,8 @@ svg.chart{width:100%;height:auto}
 @media(max-width:1000px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 @media(max-width:560px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}.appgrid,.appout{grid-template-columns:1fr 1fr}}
 pre{max-height:560px;overflow:auto}
+.nlist{margin-top:10px;display:grid;gap:6px}.nlist div{background:#fff;border:1px solid var(--line);border-left:4px solid var(--r);border-radius:6px;padding:7px 10px;font-size:13.5px}.nlist small{display:block;color:var(--mut);font-size:12px}
+.nl{margin-top:12px}.nl .tagl{display:inline-block;background:var(--b);border-radius:5px;padding:1px 6px;font-size:12px;margin-right:6px}
 </style>
 </head>
 <body>
@@ -117,8 +119,9 @@ Maria, plan participant, logs in after her annual statement. Today she gets a ge
 <div class="score"><span id="sname">Requirement Stability Index</span><span class="v" id="jv">0</span></div></div>
 <div class="panel"><h3><span class="dot" style="background:var(--r)"></span>Human Validation</h3>
 <div class="hr"><input type="range" min="0" max="100" id="hs"><span class="v" id="hv">0</span></div>
-<button class="btn" id="sub" style="margin-top:8px">Submit Human Score</button>
-<div class="verdict" id="ver"></div></div>
+<label for="hc" class="note" style="display:block;margin:8px 0 4px">Reviewer comment (why this score?)</label><textarea id="hc" rows="2" placeholder="e.g. Paycheck impact wording may be misread; add a plain-language check." style="width:100%;font:400 14px 'Red Hat Text',system-ui,sans-serif;border:1px solid var(--line);border-radius:8px;padding:8px;resize:vertical"></textarea>
+<button class="btn" id="sub" style="margin-top:8px">Submit Score and Comment</button>
+<div class="verdict" id="ver"></div><div id="notes"></div></div>
 </div>
 </div>
 
@@ -134,6 +137,7 @@ Maria, plan participant, logs in after her annual statement. Today she gets a ge
 <div><b>+9%</b>Eligible participants enrolling in catch-up</div>
 <div><b>0</b>Releases with PII exposed in projections</div>
 </div>
+<div class="nl"><b class="h">Reviewer Comments Captured for Learning</b><div class="note" style="margin:2px 0 6px">Every human score comes with a reason. The comments retrain the judge rubric and feed the next release’s backlog.</div><div id="allnotes"></div></div>
 <div class="note">These feed back up to Customer Centricity ("Did we build the right product?") and down to Engineering Excellence ("Did we build it the right way?"), so the next release starts smarter.</div></div>
 
 <div class="foot">Work sample by Sonia Malik · NJ / NYC · All data is illustrative. Plan rules shown (age-50 catch-up, the higher ages 60–63 catch-up, Roth catch-up for higher earners) follow SECURE 2.0; confirm current IRS limits before any build.</div>
@@ -339,6 +343,11 @@ j:[90,89,88,91,92],h:90,hist:[[60,57],[66,63],[71,69],[76,74],[81,79],[85,84],[8
 const W={};Object.keys(DIMSETS).forEach(k=>W[k]=[20,20,20,20,20]);
 let cur=0,timer=null,seen=new Set([0]);const STEP_MS=15000;
 const H={};S.forEach(s=>H[s.key]=s.hist.slice());
+const SEED={"req": ["Product Owner", 84, "FR-02: say \"monthly income\", not \"balance\"; participants think in paychecks.", "\u2192 judge rubric: plain-language check"], "mvp": ["Compliance", 88, "Projection must carry an \"illustration, not a guarantee\" disclosure.", "\u2192 added to MVP risks"], "feat": ["Engineering", 82, "F-3 depends on the payroll calendar; confirm pay frequency per employer.", "\u2192 new dependency on F-3"], "bdd": ["QE", 91, "Add a scenario for age exactly 50 and one for a plan with no catch-up.", "\u2192 Examples table extended"], "code": ["Engineer", 87, "Good: catch-up limit read from plan settings, never hard-coded.", "\u2192 reusable pattern for other limits"], "gate": ["UAT lead", 90, "3 of 12 users misread \"paycheck impact\"; copy fixed and retested.", "\u2192 copy rule added to design system"], "app": ["CX lead", 92, "Undo window builds trust; show it before the button, not after.", "\u2192 Release 2 backlog"], "learn": ["Head of Product", 90, "Spouses ask the same question; open journey J-RET-08.", "\u2192 new journey"]};
+const NOTES={};S.forEach(s=>{const q=SEED[s.key];NOTES[s.key]=[{who:q[0],sc:q[1],c:q[2],act:q[3],sample:true}]});
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function notesHTML(arr,showStep){return '<div class="nlist">'+arr.slice().reverse().map(n=>`<div>${showStep?'<span class="tagl">'+n.step+'</span>':''}${esc(n.c)}<small>${n.who} · score ${n.sc}${n.act?' · '+n.act:''}${n.sample?' · sample':''}</small></div>`).join('')+'</div>'}
+function renderNotes(){const s=S[cur];$('notes').innerHTML=notesHTML(NOTES[s.key].slice(-3),false);const all=[];S.forEach(x=>NOTES[x.key].forEach(n=>all.push(Object.assign({step:x.t},n))));$('allnotes').innerHTML=notesHTML(all.reverse(),true)}
 const $=id=>document.getElementById(id);
 const score=s=>{const w=W[s.ds];let a=0,b=0;w.forEach((x,i)=>{a+=x;b+=x*s.j[i]});return a?Math.round(b/a):0};
 S.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML='<span>Step '+(i+1)+'</span>'+s.t;b.onclick=()=>{stop();go(i)};$('steps').appendChild(b)});
@@ -377,7 +386,7 @@ function render(){
  document.querySelectorAll('#rub input').forEach(r=>r.oninput=()=>{W[s.ds][+r.dataset.i]=+r.value;$('w-'+r.dataset.i).textContent=r.value;upd()});
  $('hs').value=s.h;$('hv').textContent=s.h;$('hs').oninput=()=>{$('hv').textContent=$('hs').value;upd()};
  $('ttitle').textContent=s.t+': judge vs. human, cycle over cycle';
- upd();chart();
+ upd();chart();renderNotes();
 }
 function upd(){
  const s=S[cur],j=score(s),h=+$('hs').value,d=Math.abs(j-h);$('jv').textContent=j;
@@ -386,7 +395,7 @@ function upd(){
  $('ver').innerHTML=pass?`<b>Gate: pass.</b> Judge ${j}, human ${h}, gap ${d} ${pt}. Moves to the next step with its evidence attached.`
  :`<b>Gate: hold.</b> Judge ${j}, human ${h}, gap ${d} ${pt}. ${d>6?'The gap is large, so the judge is flagged for recalibration and a person reviews it.':'Below the bar (judge 85+, human 80+), so it goes back to the creator agent with the judge’s notes.'}`;
 }
-$('sub').onclick=()=>{const s=S[cur];H[s.key].push([score(s),+$('hs').value]);chart()};
+$('sub').onclick=()=>{const s=S[cur],c=$('hc').value.trim(),hv=+$('hs').value;H[s.key].push([score(s),hv]);if(c){NOTES[s.key].push({who:'You',sc:hv,c:c,act:'→ queued for judge recalibration'});$('hc').value='';}renderNotes();chart()};
 function chart(){
  const s=S[cur],h=H[s.key],w=900,ht=200,p=32,n=h.length;
  const x=i=>p+(i/(n-1))*(w-2*p),y=v=>ht-p-((v-40)/60)*(ht-1.5*p);
