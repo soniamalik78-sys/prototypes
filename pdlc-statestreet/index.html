@@ -40,7 +40,7 @@ nav.tabs a.on{background:var(--a);color:#fff}
 </div></nav>
 
 <div class="pane" id="p-why">
-<style>@media(min-width:1100px){header.hero>.w{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);column-gap:40px}header.hero>.w>h1{grid-column:1/-1}header.hero .qs,header.hero .fixl{grid-column:1}header.hero .today{grid-column:2;grid-row:2/4;align-self:center;margin-top:14px;font-size:18px;padding:22px 24px}}</style><style>@media(min-width:1300px){#miw{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);column-gap:28px;align-items:start}#miw>h2,#miw>.next{grid-column:1/-1}#miw>.mi2{grid-column:1}#miw>.vp1{grid-column:2;margin-top:0;height:100%;display:flex;flex-direction:column;justify-content:center}}</style><header class="hero"><div class="w">
+<style>@media(min-width:1100px){header.hero>.w{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);column-gap:40px}header.hero>.w>h1{grid-column:1/-1}header.hero .qs,header.hero .fixl{grid-column:1}header.hero .today{grid-column:2;grid-row:2/4;align-self:center;margin-top:14px;font-size:18px;padding:22px 24px}}</style><style>@media(min-width:1300px){#miw{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);column-gap:28px;align-items:start}#miw>h2,#miw>.next{grid-column:1/-1}#miw>.mi2{grid-column:1}#miw>.side{grid-column:2;grid-row:2/4;display:flex;flex-direction:column;gap:14px}#miw .side .vp1{margin-top:0}#miw>.rc{grid-column:1;margin-top:14px}#miw>.rc .rt2{grid-template-columns:repeat(3,minmax(0,1fr))}}</style><header class="hero"><div class="w">
 <h1>Are We Building the Right Things for Our Clients, the Right Way?</h1>
 <style>.qs{margin:14px 0 0;padding-left:22px;font-size:18px}.qs li{margin:6px 0}.fixl{font:500 18px "Red Hat Text",system-ui,sans-serif;margin:12px 0 0}</style>
 <ul class="qs">
@@ -105,12 +105,20 @@ nav.tabs a.on{background:var(--a);color:#fff}
 <text class="k" x="40" y="474">Happy teams make happy customers: the foundation supports every part of the I.</text>
 </svg>
 </div>
-<div class="vp1"><small>Value Proposition</small><p>Faster change your customers can trust</p>
+<div class="side"><div class="vp1"><small>Value Proposition</small><p>Faster change your clients can trust</p>
 <ul style="margin:10px 0 6px;padding-left:22px;font:500 18px/1.5 'Red Hat Text',system-ui,sans-serif">
-<li>Sign-off in hours instead of days</li><li>Fewer production issues</li><li>Audit-ready evidence on every release</li><li>Delivery teams who see the customer outcome they move</li></ul>
-<p style="font-size:19px">Happier customers, happier delivery teams.</p></div>
+<li>Sign-off the same day, not three days later</li><li>Fewer production issues</li><li>Audit-ready evidence on every release</li><li>Delivery teams who see the client outcome they move</li></ul>
+<p style="font-size:19px">Happier clients, happier delivery teams.</p></div>
+<div class="rcb"><h3>How I Would Roll It Out</h3>
+<div class="rm">
+<div><b>Short Term: Assess and Earn Trust</b>Map the change and governance systems in place, retire what is redundant, and land early wins that build credibility.</div>
+<div><b>Mid Term: One Evidence Trail</b>Move from project-by-project silos to one common way of capturing evidence across delivery teams.</div>
+<div><b>Long Term: Governance at Scale</b>Agile, robust governance run on metrics and outcomes, partnering with technology transformation across the firm.</div>
+</div></div>
+</div>
 <style>
-.rc{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.side{display:flex;flex-direction:column;gap:14px;margin-top:22px}.side .vp1{margin-top:0}#miw>.side{margin-top:0}.rc{margin-top:22px}.side .rcb{margin-top:14px}#miw .side .rcb{margin-top:0}
+.rt2{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:8px}.rt2 div{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:15px}.rt2 b{display:block;color:var(--a);font:800 15px "Red Hat Display",system-ui,sans-serif;margin-bottom:4px}@media(max-width:1000px){.rt2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rcb{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
 .rcb h3{font:800 19px "Red Hat Display",system-ui,sans-serif;margin:0 0 8px}
 .rt{width:100%;border-collapse:collapse;font-size:15px}.rt td{padding:7px 6px;border-top:1px solid var(--line);vertical-align:top}.rt td:first-child{font-weight:500;color:var(--a);width:42%}
@@ -120,20 +128,8 @@ nav.tabs a.on{background:var(--a);color:#fff}
 </style>
 <div class="rc">
 <div class="rcb"><h3>In Plain Language: Model I as a Recipe</h3>
-<p style="margin:0 0 8px">Good governance works like a good kitchen: you know the dish you are making, every step gets a quick taste-check, and you find out it is wrong at the stove, not at the table.</p>
-<table class="rt">
-<tr><td>Know the dish before you cook</td><td>Start from the client journey and the KPI it must move, with control requirements set up front</td></tr>
-<tr><td>Measure every ingredient</td><td>Clear entry and exit criteria for each step</td></tr>
-<tr><td>Taste at every step</td><td>Quality, security and control checks run inside the pipeline, with evidence captured as you go</td></tr>
-<tr><td>Head chef signs off the plate</td><td>People approve what matters, on objective evidence</td></tr>
-<tr><td>Same recipe card in every kitchen</td><td>One horizontal standard every portfolio reuses</td></tr>
-</table></div>
-<div class="rcb"><h3>How I Would Roll It Out</h3>
-<div class="rm">
-<div><b>Short Term: Assess and Earn Trust</b>Map the change and governance systems in place, retire what is redundant, and land early wins that build credibility.</div>
-<div><b>Mid Term: One Evidence Trail</b>Move from project-by-project silos to one common way of capturing evidence across delivery teams.</div>
-<div><b>Long Term: Governance at Scale</b>Agile, robust governance run on metrics and outcomes, partnering with technology transformation across the firm.</div>
-</div></div>
+<p style="margin:0 0 8px">Good governance works like a good kitchen: you know the dish you are making, every step gets a quick taste-check, and problems are caught while cooking, not after serving.</p>
+<div class="rt2"><div><b>Know the dish before you cook</b>Start from the client journey and the KPI it must move, with control requirements set up front</div><div><b>Measure every ingredient</b>Clear entry and exit criteria for each step</div><div><b>Taste at every step</b>Quality, security and control checks run inside the pipeline, with evidence captured as you go</div><div><b>Head chef signs off the plate</b>People approve what matters, on objective evidence: same-day sign-off</div><div><b>Same recipe card in every kitchen</b>One horizontal standard every portfolio reuses</div><div><b>Ask if they loved the dish</b>CSAT, NPS, incidents and UAT insights feed back, so the next release is better and faster</div></div></div>
 </div>
 <p class="next"><a href="#usecase">Next: See It on a Client Use Case →</a></p>
 </div></section>
@@ -302,7 +298,7 @@ nav.tabs a.on{background:var(--a);color:#fff}
 <style>
 .vp{background:var(--y);color:var(--ink);padding:44px 0}.vp p{font:800 clamp(22px,3vw,30px)/1.2 "Red Hat Display",system-ui,sans-serif;margin:0;}.vp .q{font:500 18px "Red Hat Text",system-ui,sans-serif;margin-top:16px}
 </style>
-<section class="vp"><div class="w"><p>Faster change your customers can trust</p><ul style="margin:10px 0 0;padding-left:22px;font:500 18px/1.5 'Red Hat Text',system-ui,sans-serif"><li>Sign-off in hours instead of days</li><li>Fewer production issues</li><li>Audit-ready evidence on every release</li><li>Delivery teams who see the customer outcome they move</li></ul>
+<section class="vp"><div class="w"><p>Faster change your clients can trust</p><ul style="margin:10px 0 0;padding-left:22px;font:500 18px/1.5 'Red Hat Text',system-ui,sans-serif"><li>Sign-off the same day, not three days later</li><li>Fewer production issues</li><li>Audit-ready evidence on every release</li><li>Delivery teams who see the client outcome they move</li></ul>
 <p class="q">Where could this help GTS first?</p></div></section>
 
 </div>
