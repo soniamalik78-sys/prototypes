@@ -14,6 +14,7 @@ h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3.4vw,34px);margin-bot
 button{font:500 16px "Red Hat Text",sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:0;cursor:pointer}
 button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.evx{margin-top:12px;background:var(--y);border-radius:10px;padding:12px 16px;font-size:15.5px}.evx a{color:var(--a);font-weight:500;white-space:nowrap}
 </style></head><body>
 <style>
 nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -123,10 +124,10 @@ nav.tabs a.on{background:var(--a);color:#fff}
 .pq p{font:500 19px/1.4 "Red Hat Display",system-ui,sans-serif;margin:6px 0 0}
 .gik{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px}
 .gik div{margin:4px 0}.gik b{color:var(--a)}
-.sd{display:grid;grid-template-columns:90px repeat(5,minmax(0,1fr));gap:6px}
+.sd{display:grid;grid-template-columns:170px repeat(5,minmax(0,1fr));gap:6px}
 .ph{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer;min-height:44px;text-align:left;font:500 15px "Red Hat Text",system-ui,sans-serif;color:var(--ink)}
 .ph.on{background:var(--a);border-color:var(--a);color:#fff}.bm .ph.on{background:var(--r);border-color:var(--r)}
-.ac{font:800 15px "Red Hat Display",system-ui,sans-serif;align-self:center}
+.ac{font:800 15px "Red Hat Display",system-ui,sans-serif;align-self:center;line-height:1.2}.ac small{display:block;font:400 12.5px "Red Hat Text",system-ui,sans-serif;color:var(--mut);margin-top:2px}
 .cl{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:14px;min-height:62px;transition:background .3s,border-color .3s}
 .cl.hi{background:#bfe0db;border-color:var(--a)}.bm .cl.hi{background:#efcfc7;border-color:var(--r)}
 #say2{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
@@ -143,7 +144,8 @@ nav.tabs a.on{background:var(--a);color:#fff}
 </div>
 <div class="sd" id="sd"></div>
 <div id="say2"></div>
-<p class="s">Illustrative scenario: a recordkeeper delivering a self-service catch-up contribution journey through its product development lifecycle. Actors: Product, Development (Dev), Quality Engineering (QE) and Site Reliability Engineering (SRE).</p>
+<div class="evx"><b>Evidence at every step, health at the C-suite’s fingertips.</b> Each artifact, test, scan and approval adds to one evidence trail. The same trail rolls up into one software quality health view, so the CFO, CTO, CISO, Chief Governance Officer and Chief AI Officer see cost, risk, quality and client outcomes live, not in a quarterly deck. <a href="live/" class="live">See it working, agent by agent →</a></div>
+<p class="s">Illustrative scenario: a recordkeeper delivering a self-service catch-up contribution journey through its product development lifecycle. Actors: Product, Development (Dev), Quality Engineering (QE), Site Reliability Engineering (SRE), delivery and senior management, and the C-suite (CFO, CTO, CISO, Chief Governance Officer, Chief AI Officer).</p>
 </div></section>
 </div>
 <div class="pane" id="p-governed"><style>.sl{background:var(--a);color:#fff;padding:26px 0}.sl p{margin:0;font:800 clamp(22px,3vw,32px)/1.2 "Red Hat Display",system-ui,sans-serif}.sl .sub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px;font:500 17px/1.4 "Red Hat Text",system-ui,sans-serif}.sl .sub div{background:rgba(255,255,255,.14);border-radius:10px;padding:12px 14px}@media(max-width:720px){.sl .sub{grid-template-columns:1fr}}</style>
@@ -282,17 +284,21 @@ nav.tabs a.on{background:var(--a);color:#fff}
 </div>
 <script>{
 const P=["Plan","Build","Test","Release","Operate and Learn"];
-const ACT=["Product","Dev","QE","SRE"];
+const ACT=["Product<small>Product owners</small>","Dev<small>Developers</small>","QE<small>Quality engineers</small>","SRE<small>Site reliability engineers</small>","Delivery and Senior Management<small>Delivery managers, VPs</small>","C-Suite<small>CFO, CTO, CISO, Chief Governance Officer, Chief AI Officer</small>"];
 const C={B:[
 ["Writes a one-line requirement from the rule","Answers questions in chat threads","Not involved","Signs off on scope, not outcome","Hears about problems from the call center"],
 ["Gets tickets with no customer context","Builds its own piece in a silo","Waits on QE, fixes late bugs","Rushes fixes before the date","Hotfixes under pressure"],
 ["Not involved","Writes test cases from tickets","Manual, happy path, late","Gathers evidence by hand","Re-tests every hotfix"],
-["Not involved","Not involved","Environments and test data not ready","Weekend deploy, manual checks","Firefights incidents, no root-cause loop"]],
+["Not involved","Not involved","Environments and test data not ready","Weekend deploy, manual checks","Firefights incidents, no root-cause loop"],
+["Status from slide decks","Chases updates across teams","Learns of slips late","Go or no-go on opinion","Reads post-mortems weeks later"],
+["Funds projects with no outcome measure","No view of where AI is used or its risk","Security and quality evidence not visible","Audit evidence assembled by hand, after the fact","Hears about problems from clients and regulators"]],
 A:[
 ["Maps the participant journey: goal, intent, KPI","Reviews agent-drafted MVP and BDD stories","Joins UAT user-insight sessions","Approves on evidence and KPI readiness","Tracks completion, CSAT and NPS"],
 ["Sees the journey and OKR behind every story","Builds with AI agents on reusable frameworks","Fast feedback from test and review agents","Pipeline gates, no last-minute rush","Fixes patterns, not repeats"],
 ["Turns the journey into acceptance criteria","Creator agents draft tests, judge agents check","Automated, including negative and security paths","Quality score per tier is the evidence","Adds tests where incidents occurred"],
-["Sets reliability targets for the journey","Environments and test data ready on demand","Performance and resilience tested early","Automated deploys with human approval","Incident learnings feed every team"]]};
+["Sets reliability targets for the journey","Environments and test data ready on demand","Performance and resilience tested early","Automated deploys with human approval","Incident learnings feed every team"],
+["Sees journey, scope and risk in one queue","Live progress from the workflow, no status chasing","Quality score per story and release, early warnings","Go or no-go on the evidence pack","Outcomes vs. targets, release by release"],
+["CFO: every investment tied to a client KPI","Chief AI Officer: every agent output scored and human-approved","CISO: security checks in every build","Chief Governance Officer: evidence built at every step, audit-ready","CTO and CFO: software quality health, cost and CSAT on one dashboard"]]};
 const SAY={B:[
 ["Nobody Owns the Customer Outcome","The rule arrives as a ticket. No one asks what the participant is trying to do, so no one plans for the paycheck question.","Teams start without context and guess at intent."],
 ["Silos Build to Different Readings","Web, plan rules and payroll each build their piece. The paycheck modeler the participant needs never gets built.","Rework piles up when the pieces meet."],
@@ -303,13 +309,13 @@ A:[
 ["Everyone Starts from the Participant's Goal","Save more with no paycheck surprise, measured by completion, calls avoided and accuracy.","Every role sees the journey, KPI and OKR behind its work."],
 ["AI Speeds the Build on Shared Building Blocks","The paycheck and tax modeler is in the MVP from day one.","Agents draft stories and tests; reusable frameworks cut rework."],
 ["Quality and Security Move Earlier","Real users try it in UAT insight sessions before release.","Fast feedback for Dev; QE focuses on risk, not repetition."],
-["Evidence, Not Heroics","Participants get a release that was proven ready.","Sign-off in hours from the quality score; no weekend crunch."],
+["Evidence, Not Heroics","Participants get a release that was proven ready.","Same-day sign-off from the quality score; leaders see the same evidence live, no weekend crunch."],
 ["Learn and Improve","CSAT and NPS show whether participants succeeded.","Fewer repeat incidents; teams see the customer outcome they moved."]]};
 const sd=document.getElementById('sd'),say=document.getElementById('say2'),w=document.getElementById('ucw'),p=document.getElementById('play'),bB=document.getElementById('bB'),bA=document.getElementById('bA');
 let mode='B',cur=0,tm=null;
 function draw(){sd.innerHTML='<div class="sp"></div>'+P.map((x,i)=>'<button class="ph" data-i="'+i+'">'+x+'</button>').join('')+ACT.map((a,r)=>'<div class="ac">'+a+'</div>'+C[mode][r].map((c,i)=>'<div class="cl" data-c="'+i+'">'+c+'</div>').join('')).join('');w.classList.toggle('bm',mode=='B')}
 function show(i){cur=i;sd.querySelectorAll('.ph').forEach((b,j)=>b.classList.toggle('on',j==i));sd.querySelectorAll('.cl').forEach(c=>c.classList.toggle('hi',+c.dataset.c==i));const s=SAY[mode][i];
-say.innerHTML='<div><b>'+s[0]+'</b><span class="s">For the customer</span><br>'+s[1]+'</div><div><b>'+(mode=='B'?'Cost to the Teams':'Win for the Teams')+'</b><span class="s">For Product, Dev, QE and SRE</span><br>'+s[2]+'</div>'}
+say.innerHTML='<div><b>'+s[0]+'</b><span class="s">For the customer</span><br>'+s[1]+'</div><div><b>'+(mode=='B'?'Cost to the Teams':'Win for the Teams')+'</b><span class="s">For every role, from Product to the C-suite</span><br>'+s[2]+'</div>'}
 function stop(){clearInterval(tm);tm=null;p.textContent='▶ Play'}
 function setMode(m){stop();mode=m;bB.classList.toggle('on',m=='B');bA.classList.toggle('on',m=='A');draw();show(0)}
 function tick(){if(cur<P.length-1){show(cur+1);return}if(mode=='B'){mode='A';bB.classList.remove('on');bA.classList.add('on');draw();show(0);return}stop()}
