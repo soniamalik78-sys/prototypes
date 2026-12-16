@@ -7,15 +7,15 @@
 <style>
 :root{--bg:#e8edf4;--bg2:#f4f7fb;--ink:#1b2b3c;--mut:#566577;--line:#c9d4e2;--a:#1a4d8f;--a2:#123a6e;--g:#23765a;--r:#b4523d;--y:#f1e3b8;--il:#fff3cf}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 "Red Hat Text",system-ui,sans-serif}
-.w{max-width:1280px;margin:0 auto;padding:0 22px}
+.w{max-width:1440px;margin:0 auto;padding:0 22px}
 h1,h2,h3,.h{font-family:"Red Hat Display",system-ui,sans-serif}
 .hero{display:flex;flex-direction:column;padding:34px 0 6px}
 .eyb{color:var(--a);font-weight:500;font-size:14px}
-h1{font-weight:800;font-size:clamp(28px,3.6vw,48px);line-height:1.1;margin:8px 0 10px;max-width:980px}
-.prom{font-size:clamp(16px,1.5vw,19px);color:var(--mut);max-width:900px;margin:0 0 22px}
-.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1100px}
+h1{font-weight:800;font-size:clamp(24px,2.9vw,42px);line-height:1.12;margin:8px 0 8px}
+.prom{font-size:clamp(15px,1.3vw,18px);color:var(--mut);margin:0 0 18px}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .strip div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px}
-.strip b{display:block;font:800 clamp(26px,2.6vw,36px)/1 "Red Hat Display",system-ui,sans-serif;color:var(--a);margin-bottom:6px}
+.strip b{display:block;font:800 clamp(22px,2.1vw,32px)/1.05 "Red Hat Display",system-ui,sans-serif;color:var(--a);margin-bottom:6px}
 .strip span{font-size:14px;color:var(--mut)}
 .src{font-size:13px;color:var(--mut);margin:10px 0 22px}
 .go{display:inline-block;background:var(--a);color:#fff;text-decoration:none;font:700 17px "Red Hat Text",system-ui,sans-serif;padding:13px 24px;border-radius:10px;border:0;cursor:pointer;align-self:flex-start}
@@ -97,20 +97,21 @@ th{font-family:"Red Hat Display",system-ui,sans-serif;background:var(--bg2)}
 .mside{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:14px}
 .mside ul{margin:6px 0 0;padding-left:18px}.mside li{margin:3px 0}
 @media(max-width:1000px){.mi{grid-template-columns:1fr}}
+.cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:14px}.cta .src{margin:0}
+@media(min-width:1100px){h1,.prom{white-space:nowrap}}
 </style></head><body>
 <div class="w">
 <section class="hero">
 <div class="eyb">A QE enablement playbook, shown on one journey · Sonia Malik</div>
 <h1>One claim journey, built customer-first with AI assistance</h1>
-<p class="prom">From an accident report to payment, every story traces to a customer goal, gets drafted by creator agents, scored by judges and approved by engineers before release.</p>
+<p class="prom">From accident report to payment, every story traces to a customer goal, drafted by creator agents, scored by judges and approved by engineers.</p>
 <div class="strip">
 <div><b>+30%</b><span>features per PI over 3 PIs, across 10 scrum teams</span></div>
 <div><b>−20%</b><span>production defects in 6 months</span></div>
 <div><b>3 days → same day</b><span>regulated sign-off</span></div>
 <div><b>+5 pts</b><span>NPS</span></div>
 </div>
-<p class="src">S&amp;P Global results. The Liberty Mutual walkthrough below is <span class="il">ILLUSTRATIVE</span></p>
-<a class="go" href="#walk" id="go">Walk through the journey →</a>
+<div class="cta"><a class="go" href="#walk" id="go">Walk through the journey →</a><p class="src">S&amp;P Global results. The Liberty Mutual walkthrough below is <span class="il">ILLUSTRATIVE</span></p></div>
 </section>
 
 <section id="walk">
@@ -135,7 +136,7 @@ th{font-family:"Red Hat Display",system-ui,sans-serif;background:var(--bg2)}
 <tr><td><b>Delivery Teams</b></td><td>Creator drafts, judge scores, engineer approval</td></tr>
 <tr><td><b>Quality Gates</b></td><td>Release gate</td></tr>
 <tr><td><b>Learnings</b></td><td>Approval gaps and KPIs feed the next draft</td></tr></tbody></table>
-<p style="margin:8px 0 0;color:var(--mut);font-size:13px">Model I is the operating model I used at S&amp;P Global; the claim example applying it is <span class="il">ILLUSTRATIVE</span></p></div>
+<p style="margin:8px 0 0;color:var(--mut);font-size:13px">Model I is a proven model from my work at three firms, from technology-advanced companies to regulated fintech; the claim example applying it is <span class="il">ILLUSTRATIVE</span></p></div>
 </div>
 <div class="stepper" id="stepper">
 <button data-s="0" class="on">1 · Map the journey<span>goal, steps, friction</span></button>
