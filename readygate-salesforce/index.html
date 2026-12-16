@@ -1,0 +1,186 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Salesforce Gets Every Customer Ready Before Innovation Ships · READYGATE · Sonia Malik</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;800&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
+<script data-goatcounter="https://soniamalik78.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+:root{--bg:#e4ecf3;--bg2:#f1f6fa;--ink:#1f2f3a;--mut:#51626d;--line:#c3d2de;--a:#0b6aa8;--a2:#0a4f7d;--g:#2a7a5a;--r:#b5533f;--y:#ecdcae;--lav:#dcd9f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 "Red Hat Text",system-ui,sans-serif}
+.w{max-width:1360px;margin:0 auto;padding:0 22px}
+h1,h2,h3,b.h{font-family:"Red Hat Display",system-ui,sans-serif}
+h1{font-weight:800;font-size:clamp(20px,2vw,28px);line-height:1.18;margin:4px 0 2px}
+h2{font-weight:800;font-size:19px;margin:0 0 8px}
+.eyb{color:var(--a);font-weight:500;font-size:13.5px;margin:14px 0 0}
+.sub{color:var(--mut);margin:0 0 10px;font-size:14.5px}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+nav.tabs button{font:500 14px "Red Hat Text",sans-serif;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 14px;cursor:pointer;color:var(--ink)}
+nav.tabs button.on{background:var(--a);color:#fff;border-color:var(--a)}
+.pane{display:none}.pane.on{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.prob{display:grid;grid-template-columns:1.6fr 1fr;gap:12px}
+.prob q{display:block;font-size:17px;line-height:1.45;margin:4px 0}
+.prob small{color:var(--mut)}
+.k b{color:var(--a)}
+.jhd{display:flex;justify-content:space-between;align-items:center;margin:12px 0 6px;gap:10px;flex-wrap:wrap}
+button.btn{font:500 14px "Red Hat Text",sans-serif;background:var(--a);color:#fff;border:0;border-radius:8px;padding:7px 14px;cursor:pointer}
+.jg{display:grid;grid-template-columns:150px repeat(5,minmax(0,1fr));gap:6px}
+.jg .ph{font:800 14px "Red Hat Display",sans-serif;background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 9px;cursor:pointer;text-align:left;color:var(--ink)}
+.jg .ph.on{background:var(--a);color:#fff;border-color:var(--a)}
+.jg .ac{font:800 13.5px "Red Hat Display",sans-serif;align-self:center}.jg .ac small{display:block;font:400 12px "Red Hat Text",system-ui,sans-serif;color:var(--mut)}
+.cl{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:13px;line-height:1.35}
+.cl.on{background:#e3f0fa;border-color:var(--a)}
+.cl .b4{display:block;color:var(--r);border-bottom:1px dashed var(--line);padding-bottom:4px;margin-bottom:4px}.cl .b4:before{content:"Before: ";font-weight:700}
+.cl .af{display:block;color:var(--g)}.cl .af:before{content:"After: ";font-weight:700}
+.say{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.say div{background:#fff;border-radius:10px;padding:10px 12px;border-left:4px solid var(--g)}.say div.bf{border-left-color:var(--r)}
+.mi{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-top:14px}
+.model{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.bar{background:var(--a);color:#fff;border-radius:8px;padding:8px 10px;text-align:center}.bar small{display:block;opacity:.9;font-size:12.5px}
+.bar.ee{background:var(--a2)}
+.row{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:8px;margin:8px 0}
+.stem{background:var(--bg2);border:2px solid var(--a);border-radius:8px;padding:8px;text-align:center;font-size:13px}
+.gate{background:#fff7e4;border:2px solid #c89b3c;border-radius:8px;padding:8px;font-size:12.5px;text-align:center}
+.gate i{font-style:normal;display:inline-block;background:#c89b3c;color:#fff;border-radius:5px;padding:1px 6px;margin:2px 1px;font-size:12px}
+.learn{background:#eaf5ef;border:2px solid var(--g);border-radius:8px;padding:8px;text-align:center;font-size:13px}
+.found{margin-top:8px;border:1px dashed var(--a);border-radius:8px;padding:6px;text-align:center;font-size:12.5px;color:var(--mut)}
+.side{display:flex;flex-direction:column;gap:10px}
+.act{display:block;background:var(--a);color:#fff;border-radius:12px;padding:12px 14px;text-decoration:none}.act b{font:800 18px "Red Hat Display",system-ui,sans-serif;display:block}.act span{display:block;font-size:13.5px;margin-top:4px}
+.vp{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px}.vp ul{margin:4px 0 0;padding-left:18px}
+.lf{background:var(--bg2);border:1px solid var(--line);border-left:5px solid var(--a);border-radius:10px;padding:12px 16px;margin-top:14px}
+ul.bl{margin:6px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px 22px}
+ul.bl li{position:relative;padding:5px 0 5px 16px;font-size:14.5px;border-bottom:1px solid var(--line)}ul.bl li:before{content:"";position:absolute;left:2px;top:13px;width:7px;height:7px;border-radius:50%;background:var(--a)}
+ul.bl .pf{display:block;color:var(--a);font-size:13px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;font-size:13.5px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#dbe8f2;font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:8px 0}
+.sc div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:12.5px;color:var(--mut)}.sc b{display:block;font:800 20px "Red Hat Display",system-ui,sans-serif;color:var(--a)}
+.sig{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.sig div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:13px}.sig b{display:block;font-family:"Red Hat Display",system-ui,sans-serif}
+.tag{display:inline-block;font-size:12px;border-radius:5px;padding:1px 7px;margin-left:4px}.t-real{background:#f3ddd7;color:#8a3b2c}.t-noise{background:#e4e9ee;color:#4f6168}
+.pr{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pr div{background:#fff;border-radius:10px;padding:10px 12px;border:1px solid var(--line);font-size:13.5px}.pr b{display:block;font-family:"Red Hat Display",system-ui,sans-serif;color:var(--a);font-size:16px}
+.d90{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.d90 div{background:#fff;border-top:4px solid var(--a);border-radius:10px;padding:10px 12px;font-size:13.5px}
+.foot{color:var(--mut);font-size:12.5px;margin:18px 0 24px}
+a{color:var(--a)}
+@media(max-width:1000px){.prob,.mi,.g2,.say{grid-template-columns:1fr}.jg{grid-template-columns:110px repeat(5,minmax(140px,1fr));overflow-x:auto}ul.bl{grid-template-columns:1fr}.sc,.sig,.pr,.d90{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<div class="w">
+<p class="eyb">How Salesforce Gets Every Customer Ready Before Innovation Ships · READYGATE · Model I, by Sonia Malik · Illustrative, not Salesforce data</p>
+<h1>Is every customer ready before a new product, AI agent or security change reaches them?</h1>
+<p class="sub">Readiness built in from concept, not added at launch: one customer journey, five readiness gates, and the signals that tell us whether it worked.</p>
+<nav class="tabs"><button data-t="journey" class="on">1 · Customer Journey + Model I</button><button data-t="gates">2 · Readiness Gates</button><button data-t="signals">3 · Signals + Scorecard</button><button data-t="proof">4 · Proof + First 90 Days</button></nav>
+
+<div class="pane on" id="p-journey">
+<div class="prob"><div class="card"><small>The Customer Problem</small><q>When Salesforce changes the platform, ships a new agent or enforces a security change, I want to know early what it means for my users, have the setup and help ready, and never have my team locked out on a Monday morning.</q><small>A Salesforce admin at a mid-size company, illustrative</small></div>
+<div class="card k"><div><b>Goal:</b> every change lands with the customer ready</div><div><b>KPIs:</b> adoption at 90 days, avoidable support cases, escalations, CSAT and NPS</div><div><b>Team:</b> readiness on time at every gate, fewer late surprises</div><div><b>Example change:</b> a security mandate (enforced sign-in protection) shipping alongside a new AI agent feature</div></div></div>
+<div class="jhd"><b class="h">One change, five stages, every role: before and after, side by side</b><button class="btn" id="play">▶ Play the journey</button></div>
+<div class="jg" id="jg"></div>
+<div class="say" id="say"></div>
+
+<div class="mi">
+<div class="model"><b class="h">My Proposed Solution: Model I for Platform, Security and New Products</b>
+<div class="bar" style="margin-top:8px"><b>Voice of the Customer</b><small>Customer journeys, frontline signals and escalations shape product and platform priorities</small></div>
+<div class="row"><div class="stem"><b>Product, Platform, Security, Cloud Success</b><br><small>one readiness team per change, with AI agents that draft impact assessments and readiness checklists</small></div>
+<div class="gate"><b>Readiness Gates</b><br><i>Concept</i><i>Build</i><i>Pilot</i><i>Launch</i><i>Adopt</i><br><small>evidence at every gate; security and support capacity checked before go</small></div>
+<div class="learn"><b>Learnings</b><br><small>adoption, avoidable cases, escalations, incidents, CSAT, NPS</small></div></div>
+<div class="bar ee"><b>Operating Excellence</b><small>One NPI framework, reusable playbooks, scorecards and quarterly reviews with Platform and Security</small></div>
+<div class="found">Foundation: talent and enablement, tooling, data, policies and trust</div></div>
+<div class="side">
+<a class="act" href="#gates" data-go="gates"><b>▶ See the readiness gates</b><span>What “ready” means at each stage, for support, self-service, offers, enablement and security, with AI agents doing the first draft.</span></a>
+<div class="vp"><b class="h">Value Proposition</b><ul><li>Readiness designed into every launch, not a scramble at the end</li><li>Security changes that customers can plan for, not discover</li><li>Frontline signals that move the roadmap</li><li>One scorecard the C-suite and Cloud Success share</li></ul></div>
+</div></div>
+
+<div class="lf"><b class="h">What the Role Asks For, and Where I Have Done It</b>
+<ul class="bl">
+<li><b>NPI framework with tracking, gating and accountability.</b> Readiness gates with entry and exit criteria for every phase. <span class="pf">Proof: S&amp;P Global release governance and a 16-metric health index; regulated sign-off from 3 days to the same day.</span></li>
+<li><b>Security readiness with the CISO.</b> Security changes assessed for customer and support impact before rollout. <span class="pf">Proof: stopped a release the CISO had approved on static scans; 4-stage security testing framework on 100+ scrum teams.</span></li>
+<li><b>From reactive to proactive engagement.</b> Bring Cloud Success in at concept, not at launch. <span class="pf">Proof: customer journeys replaced one-line requests; features per PI up 30%, NPS up 5 points.</span></li>
+<li><b>Data-based priorities that separate signal from noise.</b> Incident, escalation, adoption and usage data drive trade-offs. <span class="pf">Proof: analysis of 1,450 incidents; Audible incident-pattern system cut Sev2s 30% and showed customers known issues before they filed duplicates.</span></li>
+<li><b>AI-driven change at scale.</b> Readiness for agents and AI features, and AI inside the readiness work. <span class="pf">Proof: 350+ engineers on governed AI in 13 months, 80% adoption.</span></li>
+<li><b>Salesforce platform from the inside.</b> <span class="pf">Proof: hands-on testing at Pearson when its entire customer base moved onto Salesforce, including data migration and e-commerce integrations.</span></li>
+</ul></div>
+</div>
+
+<div class="pane" id="p-gates">
+<h2>Five Readiness Gates, One Standard Across Every Cloud</h2>
+<table><thead><tr><th style="width:12%">Gate</th><th>Cloud Success is ready when…</th><th style="width:26%">AI agents do the first draft</th><th style="width:18%">Evidence to pass</th></tr></thead><tbody>
+<tr><td><b>1 · Concept</b></td><td>Customer and support impact assessed; affected customer segments sized; security and platform dependencies named</td><td>Impact-assessment agent drafts who is affected and how, from release notes, usage and past escalations</td><td>Impact score; owner named</td></tr>
+<tr><td><b>2 · Build</b></td><td>Help articles, self-service flows and in-product guidance planned; offers and packaging agreed; support tooling ready</td><td>Content agent drafts help articles and FAQs; a judge agent checks accuracy against the spec</td><td>Readiness checklist ≥ 80%</td></tr>
+<tr><td><b>3 · Pilot</b></td><td>Pilot customers live; frontline teams trained; escalation path tested; security change rehearsed</td><td>Signal agent watches pilot cases and flags patterns daily</td><td>Pilot CSAT; zero unplanned lockouts</td></tr>
+<tr><td><b>4 · Launch</b></td><td>Communications sent with lead time; capacity planned for the expected case spike; rollback or exception path ready</td><td>Forecast agent estimates the case spike from comparable launches</td><td>Go/no-go signed by Product, Security and Cloud Success</td></tr>
+<tr><td><b>5 · Adopt</b></td><td>Adoption tracked at 30, 60 and 90 days; avoidable cases reviewed; learnings fed back to Product</td><td>Insight agent clusters cases into fixable themes for the platform roadmap</td><td>Adoption vs target; avoidable cases trending down</td></tr>
+</tbody></table>
+<div class="g2" style="margin-top:14px">
+<div class="card"><b class="h">Security Mandate Playbook (example: enforced sign-in protection)</b><ul style="margin:6px 0 0;padding-left:18px;font-size:14px"><li>CISO and Cloud Success agree the timeline and the customer impact together</li><li>Customers most at risk of lockout identified from usage data and contacted first</li><li>Self-service setup guide and in-product prompts live before enforcement</li><li>Support capacity planned for the enforcement week; exception path ready</li><li>Security urgency balanced with support capacity, decided at the readiness review</li></ul></div>
+<div class="card"><b class="h">Humans Decide, Agents Prepare</b><ul style="margin:6px 0 0;padding-left:18px;font-size:14px"><li>Agents draft impact assessments, content, forecasts and themes</li><li>Judge agents check accuracy against the spec and past launches</li><li>Named owners approve every gate; no launch without sign-off</li><li>Every decision leaves evidence for the quarterly review</li></ul></div>
+</div></div>
+
+<div class="pane" id="p-signals">
+<h2>One Scorecard for the C-Suite, Detail for the Teams (sample targets)</h2>
+<div class="sc"><div><b>On time</b>Launches passing every readiness gate</div><div><b>↓ 30%</b>Avoidable support cases per launch</div><div><b>↓ 25%</b>Escalations from security changes</div><div><b>↑ 15 pts</b>Adoption at 90 days</div><div><b>↑ CSAT</b>For customers affected by a change</div></div>
+<table style="margin-top:6px"><thead><tr><th>Operational detail for VPs and Directors</th><th>Owner</th><th>Looked at</th><th>Acts on</th></tr></thead><tbody>
+<tr><td>Readiness checklist status by gate, per launch</td><td>Readiness lead per cloud</td><td>Weekly</td><td>Launches at risk of missing a gate</td></tr>
+<tr><td>Forecast vs actual case volume in launch week</td><td>Support operations</td><td>Daily in launch week</td><td>Staffing, guide updates</td></tr>
+<tr><td>Security mandate exposure: customers not yet configured</td><td>Security readiness with the CISO team</td><td>Weekly before enforcement</td><td>Targeted outreach, exceptions</td></tr>
+<tr><td>Top avoidable case themes and their fix status</td><td>Product and Platform liaisons</td><td>Monthly</td><td>Roadmap asks at the quarterly review</td></tr>
+</tbody></table>
+<h2 style="margin-top:14px">Signals That Separate Real Customer Impact From Noise</h2>
+<div class="sig">
+<div><b>Adoption trend</b>Feature use flat after 30 days in one segment <span class="tag t-real">real</span><br><small>Action: targeted enablement</small></div>
+<div><b>Incident and risk data</b>Repeat incidents tied to one integration <span class="tag t-real">real</span><br><small>Action: platform fix prioritized</small></div>
+<div><b>Support and escalation patterns</b>Case spike on launch day that clears in 48 hours <span class="tag t-noise">noise</span><br><small>Action: better launch-day guide</small></div>
+<div><b>Product usage</b>Drop in a rarely used legacy screen <span class="tag t-noise">noise</span><br><small>Action: monitor only</small></div>
+</div>
+<div class="card" style="margin-top:14px"><b class="h">Quarterly Review With Platform and Security</b><div style="font-size:14px;margin-top:4px">A shared view of what is coming, what customers are feeling and what we will change: upcoming launches and mandates, readiness status by gate, top customer themes from frontline teams, and the decisions we need from Product, Platform and the CISO.</div></div>
+</div>
+
+<div class="pane" id="p-proof">
+<h2>Where I Have Done This</h2>
+<div class="pr">
+<div><b>3 days → same day</b>Regulated sign-off at S&amp;P Global, with evidence-based readiness gates</div>
+<div><b>100+ scrum teams</b>On one 4-stage security testing framework built after stopping a release the CISO had approved on static scans</div>
+<div><b>350+ engineers, 80% adoption</b>AI-driven change in 13 months at S&amp;P Global</div>
+<div><b>Weekly → twice-weekly</b>Releases in 3 months; production defects down 20% in 6 months</div>
+<div><b>Sev2s −30%</b>At Audible, with incident-pattern analysis that also showed customers known issues before they filed duplicates</div>
+<div><b>Salesforce, hands-on</b>At Pearson, when its entire customer base moved onto Salesforce: platform, data migration and e-commerce integrations</div>
+</div>
+<h2 style="margin-top:16px">First 90 Days</h2>
+<div class="d90">
+<div><b class="h">Days 1–30: Listen and map</b><br>Meet Product, Platform, Security and frontline leaders; map the current launch and mandate calendar; baseline avoidable cases and escalations by launch.</div>
+<div><b class="h">Days 31–60: Pilot the gates</b><br>Run two upcoming launches, one security change and one new product, through the five gates; stand up the quarterly review.</div>
+<div><b class="h">Days 61–90: Scale and report</b><br>Extend gates across clouds; first scorecard to the C-suite; 12-month plan for AI-assisted readiness.</div>
+</div>
+</div>
+
+<p class="foot">Work sample by Sonia Malik · NJ / NYC · sonia.malik78@gmail.com · Illustrative scenario and sample targets; not Salesforce data or systems.</p>
+</div>
+<script>
+const P=['Announce','Prepare','Pilot','Launch','Adopt'];
+const R=[['Customer admin','the person in the quote'],['End users','the admin’s teams'],['Support and Success','Cloud Success frontline'],['Product and Platform','builders'],['Security (CISO)','trust and mandates'],['Executives','C-suite and Board']];
+const B=[["Hears about the change in release notes","Scrambles to prepare in the final week","Not part of a pilot","Users locked out on Monday","Finds new features by accident"],
+["Unaware","No guidance","Not involved","Locked out, can’t work","Low use of new features"],
+["Learns at launch","Writes help content after cases arrive","Not involved","Case spike, long waits","Same issues logged again and again"],
+["Ships, then hands over","Readiness not in scope","Pilot without support data","Escalations land on engineers","Hears customer pain months later"],
+["Sets mandate date alone","Support impact unknown","No rehearsal","Exceptions handled ad hoc","Pushback, delays"],
+["Learns from escalations","No readiness view","No pilot results","Reads about it from customers","No measure of adoption"]];
+const A=[["Gets a heads-up with impact and dates","Self-service setup guide ready weeks early","Joins pilot, gives feedback","Change lands with users ready","Sees value and adopts"],
+["Told what changes for them","In-product guidance","Pilot users shape the guide","Works on Monday","Uses the new agent"],
+["In at concept","Help content and tooling ready","Trained, escalation path tested","Capacity planned for the spike","Avoidable cases reviewed and fixed"],
+["Readiness gate at concept","Builds with support data","Pilot with real customers","Go/no-go with Cloud Success","Customer themes shape the roadmap"],
+["Agrees timeline and impact with Cloud Success","At-risk customers contacted first","Mandate rehearsed","Exception path ready","Security change adopted without escalations"],
+["Readiness status at every gate","One scorecard","Pilot results","Launch on evidence","Adoption and CSAT tracked"]];
+const SAY=[["Before: the customer learns too late","After: the customer hears first"],["Before: preparation starts after launch","After: readiness built while building"],["Before: pilots skip the frontline","After: pilots test readiness too"],["Before: launch day is a support crisis","After: launch day is planned"],["Before: adoption is a guess","After: adoption is measured and acted on"]];
+const jg=document.getElementById('jg'),say=document.getElementById('say');let cur=0,t=null;
+function draw(){jg.innerHTML='<div></div>'+P.map((x,i)=>`<button class="ph" data-i="${i}">${x}</button>`).join('')+R.map((r,ri)=>`<div class="ac">${r[0]}<small>${r[1]}</small></div>`+P.map((_,i)=>`<div class="cl" data-c="${i}"><span class="b4">${B[ri][i]}</span><span class="af">${A[ri][i]}</span></div>`).join('')).join('');
+jg.querySelectorAll('.ph').forEach(b=>b.onclick=()=>{stop();show(+b.dataset.i);ev('stage/'+b.dataset.i)})}
+function show(i){cur=i;jg.querySelectorAll('.ph').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));jg.querySelectorAll('.cl').forEach(c=>c.classList.toggle('on',+c.dataset.c===i));
+say.innerHTML=`<div class="bf"><b>${SAY[i][0]}</b><br>${B[0][i]}. ${B[2][i]}.</div><div><b>${SAY[i][1]}</b><br>${A[0][i]}. ${A[2][i]}.</div>`}
+function stop(){clearInterval(t);t=null;document.getElementById('play').textContent='▶ Play the journey'}
+document.getElementById('play').onclick=()=>{if(t){stop();return}ev('play');show(0);document.getElementById('play').textContent='❚❚ Pause';t=setInterval(()=>{if(cur<P.length-1)show(cur+1);else stop()},4000)};
+draw();show(0);
+const s=new URLSearchParams(location.search).get('src'),base=location.pathname.replace(/\/$/,'');
+function ev(n){if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:base+'/'+n+(s?'?src='+s:''),title:n,event:true})}
+function tab(n){document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===n));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+n));history.replaceState(null,'',location.search+'#'+n)}
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{tab(b.dataset.t);ev('tab/'+b.dataset.t);window.scrollTo(0,0)});
+document.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();tab(a.dataset.go);ev('tab/'+a.dataset.go);window.scrollTo(0,0)});
+const h=location.hash.replace('#','');if(['journey','gates','signals','proof'].includes(h))tab(h);
+</script></body></html>
