@@ -112,7 +112,7 @@ nav.tabs a.on{background:var(--a);color:#fff}
 <div><b><i>1</i>Checked while written</b>A judge agent scores each change before the pull request.</div>
 <div><b><i>2</i>Judge gets full context</b>One versioned knowledge base every agent retrieves from.</div>
 <div><b><i>3</i>Independent tests</b>A separate agent writes tests from the spec.</div>
-<div><b><i>4</i>Gates tiered by risk</b>Low: automated checks, then merge. Medium: plus judge review. Money path: named approver and staged rollout.</div>
+<div><b><i>4</i>Gates tiered by risk</b>Low: automated checks, then merge. Medium: plus one human review. Money path: named approver and staged rollout.</div>
 <div><b><i>5</i>Labelled and measured</b>AI changes are compared with similar human changes.</div>
 <div><b><i>6</i>Learnings loop back</b>Incidents and corrections update the judge.</div>
 </div>
@@ -132,14 +132,14 @@ nav.tabs a.on{background:var(--a);color:#fff}
 </ul></details>
 <details class="xp"><summary>What AI code gets wrong, and the check that catches it <em>Show</em></summary><table class="aw"><tbody>
 <tr><td>Invented or look-alike packages and APIs</td><td>Dependency allowlist and license check on every new package</td></tr>
-<tr><td>Happy-path logic: nulls, currency rounding, time zones, retries</td><td>Property-based tests on money logic: thousands of generated invoices, rules that must always hold (never pay twice, never pay above the PO)</td></tr>
+<tr><td>Happy-path logic: nulls, currency rounding, time zones, retries</td><td>Property-based tests on money logic: thousands of generated invoices, rules that must always hold (never pay twice, never pay above the purchase order)</td></tr>
 <tr><td>Plausible but wrong business rules</td><td>Tests written from the spec by a separate agent; mutation testing proves they catch bugs</td></tr>
-<tr><td>Quiet breaks when services are split out of the monolith</td><td>Contract tests between services as code moves from Rails onto Kubernetes (EKS, AKS)</td></tr>
+<tr><td>Quiet breaks when services are split out of the monolith</td><td>Contract tests between services as code moves from Rails onto Kubernetes (Amazon EKS, Azure AKS)</td></tr>
 <tr><td>Security shortcuts: broad error handling, secrets, missing authorization</td><td>Static scans, secrets scanning, negative runtime tests, prompt-injection tests on agent inputs</td></tr>
 <tr><td>Near-duplicate code that drifts apart</td><td>Duplication check and a judge rubric line: “matches the existing pattern”</td></tr>
 <tr><td>Bugs that show up as wrong numbers, not crashes</td><td>Feature flags, small rollouts, automatic rollback on business signals (duplicate attempts, approval and exception rates)</td></tr>
 </tbody></table></details>
-<p class="lfs" style="margin-top:6px"><b>Reviewer time goes where risk is:</b> automation proves every change; people review the money path.</p><p class="lfs" style="margin-top:4px"><b>How we’d know it works:</b> escaped defects and change failure rate flat or down while release frequency rises; review and CI wait times fall; the gap between AI and human code closes.</p>
+<details class="xp"><summary>Where reviewers spend time, and how we’d know it works <em>Show</em></summary><ul><li><b>Reviewer time goes where risk is:</b> automation proves every change; people review the money path.</li><li><b>How we’d know it works:</b> escaped defects and change failure rate flat or down while release frequency rises; review and CI wait times fall; the gap between AI and human code closes.</li></ul></details><p class="lfs" style="display:none"></p>
 <p class="lfs" style="margin-top:8px"><b>What I’d learn first (days 1–30):</b> which guardrails Coupa already runs, and where engineers wait.</p>
 <details class="xp"><summary>Proof behind each check <em>Show</em></summary><ul>
 <li><b>1.</b> Incident-pattern tool built at Audible, rebuilt at DoubleVerify; S&amp;P creator and judge agents with human validation. A judge reviews acceptance criteria, security rules and past incident patterns.</li>
@@ -158,7 +158,7 @@ nav.tabs a.on{background:var(--a);color:#fff}
 <div><b>350+ engineers</b>On governed AI within 13 months</div>
 </div><div class="dxw">
 <div><b>A work queue with context, not bare tickets</b>Developers pick up work ranked by production incidents, customer impact and program-increment (PI) priority. Each item arrives with its journey, acceptance criteria, linked incidents and test data, instead of a Jira ticket to decode. <span>Proof: S&amp;P Global journey-led workflow, where stories, defects and incidents fed one prioritized, agent-assisted developer queue.</span></div>
-<div><b>Test data on demand</b>Test data virtualization gives testers and developers ready, masked data for every scenario, instead of waiting days to find or build it. <span>Proof: at Prudential, built first, testing time −30% in 9 months; also at S&amp;P Global.</span></div>
+<div><b>Test data on demand</b>Test data virtualization gives testers and developers ready, masked data for every scenario, instead of waiting days to find or build it. <span>Proof: at Prudential, testing time −30% in 9 months.</span></div>
 </div></div>
 </div></div></section>
 <section style="border-top:0;padding-top:8px"><div class="w" id="miw">
