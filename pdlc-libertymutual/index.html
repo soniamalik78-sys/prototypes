@@ -82,6 +82,21 @@ th{font-family:"Red Hat Display",system-ui,sans-serif;background:var(--bg2)}
 .box ul{margin:6px 0 0;padding-left:18px}.box li{margin:3px 0}
 .foot{color:var(--mut);font-size:13px;margin:10px 0 30px}
 @media(max-width:1000px){.strip,.stepper,.jmap,.k4{grid-template-columns:1fr 1fr}.g3,.g2,.gate,.ap,.after{grid-template-columns:1fr}.hero{min-height:auto}}
+.mi{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;margin:6px 0 12px}
+.model{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.mp{border-radius:9px;padding:7px 10px;text-align:center;cursor:pointer;transition:box-shadow .2s,transform .2s;position:relative}
+.mp small{display:block;font-size:12.5px;opacity:.92}
+.mp .sn{display:inline-block;margin-top:4px;font-size:11px;font-weight:700;border-radius:9px;padding:0 7px;background:rgba(255,255,255,.22)}
+.mp.on{box-shadow:0 0 0 3px #f2b84b;transform:translateY(-1px)}
+.mcc{background:var(--a);color:#fff}.mee{background:var(--a2);color:#fff}
+.mrow{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:8px;margin:8px 0}
+.mdt{background:var(--bg2);border:2px solid var(--a)}.mqg{background:#fff6e2;border:2px solid #c89b3c}.mln{background:#e9f5ef;border:2px solid var(--g)}
+.mdt .sn,.mqg .sn,.mln .sn{background:#e3e9f3;color:var(--ink)}
+.mqg i{font-style:normal;display:inline-block;background:#c89b3c;color:#fff;border-radius:5px;padding:0 6px;margin:2px 1px;font-size:12px}
+.mfd{margin-top:8px;border:1px dashed var(--a);border-radius:9px;padding:6px;text-align:center;font-size:12.5px;color:var(--mut)}
+.mside{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:14px}
+.mside ul{margin:6px 0 0;padding-left:18px}.mside li{margin:3px 0}
+@media(max-width:1000px){.mi{grid-template-columns:1fr}}
 </style></head><body>
 <div class="w">
 <section class="hero">
@@ -100,6 +115,28 @@ th{font-family:"Red Hat Display",system-ui,sans-serif;background:var(--bg2)}
 
 <section id="walk">
 <div class="eyb">Personal auto claim, first notice of loss to payment <span class="il">ILLUSTRATIVE</span></div>
+<div class="mi">
+<div class="model"><b class="h">Model I: the operating model behind the six steps</b> <small style="color:var(--mut)">Click a part to see its step</small>
+<div class="mp mcc" data-g="0" style="margin-top:8px"><b>Customer Centricity</b><small>Journeys, goals and journey KPIs decide what gets built</small><span class="sn">Steps 1 · 6</span></div>
+<div class="mrow">
+<div class="mp mdt" data-g="1"><b>Delivery Teams</b><small>creator agents draft, judge agents score, engineers approve</small><span class="sn">Steps 2 · 3 · 4</span></div>
+<div class="mp mqg" data-g="4"><b>Quality Gates</b><br><i>Dev</i><i>QA</i><i>UAT</i><i>Prod</i><small>CI/CD quality score, human approval on every production deploy</small><span class="sn">Step 5</span></div>
+<div class="mp mln" data-g="5"><b>Learnings</b><small>approval gaps, incidents, CSAT and NPS feed back</small><span class="sn">Steps 4 · 6</span></div>
+</div>
+<div class="mp mee" data-g="2"><b>Engineering Excellence: the QE enablement kit</b><small>Shared rubrics, scenario templates, gate checks and contract tests every team reuses</small><span class="sn">Used in every step</span></div>
+<div class="mfd">Foundation: skilled people, environments, test data, standards and shared context for agents</div>
+</div>
+<div class="mside"><b class="h">Why this matters for QE enablement</b><ul>
+<li>QE owns the reusable parts: the rubric, the scenario templates and the gate.</li>
+<li>Delivery teams get the same standard, whatever journey they work on.</li>
+<li>One journey proves it; the kit scales it horizontally across teams.</li></ul>
+<table style="margin-top:8px;font-size:13px"><tbody>
+<tr><td><b>Customer Centricity</b></td><td>Map the journey; customer signal</td></tr>
+<tr><td><b>Delivery Teams</b></td><td>Creator drafts, judge scores, engineer approval</td></tr>
+<tr><td><b>Quality Gates</b></td><td>Release gate</td></tr>
+<tr><td><b>Learnings</b></td><td>Approval gaps and KPIs feed the next draft</td></tr></tbody></table>
+<p style="margin:8px 0 0;color:var(--mut);font-size:13px">Model I is the operating model I used at S&amp;P Global; the claim example applying it is <span class="il">ILLUSTRATIVE</span></p></div>
+</div>
 <div class="stepper" id="stepper">
 <button data-s="0" class="on">1 · Map the journey<span>goal, steps, friction</span></button>
 <button data-s="1">2 · Creator drafts<span>MVP, features, scenarios</span></button>
@@ -227,11 +264,14 @@ const J=[["Report the accident","app, web, phone","Re-entering details already o
 const jm=document.getElementById('jmap'),fb=document.getElementById('fbox');
 jm.innerHTML=J.map((j,i)=>`<div class="js" data-i="${i}"><span class="fx">friction</span><b>${i+1} · ${j[0]}</b><small>${j[1]}</small></div>`).join('');
 function fx(i){jm.querySelectorAll('.js').forEach(e=>e.classList.toggle('on',+e.dataset.i===i));fb.innerHTML=`<b>Step ${i+1} friction (hypothesis):</b> ${J[i][2]}`}
-jm.querySelectorAll('.js').forEach(e=>e.onclick=()=>{fx(+e.dataset.i);ev('map/'+e.dataset.i)});fx(2);
+jm.querySelectorAll('.js').forEach(e=>e.onclick=()=>{fx(+e.dataset.i);ev('map/'+e.dataset.i)});fx(2);setTimeout(()=>hl(0),0);
 const RB=[["Traces to a journey step and customer goal",25],["Testable acceptance criteria (clear Given/When/Then)",20],["Covers friction named on the map",15],["Moves a journey KPI",15],["Edge cases, accessibility, privacy of claim and photo data",15],["Sized for one sprint",10]];
 document.getElementById('rub').innerHTML=RB.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}%</td><td><div class="bar"><i style="width:${r[1]*4}%"></i></div></td></tr>`).join('');
+const MAP={0:[0],1:[1],2:[1,2],3:[1,5],4:[4,2],5:[0,5]};
+function hl(i){const on=MAP[i]||[];document.querySelectorAll('.mp').forEach(p=>{const g=+p.dataset.g;p.classList.toggle('on',(g===0&&on.includes(0))||(g===1&&on.includes(1))||(g===4&&on.includes(4))||(g===5&&on.includes(5))||(g===2&&on.includes(2)))})}
+document.querySelectorAll('.mp').forEach(p=>p.onclick=()=>{const g=+p.dataset.g;go(g===2?2:g);ev('model/'+g)});
 let cur=0;const N=6;
-function go(i){cur=Math.max(0,Math.min(N-1,i));document.querySelectorAll('.st').forEach((s,k)=>s.classList.toggle('on',k===cur));document.querySelectorAll('#stepper button').forEach((b,k)=>b.classList.toggle('on',k===cur));ev('step/'+(cur+1))}
+function go(i){cur=Math.max(0,Math.min(N-1,i));document.querySelectorAll('.st').forEach((s,k)=>s.classList.toggle('on',k===cur));document.querySelectorAll('#stepper button').forEach((b,k)=>b.classList.toggle('on',k===cur));hl(cur);ev('step/'+(cur+1))}
 document.querySelectorAll('#stepper button').forEach(b=>b.onclick=()=>go(+b.dataset.s));
 document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
 document.getElementById('go').onclick=e=>{e.preventDefault();document.getElementById('walk').scrollIntoView({behavior:'smooth'});ev('walk')};
