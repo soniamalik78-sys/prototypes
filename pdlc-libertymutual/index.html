@@ -15,7 +15,7 @@ h1{font-weight:800;font-size:clamp(24px,2.9vw,42px);line-height:1.12;margin:8px 
 .prom{font-size:clamp(15px,1.3vw,18px);color:var(--mut);margin:0 0 18px}
 .strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .strip div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px}
-.strip b{display:block;font:800 clamp(22px,2.1vw,32px)/1.05 "Red Hat Display",system-ui,sans-serif;color:var(--a);margin-bottom:6px}
+.strip b{display:block;font:800 clamp(20px,1.85vw,29px)/1.05 "Red Hat Display",system-ui,sans-serif;color:var(--a);margin-bottom:6px}
 .strip span{font-size:14px;color:var(--mut)}
 .src{font-size:13px;color:var(--mut);margin:10px 0 22px}
 .go{display:inline-block;background:var(--a);color:#fff;text-decoration:none;font:700 17px "Red Hat Text",system-ui,sans-serif;padding:13px 24px;border-radius:10px;border:0;cursor:pointer;align-self:flex-start}
@@ -108,19 +108,30 @@ th{font-family:"Red Hat Display",system-ui,sans-serif;background:var(--bg2)}
 .iright{flex:1;display:flex;flex-direction:column;gap:4px}
 .darr{text-align:center;font-weight:800;color:var(--g)}
 .loopb{font-size:12px;color:var(--g);text-align:center;font-weight:700}
+.pgrp{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;margin-bottom:8px}
+.plab{font:800 13px "Red Hat Display",system-ui,sans-serif;color:var(--a);text-transform:uppercase;letter-spacing:.04em;line-height:1.3}
+.strip.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.strip div{padding:11px 14px 10px!important}
+.strip span{font-size:13.5px!important}
+@media(max-width:1000px){.pgrp{grid-template-columns:1fr}.strip.s3{grid-template-columns:1fr}}
 </style></head><body>
 <div class="w">
 <section class="hero">
 <div class="eyb">A QE enablement playbook, shown on one journey · Sonia Malik</div>
 <h1>One claim journey, built customer-first with AI assistance</h1>
 <p class="prom">From accident report to payment, every story traces to a customer goal, drafted by creator agents, scored by judges and approved by engineers.</p>
-<div class="strip">
+<div class="pgrp"><div class="plab">Prudential · insurance</div><div class="strip s3">
+<div><b>$100M</b><span>revenue impact from cross-sell, as quality lead (customers with 2+ products 3% → 5%)</span></div>
+<div><b>1 week → 2–3 days</b><span>UAT feedback across 5 business units</span></div>
+<div><b>−30%</b><span>testing time in 9 months, with test data virtualization</span></div>
+</div></div>
+<div class="pgrp"><div class="plab">S&amp;P Global · regulated fintech</div><div class="strip">
 <div><b>+30%</b><span>features per PI over 3 PIs, across 10 scrum teams</span></div>
 <div><b>−20%</b><span>production defects in 6 months</span></div>
 <div><b>3 days → same day</b><span>regulated sign-off</span></div>
 <div><b>+5 pts</b><span>NPS</span></div>
-</div>
-<div class="cta"><a class="go" href="#walk" id="go">Walk through the journey →</a><p class="src">S&amp;P Global results. The Liberty Mutual walkthrough below is <span class="il">ILLUSTRATIVE</span></p></div>
+</div></div>
+<div class="cta"><a class="go" href="#walk" id="go">Walk through the journey →</a><p class="src">Results from Prudential and S&amp;P Global. The Liberty Mutual walkthrough below is <span class="il">ILLUSTRATIVE</span></p></div>
 </section>
 
 <section id="walk">
@@ -260,12 +271,13 @@ Then exactly one notification links to the timeline</pre>
 
 <div class="after">
 <div class="box"><b class="h">Where this worked</b>
-<details open><summary>S&amp;P Global: journeys instead of one-line tickets</summary><ul class="lines">
+
+<details open><summary>Prudential: insurance customers</summary><ul class="lines"><li>Quality lead for the unified customer dashboard behind cross-sell: customers holding more than one product rose from 3% to 5%, about $100M revenue impact.</li><li>UAT feedback cut from a week to 2–3 days across 5 business units; testing time down 30% in 9 months with test data virtualization.</li></ul></details>
+<details><summary>S&amp;P Global: journeys instead of one-line tickets</summary><ul class="lines">
 <li>Before: 80% of requirements arrived as 1–2 line requests; analysis of 1,450 production incidents showed 60% of bugs were user-experience issues.</li>
 <li>Journeys (goal, intent, KPI, opportunities) were mapped to the 9-step Ratings business process; creator agents drafted MVPs, features and BDD stories; judge agents scored them; engineers approved, and approval gaps fed back.</li>
 <li>Results: features per PI up 30% over 3 PIs across 10 scrum teams; NPS up 5 points; production defects down 20% in 6 months; regulated sign-off from 3 days to the same day.</li>
 <li>Also experimented with Google’s Open Knowledge Format to package shared context for the agents.</li></ul></details>
-<details><summary>Prudential: insurance customers</summary><ul class="lines"><li>Quality lead for the unified customer dashboard behind cross-sell: customers holding more than one product rose from 3% to 5%, about $100M revenue impact.</li><li>UAT feedback cut from a week to 2–3 days across 5 business units.</li></ul></details>
 </div>
 <div class="box"><b class="h">What I’d learn first</b><ul>
 <li>Which claim step has the most friction today, and how it is measured</li>
