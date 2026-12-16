@@ -114,6 +114,18 @@ th{font-family:"Red Hat Display",system-ui,sans-serif;background:var(--bg2)}
 .strip div{padding:11px 14px 10px!important}
 .strip span{font-size:13.5px!important}
 @media(max-width:1000px){.pgrp{grid-template-columns:1fr}.strip.s3{grid-template-columns:1fr}}
+.go2{color:var(--a);font-weight:700;text-decoration:none;border:2px solid var(--a);border-radius:10px;padding:11px 18px;background:#fff}
+.go2:hover{background:#eef3fb}
+.pulse{position:relative;animation:pul 1.8s ease-out infinite}
+@keyframes pul{0%{box-shadow:0 0 0 0 rgba(26,77,143,.55)}70%{box-shadow:0 0 0 14px rgba(26,77,143,0)}100%{box-shadow:0 0 0 0 rgba(26,77,143,0)}}
+.live{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff6b5b;margin-right:8px;vertical-align:1px;animation:blink 1s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+.go.sm{font-size:14px;padding:8px 14px}
+.phead{display:flex;justify-content:space-between;align-items:center;margin:4px 0 0}
+.playing{animation:none!important;background:#0f2f5c!important}
+.st.on{animation:fadein .35s ease}@keyframes fadein{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}
+.pbar{height:4px;background:#d6dfeb;border-radius:3px;margin:4px 0 8px;overflow:hidden;display:none}.pbar i{display:block;height:100%;width:0;background:var(--a);transition:width .2s linear}
+@media(prefers-reduced-motion:reduce){.pulse,.live{animation:none}}
 </style></head><body>
 <div class="w">
 <section class="hero">
@@ -131,7 +143,7 @@ th{font-family:"Red Hat Display",system-ui,sans-serif;background:var(--bg2)}
 <div><b>3 days → same day</b><span>regulated sign-off</span></div>
 <div><b>+5 pts</b><span>NPS</span></div>
 </div></div>
-<div class="cta"><a class="go" href="#walk" id="go">Walk through the journey →</a><p class="src">Results from Prudential and S&amp;P Global. The Liberty Mutual walkthrough below is <span class="il">ILLUSTRATIVE</span></p></div>
+<div class="cta"><button class="go pulse" id="play"><span class="live"></span>▶ Play the journey · see it in action</button><a class="go2" href="#walk" id="go">Walk through it step by step →</a><p class="src">Results from Prudential and S&amp;P Global. The Liberty Mutual walkthrough below is <span class="il">ILLUSTRATIVE</span></p></div>
 </section>
 
 <section id="walk">
@@ -166,6 +178,8 @@ th{font-family:"Red Hat Display",system-ui,sans-serif;background:var(--bg2)}
 <tr><td><b>Learnings</b></td><td>Approval gaps and KPIs feed the next draft</td></tr></tbody></table>
 <p style="margin:8px 0 0;color:var(--mut);font-size:13px">Model I is a proven model from my work at three firms, from technology-advanced companies to regulated fintech; the claim example applying it is <span class="il">ILLUSTRATIVE</span></p></div>
 </div>
+<div class="phead"><span class="eyb">Six steps, one journey</span><button class="go pulse sm" id="play2"><span class="live"></span>▶ Play the journey</button></div>
+<div class="pbar" id="pbar"><i></i></div>
 <div class="stepper" id="stepper">
 <button data-s="0" class="on">1 · Map the journey<span>goal, steps, friction</span></button>
 <button data-s="1">2 · Creator drafts<span>MVP, features, scenarios</span></button>
@@ -305,6 +319,13 @@ function go(i){cur=Math.max(0,Math.min(N-1,i));document.querySelectorAll('.st').
 document.querySelectorAll('#stepper button').forEach(b=>b.onclick=()=>go(+b.dataset.s));
 document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
 document.getElementById('go').onclick=e=>{e.preventDefault();document.getElementById('walk').scrollIntoView({behavior:'smooth'});ev('walk')};
+let ptimer=null,pt=0;const STEP_MS=7000;
+function stopPlay(){clearInterval(ptimer);ptimer=null;document.getElementById('pbar').style.display='none';['play','play2'].forEach(id=>{const b=document.getElementById(id);b.classList.remove('playing');b.innerHTML='<span class="live"></span>'+(id==='play'?'▶ Play the journey · see it in action':'▶ Play the journey')})}
+function play(){if(ptimer){stopPlay();return}ev('play');document.getElementById('walk').scrollIntoView({behavior:'smooth'});go(0);pt=0;const pb=document.getElementById('pbar');pb.style.display='block';
+['play','play2'].forEach(id=>{const b=document.getElementById(id);b.classList.add('playing');b.textContent='❚❚ Pause'});
+ptimer=setInterval(()=>{pt+=100;const tot=STEP_MS*6;pb.firstChild.style.width=(pt/tot*100)+'%';const want=Math.min(5,Math.floor(pt/STEP_MS));if(want!==cur){go(want);if(want===4)document.getElementById('run').click();if(want===4)setTimeout(()=>{const ok=document.getElementById('ok');if(!ok.disabled)ok.click()},4300)}if(pt>=tot)stopPlay()},100)}
+document.getElementById('play').onclick=play;document.getElementById('play2').onclick=play;
+document.querySelectorAll('#stepper button').forEach(b=>b.addEventListener('click',()=>{if(ptimer)stopPlay()}));
 document.getElementById('run').onclick=()=>{ev('gate/run');const li=[...document.querySelectorAll('#chk li')];li.forEach(l=>{l.classList.remove('ok');l.querySelector('i').textContent='○'});const ok=document.getElementById('ok');ok.disabled=true;ok.textContent='Approve production deploy';document.getElementById('qs').textContent='—';
 li.forEach((l,k)=>setTimeout(()=>{l.classList.add('ok');l.querySelector('i').textContent='✓';if(k===li.length-1){document.getElementById('qs').textContent='91';document.getElementById('appr').firstChild.textContent='Gate passed at 91. A named approver reviews the evidence: ';ok.disabled=false}},450*(k+1)))};
 document.getElementById('ok').onclick=function(){this.disabled=true;this.textContent='✓ Approved by the release owner, logged for audit';ev('gate/approve')};
