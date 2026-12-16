@@ -99,6 +99,15 @@ th{font-family:"Red Hat Display",system-ui,sans-serif;background:var(--bg2)}
 @media(max-width:1000px){.mi{grid-template-columns:1fr}}
 .cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:14px}.cta .src{margin:0}
 @media(min-width:1100px){h1,.prom{white-space:nowrap}}
+.ishape{display:grid;grid-template-columns:1.35fr 1fr;gap:10px;margin-top:8px;align-items:stretch}
+.icol{display:flex;flex-direction:column;align-items:center}
+.ibar{width:100%}
+.istem{width:42%;margin:0;border-radius:0;background:#2c63a8!important;color:#fff;border:0!important;padding:16px 8px;flex:1;display:flex;flex-direction:column;justify-content:center}.istem .sn{align-self:center;background:rgba(255,255,255,.22)!important;color:#fff!important}.ibar:first-child{border-radius:9px 9px 4px 4px}.icol .ibar:last-child{border-radius:4px 4px 9px 9px}
+.iflow{display:flex;align-items:center;gap:6px}
+.arr{font:800 26px "Red Hat Display",system-ui,sans-serif;color:#c89b3c}
+.iright{flex:1;display:flex;flex-direction:column;gap:4px}
+.darr{text-align:center;font-weight:800;color:var(--g)}
+.loopb{font-size:12px;color:var(--g);text-align:center;font-weight:700}
 </style></head><body>
 <div class="w">
 <section class="hero">
@@ -118,13 +127,21 @@ th{font-family:"Red Hat Display",system-ui,sans-serif;background:var(--bg2)}
 <div class="eyb">Personal auto claim, first notice of loss to payment <span class="il">ILLUSTRATIVE</span></div>
 <div class="mi">
 <div class="model"><b class="h">Model I: the operating model behind the six steps</b> <small style="color:var(--mut)">Click a part to see its step</small>
-<div class="mp mcc" data-g="0" style="margin-top:8px"><b>Customer Centricity</b><small>Journeys, goals and journey KPIs decide what gets built</small><span class="sn">Steps 1 · 6</span></div>
-<div class="mrow">
-<div class="mp mdt" data-g="1"><b>Delivery Teams</b><small>creator agents draft, judge agents score, engineers approve</small><span class="sn">Steps 2 · 3 · 4</span></div>
-<div class="mp mqg" data-g="4"><b>Quality Gates</b><br><i>Dev</i><i>QA</i><i>UAT</i><i>Prod</i><small>CI/CD quality score, human approval on every production deploy</small><span class="sn">Step 5</span></div>
-<div class="mp mln" data-g="5"><b>Learnings</b><small>approval gaps, incidents, CSAT and NPS feed back</small><span class="sn">Steps 4 · 6</span></div>
+<div class="ishape">
+<div class="icol">
+<div class="mp mcc ibar" data-g="0"><b>Customer Centricity</b><small>Journeys, goals and journey KPIs decide what gets built</small><span class="sn">Steps 1 · 6</span></div>
+<div class="mp mdt istem" data-g="1"><b>Delivery Teams</b><small>creator agents draft<br>judge agents score<br>engineers approve</small><span class="sn">Steps 2 · 3 · 4</span></div>
+<div class="mp mee ibar" data-g="2"><b>Engineering Excellence</b><small>The QE enablement kit: rubrics, scenario templates, gate checks, contract tests</small><span class="sn">Used in every step</span></div>
 </div>
-<div class="mp mee" data-g="2"><b>Engineering Excellence: the QE enablement kit</b><small>Shared rubrics, scenario templates, gate checks and contract tests every team reuses</small><span class="sn">Used in every step</span></div>
+<div class="iflow">
+<div class="arr">→</div>
+<div class="iright">
+<div class="mp mqg" data-g="4"><b>Quality Gates</b><div><i>Dev</i><i>QA</i><i>UAT</i><i>Prod</i></div><small>CI/CD quality score; human approval on every production deploy</small><span class="sn">Step 5</span></div>
+<div class="darr">↓</div>
+<div class="mp mln" data-g="5"><b>Learnings</b><small>approval gaps, incidents, CSAT, NPS</small><span class="sn">Steps 4 · 6</span></div>
+<div class="loopb">↺ feed back to the top and bottom of the I</div>
+</div></div>
+</div>
 <div class="mfd">Foundation: skilled people, environments, test data, standards and shared context for agents</div>
 </div>
 <div class="mside"><b class="h">Why this matters for QE enablement</b><ul>
