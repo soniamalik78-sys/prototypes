@@ -1,0 +1,297 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Salesforce XD Creates Agentic Experiences on One Operating System · ATELIER · Sonia Malik</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script data-goatcounter="https://soniamalik78.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+:root{--bg:#f6f3ee;--card:#fff;--ink:#1b2430;--mut:#5d6672;--line:#e2ddd4;--a:#0a5fd1;--a2:#062f6b;--soft:#eaf1fc;--g:#1f7a55;--gs:#e7f4ee;--r:#b0472f;--rs:#fbece8;--gold:#b3862d;--golds:#fbf3e2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.w{max-width:1320px;margin:0 auto;padding:0 24px}
+.serif{font-family:Fraunces,Georgia,serif}
+header{padding:18px 0 4px}
+.eyb{font-size:12.5px;letter-spacing:.02em;color:var(--mut);margin:0}
+.eyb b{color:var(--a);font-weight:600}
+h1{font:700 clamp(24px,2.5vw,34px)/1.12 Fraunces,Georgia,serif;margin:6px 0 4px;letter-spacing:-.01em}
+.sub{color:var(--mut);margin:0;font-size:15px;max-width:980px}
+nav.tabs{display:flex;gap:4px;margin:14px 0 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+nav.tabs button{font:500 14px Inter,sans-serif;border:0;background:none;padding:9px 14px;cursor:pointer;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px}
+nav.tabs button.on{color:var(--ink);border-bottom-color:var(--a)}
+.pane{display:none}.pane.on{display:block;animation:f .25s ease}
+@keyframes f{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+/* hero */
+.hero{display:grid;grid-template-columns:1.75fr 1fr;gap:16px}
+.mission{padding:14px 16px}
+.mhd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.mhd h2{font:700 19px/1.25 Fraunces,Georgia,serif;margin:0}
+.mhd small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.ill{font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--gold);background:var(--golds);border-radius:20px;padding:3px 9px;white-space:nowrap}
+.play{font:600 14px Inter,sans-serif;background:var(--a);color:#fff;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 0 0 0 rgba(10,95,209,.45);animation:pulse 2.2s infinite}
+.play .dot{width:8px;height:8px;border-radius:50%;background:#7fffc4;animation:blink 1.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(10,95,209,0)}100%{box-shadow:0 0 0 0 rgba(10,95,209,0)}}
+@keyframes blink{50%{opacity:.25}}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0 8px;position:relative}
+.st{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 9px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:all .2s}
+.st i{font-style:normal;font-size:11px;color:var(--mut);display:block}
+.st b{font:600 14px Inter,sans-serif;display:block}
+.st.on{border-color:var(--a);background:var(--soft);box-shadow:0 2px 10px rgba(10,95,209,.12)}
+.prog{height:3px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:10px}.prog div{height:100%;width:20%;background:var(--a);transition:width .4s}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ba>div{border-radius:10px;padding:10px 12px;font-size:14px}
+.ba .b{background:var(--rs)}.ba .a{background:var(--gs)}
+.ba h4{margin:0 0 4px;font:600 12px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.ba .b h4{color:var(--r)}.ba .a h4{color:var(--g)}
+.who{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.who span{font-size:12px;border-radius:999px;padding:3px 9px;background:var(--bg);border:1px solid var(--line)}
+.who span.ag{background:var(--soft);border-color:#c7d9f5;color:var(--a2)}
+.who span.hu{background:#fff}
+.cap{margin-top:8px;font-size:13px;color:var(--mut)}.cap b{color:var(--ink);font-weight:600}
+.cap a{color:var(--a);cursor:pointer}
+.art{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.art div{border:1px dashed #c9d6e8;border-radius:10px;padding:8px 10px}.art h5{margin:0 0 2px;font:600 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}.art p{margin:0;font-size:13.5px}
+.ishape{position:relative}.gates:before{content:"Delivery →";display:block;font-size:11px;color:var(--mut);margin-bottom:2px}
+/* side */
+.side{display:flex;flex-direction:column;gap:10px}
+.proof{padding:12px 14px}
+.proof h3{margin:0 0 6px;font:600 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.pm{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pm div{background:var(--bg);border-radius:10px;padding:8px 10px;font-size:12.5px;color:var(--mut);line-height:1.35}
+.pm b{display:block;font:700 21px Fraunces,Georgia,serif;color:var(--a2)}
+.pf{font-size:11.5px;color:var(--mut);margin:6px 0 0}
+.quote{padding:12px 14px;background:var(--a2);color:#fff;border:0}
+.quote p{margin:0;font:500 16px/1.4 Fraunces,Georgia,serif}
+.quote small{display:block;margin-top:6px;opacity:.8;font-size:12px}
+.port{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.port span{font-size:12px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+/* model I */
+.mrow{display:grid;grid-template-columns:1.45fr 1fr;gap:16px;margin-top:16px}
+.model{padding:14px 16px}
+.model>h3,.secth{font:700 18px Fraunces,Georgia,serif;margin:0 0 10px}
+.ishape{display:grid;grid-template-columns:1fr 210px;gap:12px;align-items:stretch}
+.I{display:flex;flex-direction:column;align-items:center}
+.bar{width:100%;border-radius:10px;padding:9px 12px;text-align:center;color:#fff;transition:all .25s}
+.bar b{font:600 14.5px Inter,sans-serif;display:block}.bar small{font-size:12px;opacity:.9}
+.top{background:var(--a)}.bot{background:var(--a2)}
+.stem{width:58%;background:var(--soft);border-left:3px solid var(--a);border-right:3px solid var(--a);padding:12px 10px;text-align:center;font-size:13px;transition:all .25s}
+.stem b{display:block;font-weight:600;font-size:14px}
+.hl{outline:3px solid var(--gold);outline-offset:2px;box-shadow:0 0 0 6px rgba(179,134,45,.15)}
+.rt{display:flex;flex-direction:column;gap:8px}
+.gates{background:var(--golds);border:1.5px solid var(--gold);border-radius:10px;padding:9px;font-size:12.5px;text-align:center;transition:all .25s}
+.gates b{display:block;font-size:13.5px;font-weight:600;color:#7a5a14}
+.gates i{font-style:normal;display:inline-block;background:var(--gold);color:#fff;border-radius:5px;padding:1px 6px;margin:2px 1px;font-size:11.5px}
+.lrn{background:var(--gs);border:1.5px solid var(--g);border-radius:10px;padding:9px;font-size:12.5px;text-align:center;transition:all .25s}
+.lrn b{display:block;font-size:13.5px;font-weight:600;color:var(--g)}
+.arw{text-align:center;color:var(--mut);font-size:13px;line-height:1}
+.fnd{margin-top:10px;border:1px dashed #b9c6d8;border-radius:10px;padding:7px 10px;text-align:center;font-size:12.5px;color:var(--mut);transition:all .25s}
+.fnd b{color:var(--ink);font-weight:600}
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.qs div{font:500 14px Fraunces,Georgia,serif;background:var(--bg);border-radius:8px;padding:7px 10px;text-align:center}
+.why{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.why h3{font:700 18px Fraunces,Georgia,serif;margin:0}
+.why ul{margin:0;padding-left:18px;font-size:14px}.why li{margin:3px 0}
+.why .cta{display:block;text-decoration:none;background:var(--a);color:#fff;border-radius:12px;padding:12px 14px}
+.why .cta b{display:block;font:700 17px Fraunces,Georgia,serif}.why .cta span{font-size:13px;opacity:.9}
+.why .cta.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.honest{font-size:13px;color:var(--mut);border-left:3px solid var(--gold);padding:2px 0 2px 10px}
+/* tab 2 */
+.caps{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.capc{padding:14px 16px}
+.capc .n{font:700 13px Inter,sans-serif;color:var(--a);letter-spacing:.04em}
+.capc h3{font:700 18px Fraunces,Georgia,serif;margin:2px 0 6px}
+.capc .mi{font-size:12px;display:inline-block;background:var(--soft);color:var(--a2);border-radius:6px;padding:2px 8px;margin-bottom:6px}
+.capc ul{margin:0;padding-left:18px;font-size:14px}.capc li{margin:2px 0}
+.capc .pr{margin-top:8px;font-size:13px;background:var(--bg);border-radius:8px;padding:7px 10px}
+.capc .pr b{color:var(--g);font-weight:600}
+.retire{margin-top:14px;padding:14px 16px}
+.rg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
+.rg div{background:var(--bg);border-radius:10px;padding:9px 10px;font-size:13px}
+.rg b{display:block;font-weight:600;font-size:13.5px;margin-bottom:2px}
+/* tab 3 */
+.sc{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.sc div{padding:12px;font-size:12.5px;color:var(--mut);line-height:1.35}
+.sc b{display:block;font:700 24px Fraunces,Georgia,serif;color:var(--ink)}
+.sc em{font-style:normal;display:block;font-size:12px;font-weight:600;margin-top:4px}
+.up{color:var(--g)}.dn{color:var(--r)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);background:var(--bg)}
+.pill{display:inline-block;font-size:11.5px;border-radius:999px;padding:1px 8px;font-weight:600}
+.p-g{background:var(--gs);color:var(--g)}.p-y{background:var(--golds);color:#7a5a14}.p-r{background:var(--rs);color:var(--r)}
+.tw{overflow-x:auto;padding:4px 4px 2px}
+.rn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.rn div{padding:12px 14px;font-size:14px}.rn h4{margin:0 0 4px;font:700 16px Fraunces,Georgia,serif}
+/* tab 4 */
+.prf{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.prf div{padding:12px 14px;font-size:13.5px}
+.prf b{display:block;font:700 17px Fraunces,Georgia,serif;color:var(--a2);margin-bottom:2px}
+.d90{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.d90 div{padding:12px 14px;border-top:4px solid var(--a);font-size:14px}
+.d90 h4{margin:0 0 4px;font:700 16px Fraunces,Georgia,serif}
+.d90 ul{margin:0;padding-left:18px}
+.learn1{margin-top:14px;padding:12px 16px;font-size:14px}
+.foot{color:var(--mut);font-size:12.5px;margin:22px 0 28px;border-top:1px solid var(--line);padding-top:12px}
+a{color:var(--a)}
+@media(max-width:1020px){.hero,.mrow,.caps,.rn,.ba{grid-template-columns:1fr}.steps{grid-template-columns:repeat(5,minmax(110px,1fr));overflow-x:auto}.sc,.rg,.prf,.d90{grid-template-columns:1fr 1fr}.ishape{grid-template-columns:1fr}}
+</style></head><body>
+<div class="w">
+<header>
+<p class="eyb"><b>ATELIER</b> · Model I, by Sonia Malik · A work sample for the SVP, Experience Operations &amp; AI Transformation role · Illustrative, not Salesforce data</p>
+<h1>How Salesforce XD Creates Agentic Experiences on One Operating System</h1>
+<p class="sub">Scaling experience is not a process problem. It is a system of judgment, talent, tools and decision rights. Here is that system, run on one real kind of mission.</p>
+</header>
+<nav class="tabs"><button data-t="journey" class="on">1 · One Mission + Model I</button><button data-t="os">2 · The Operating System</button><button data-t="score">3 · Scorecard</button><button data-t="proof">4 · Proof + First 90 Days</button></nav>
+
+<!-- TAB 1 -->
+<section class="pane on" id="p-journey">
+<div class="hero">
+<div class="card mission">
+<div class="mhd"><div><h2>Mission: a service rep and an AI agent resolve a customer's case together</h2><small>From intent to a shipped human-and-agent experience, step by step</small></div>
+<div style="display:flex;gap:8px;align-items:center"><span class="ill">ILLUSTRATIVE</span><button class="play" id="play"><span class="dot"></span>▶ Play the mission · see it in action</button></div></div>
+<div class="steps" id="steps"></div>
+<div class="prog"><div id="bar"></div></div>
+<div class="ba"><div class="b"><h4>Before</h4><div id="bf"></div></div><div class="a"><h4>After, on one operating system</h4><div id="af"></div></div></div>
+<div class="who" id="who"></div>
+<p class="cap" id="cap"></p>
+<div class="art"><div><h5>Artifact produced</h5><p id="art"></p></div><div><h5>Who decides</h5><p id="dec"></p></div><div><h5>Gate check</h5><p id="gck"></p></div></div>
+</div>
+<div class="side">
+<div class="card proof"><h3>What this system did before</h3>
+<div class="pm"><div><b>350+</b>engineers onto an AI-native creation system in 13 months</div><div><b>+30%</b>features per program increment, 10 scrum teams</div><div><b>+5 pts</b>NPS after journeys replaced one-line requests</div><div><b>3 days → same day</b>regulated sign-off, on evidence</div></div>
+<p class="pf">Sonia's results at S&amp;P Global (factual). The mission on the left is illustrative.</p></div>
+<div class="card quote"><p>"Designers keep the judgment. The operating system removes the friction around it."</p><small>The idea behind ATELIER</small></div>
+<div class="card proof"><h3>One system, every cloud</h3><div class="port"><span>Sales</span><span>Service</span><span>Marketing</span><span>Commerce</span><span>Agentforce</span><span>Data Cloud</span><span>Slack</span><span>Tableau</span><span>MuleSoft</span><span>Industries</span></div><p class="pf">The same mission flow, gates and scorecard work in every product area; only the journeys change.</p></div>
+</div>
+</div>
+
+<div class="mrow">
+<div class="card model"><h3>My Proposed Solution: Model I as the operating system for Salesforce XD</h3>
+<div class="ishape">
+<div class="I">
+<div class="bar top" id="m-top"><b>Customer Centricity · Build the right experience</b><small>Journeys, intent and evidence before commitments harden</small></div>
+<div class="stem" id="m-stem"><b>Experience, Product, Engineering + AI agents</b>Creator agents draft flows, prototypes and content; judge agents critique against experience, accessibility and trust rubrics; designers and product leaders decide</div>
+<div class="bar bot" id="m-bot"><b>Design Infrastructure · Build it right, make tomorrow faster</b><small>Design system as code, machine-legible context, evaluation harness, reusable patterns</small></div>
+</div>
+<div class="rt">
+<div class="gates" id="m-gate"><b>Experience Gates</b>A gate at every stage<br><i>Intent</i><i>Prototype</i><i>Critique</i><i>Readiness</i><i>GA</i><br>One experience-quality score, visible to leadership</div>
+<div class="arw">↓</div>
+<div class="lrn" id="m-learn"><b>Learnings</b>CSAT, adoption, resolution time and agent hand-offs feed back to the top and bottom of the I ↺</div>
+</div>
+</div>
+<div class="fnd" id="m-fnd"><b>Foundation: talent, roles and rituals.</b> Role architecture · succession · skills framework · decision rights · rituals worth keeping</div>
+<div class="qs"><div>Did we build the right experience?</div><div>Did we build it the right way?</div></div>
+</div>
+<div class="card why">
+<h3>Why it fits XD</h3>
+<ul>
+<li>The role's four capabilities map onto one model, not four programs. <a data-go="os" href="#os">See the operating system →</a></li>
+<li>Quality, accessibility and trust become <b>conditions of the work</b>, checked at every gate, not reviewed at the end.</li>
+<li>One scorecard for the Chief Experience Officer, with detail VPs and Directors can act on. <a data-go="score" href="#score">See the scorecard →</a></li>
+</ul>
+<a class="cta" data-go="os" href="#os"><b>See the four capabilities →</b><span>Central Operations · Product Creation Ops · Talent · AI + Design Infrastructure</span></a>
+<a class="cta alt" data-go="proof" href="#proof"><b>Proof + first 90 days →</b><span>What I have done, and how I'd start</span></a>
+<p class="honest">I am an operating and transformation leader, not a designer. My work is building the conditions in which great design work happens consistently.</p>
+</div>
+</div>
+</section>
+
+<!-- TAB 2 -->
+<section class="pane" id="p-os">
+<div class="caps">
+<div class="card capc"><span class="n">CAPABILITY 1</span><h3>Central Operations</h3><span class="mi">Model I: Learnings + Foundation</span>
+<ul><li>One operating cadence: quarterly priorities, monthly portfolio review, weekly decision log</li><li>Capacity and workforce visibility across XD, agencies and vendors</li><li>Decisions tracked to follow-through, not just to meeting notes</li></ul>
+<div class="pr"><b>Proof:</b> ran a 350+ person organization with a $70M+ budget; ROI scorecards to the CFO; 200+ contractors across five countries and a global capability center in India.</div></div>
+<div class="card capc"><span class="n">CAPABILITY 2</span><h3>Product Creation Operations</h3><span class="mi">Model I: Customer Centricity + Experience Gates</span>
+<ul><li>Missions start from journeys, intent and evidence, not one-line requests</li><li>Clear decision flow: who decides, on what evidence, by when</li><li>Readiness gates that make complex work decidable and shippable</li></ul>
+<div class="pr"><b>Proof:</b> 80% of requirements had been one- or two-line requests and 60% of production bugs were experience issues; journeys first lifted features per program increment 30% and NPS 5 points.</div></div>
+<div class="card capc"><span class="n">CAPABILITY 3</span><h3>Organization, Talent + Capability</h3><span class="mi">Model I: Foundation</span>
+<ul><li>Future-state role and skill architecture for AI-native creation</li><li>Succession for critical roles; talent made visible and mobile</li><li>Skills framework: self-assessment, 360 feedback and a hands-on challenge</li></ul>
+<div class="pr"><b>Proof:</b> 17 promotions including 2 to Director, 4 leaders groomed for Senior Director; engagement survey up from 85% to 95% in 3 quarters; the same skills framework used at Prudential, Audible and S&amp;P Global.</div></div>
+<div class="card capc"><span class="n">CAPABILITY 4</span><h3>AI Transformation + Design Infrastructure</h3><span class="mi">Model I: Delivery stem + Design Infrastructure</span>
+<ul><li>AI-native creation environment: creator and judge agents, skills, automation</li><li>Machine-legible context: journeys, patterns and decisions agents can read</li><li>Evaluation: judge-to-human agreement tracked before agents earn trust</li></ul>
+<div class="pr"><b>Proof:</b> creator, judge, testing and code-review agents built hands-on; judge-to-human agreement tracked; agent context treated as infrastructure; 8–10 duplicate tools retired into shared frameworks.</div></div>
+</div>
+<div class="card retire"><h3 class="secth">What the system retires, simplifies or redesigns <span class="ill" style="font-family:Inter">ILLUSTRATIVE</span></h3>
+<div class="rg"><div><b>Eliminate</b>Status meetings that repeat the decision log</div><div><b>Simplify</b>Review layers that check the same thing twice</div><div><b>Automate</b>First-pass accessibility and content checks</div><div><b>Augment</b>Critique with judge agents scored against XD rubrics</div><div><b>Redesign</b>Hand-offs between design, product and engineering</div></div>
+<p class="pf">Real choices would come from a baseline with XD leaders in the first 60 days.</p></div>
+</section>
+
+<!-- TAB 3 -->
+<section class="pane" id="p-score">
+<h3 class="secth">Chief Experience Officer scorecard <span class="ill" style="font-family:Inter">ILLUSTRATIVE TARGETS</span></h3>
+<div class="sc">
+<div class="card"><b>−30%</b>Decision lead time, intent to commitment<em class="up">Target, year 1</em></div>
+<div class="card"><b>85+</b>Experience-quality score at GA, out of 100<em class="up">Target, year 1</em></div>
+<div class="card"><b>100%</b>Missions passing accessibility at first critique<em class="up">Target, year 1</em></div>
+<div class="card"><b>−25%</b>Rework after commitment<em class="up">Target, year 1</em></div>
+<div class="card"><b>80%</b>Critical roles with a ready successor<em class="up">Target, year 1</em></div>
+</div>
+<h3 class="secth" style="margin-top:16px">Operational detail for VPs and Directors</h3>
+<div class="card tw"><table>
+<tr><th>Product area</th><th>Missions in flight</th><th>Decision lead time</th><th>Experience score</th><th>Accessibility at first critique</th><th>Agent adoption in creation</th><th>Next action</th></tr>
+<tr><td>Service + Agentforce</td><td>6</td><td>9 days</td><td><span class="pill p-g">88</span></td><td><span class="pill p-g">100%</span></td><td>72%</td><td>Scale hand-off pattern to Sales</td></tr>
+<tr><td>Sales</td><td>5</td><td>14 days</td><td><span class="pill p-y">79</span></td><td><span class="pill p-y">80%</span></td><td>55%</td><td>Add journey evidence before commit</td></tr>
+<tr><td>Marketing + Commerce</td><td>4</td><td>12 days</td><td><span class="pill p-g">84</span></td><td><span class="pill p-g">100%</span></td><td>61%</td><td>Retire duplicate prototyping tool</td></tr>
+<tr><td>Slack</td><td>3</td><td>18 days</td><td><span class="pill p-r">71</span></td><td><span class="pill p-y">67%</span></td><td>40%</td><td>Pilot judge-agent critique</td></tr>
+<tr><td>Data Cloud + Tableau</td><td>3</td><td>11 days</td><td><span class="pill p-g">86</span></td><td><span class="pill p-g">100%</span></td><td>58%</td><td>Share context library across teams</td></tr>
+</table></div>
+<div class="rn">
+<div class="card"><h4>Signals I would act on</h4>Experience score falling at GA · rework after commitment rising · accessibility found late · judge agents disagreeing with designers on sampled critiques</div>
+<div class="card"><h4>Noise I would not chase</h4>Number of prototypes made · hours logged in tools · agent usage without a measured benefit · status reports that restate the decision log</div>
+</div>
+<p class="pf">All numbers on this tab are illustrative, not Salesforce data. Baselines would be set with XD leaders.</p>
+</section>
+
+<!-- TAB 4 -->
+<section class="pane" id="p-proof">
+<h3 class="secth">Proof from my work (factual)</h3>
+<div class="prf">
+<div class="card"><b>AI-native creation at scale</b>350+ engineers onto a governed, AI-native delivery system at S&amp;P Global in 13 months, with 80% adoption of AI coding assistants; platform stood up in 6 months, designed to serve ~1,200 engineers.</div>
+<div class="card"><b>Evidence before commitments</b>Customer journeys replaced one-line requests: features per program increment +30%, NPS +5 points; regulated sign-off from 3 days to the same day.</div>
+<div class="card"><b>Trust by design</b>AI decision-support product: analysts' time to a recommended rating down 30% in UAT, with human decision rights and explainable, sourced rationale.</div>
+<div class="card"><b>Quality and accessibility in the work</b>At Audible, the non-functional center of excellence (performance, security, accessibility) behind $50M+ revenue; accessibility to current WCAG standards.</div>
+<div class="card"><b>Real users, faster</b>At Prudential, UAT feedback from a week to 2–3 days across 5 business units through in-person working sessions with real users.</div>
+<div class="card"><b>Talent and new ways of working</b>17 promotions including 2 to Director; hands-on workshops moved Prudential business units from the old way of working to a new operating model.</div>
+</div>
+<div class="d90">
+<div class="card"><h4>Days 1–30 · Listen and baseline</h4><ul><li>1:1s with XD leaders and partners in Product and Engineering</li><li>Baseline decision lead time, rework and experience quality</li><li>Map tools, rituals and roles to keep or retire</li></ul></div>
+<div class="card"><h4>Days 31–60 · One mission, end to end</h4><ul><li>Run one consequential mission on the Model I flow</li><li>Stand up the scorecard where leaders already work</li><li>Pilot judge-agent critique with one design team</li></ul></div>
+<div class="card"><h4>Days 61–90 · Scale what worked</h4><ul><li>Readout: what changed, what to scale, what to drop</li><li>Role and skill architecture draft for AI-native creation</li><li>12-month plan with sponsors and adoption paths</li></ul></div>
+</div>
+<div class="card learn1"><b>What I'd learn first:</b> how XD decides today and who holds which decision rights; which tools and agents teams already trust; where great design work gets slowed down; and what Rachel's leadership team sees as the most important missions for the next year.</div>
+</section>
+
+<p class="foot">ATELIER is a work sample by Sonia Malik for the SVP, Experience Operations &amp; AI Transformation role. The mission, scorecard and operational numbers are illustrative, not Salesforce data. Proof points about Sonia's past work are factual. · NJ / NYC · <a href="mailto:sonia.malik78@gmail.com?subject=ATELIER%20walkthrough">sonia.malik78@gmail.com</a> · <a href="https://www.linkedin.com/in/sonia-malik-b059705">LinkedIn</a></p>
+</div>
+<script>
+const S=[
+{n:'Intent',t:'Name the job to be done',b:'A one-line request: "Add an AI summary to the case page." No customer evidence, no success measure.',a:'A journey with the rep\'s goal, the customer\'s intent and one KPI (time to resolution). Evidence from research and cases is attached before anyone commits.',w:[['hu','Experience lead'],['hu','Product manager'],['ag','Research synthesis agent']],m:'m-top',c:'Customer Centricity · <a data-go="os">Product Creation Operations</a>'},
+{n:'Explore',t:'Make it real, fast',b:'Static mockups pass through three review layers over two weeks; engineering sees it late.',a:'Creator agents draft flows, content and a production-real prototype from the design system and shared context. Designers pick, refine and own the direction in days.',w:[['hu','Product designer'],['ag','Creator agent'],['ag','Content agent']],m:'m-stem',c:'Delivery stem + <a data-go="os">AI + Design Infrastructure</a>'},
+{n:'Critique',t:'Judge against the bar',b:'Accessibility and trust issues are found after build, in a late audit.',a:'Judge agents score the prototype against XD rubrics: experience intent, accessibility, trust and hand-off clarity between agent and rep. Designers review every score; disagreements train the judge.',w:[['hu','Design lead'],['ag','Judge agent'],['ag','Accessibility checker']],m:'m-gate',c:'Experience Gates · quality, accessibility and trust as conditions of the work'},
+{n:'Decide',t:'Commit on evidence',b:'Decisions drift across meetings; dependencies surface at launch.',a:'One readiness view: evidence, experience score, dependencies and a named decision-maker. Commit, change or stop, logged with the reason.',w:[['hu','Decision owner'],['hu','Engineering lead'],['hu','Design program manager']],m:'m-gate',c:'Experience Gates · <a data-go="os">Product Creation Operations</a>'},
+{n:'Ship + Learn',t:'Prove it landed',b:'Shipped on time is the only measure; customer impact is unknown.',a:'Resolution time, CSAT and agent-to-rep hand-off quality are tracked after GA. What worked becomes a reusable pattern for Sales, Slack and every other cloud.',w:[['hu','Experience lead'],['ag','Signal agent'],['hu','XD leadership']],m:'m-learn',c:'Learnings → back to the top and bottom of the I · <a data-go="score">Scorecard</a>'}
+];
+const ART=[["Journey card: goal, intent, KPI, evidence", "Experience lead and PM, together", "Intent gate: is the evidence enough to explore?"], ["Production-real prototype on the design system", "Product designer owns the direction", "Prototype gate: does it run on real patterns and data?"], ["Scored critique: intent, accessibility, trust, hand-off", "Design lead; judge scores are advice, not verdicts", "Critique gate: accessibility passes to current WCAG standards"], ["Readiness view and decision log entry", "Named decision owner: commit, change or stop", "Readiness gate: dependencies, score and sponsor in place"], ["Post-GA signal report and a reusable pattern", "XD leadership decides what to scale", "GA gate: experience score and CSAT against the KPI"]];
+const st=document.getElementById('steps');let cur=0,t=null;
+st.innerHTML=S.map((s,i)=>`<button class="st" data-i="${i}"><i>Step ${i+1}</i><b>${s.n}</b></button>`).join('');
+const MI=['m-top','m-stem','m-bot','m-gate','m-learn','m-fnd'];
+function show(i){cur=i;const s=S[i];st.querySelectorAll('.st').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+document.getElementById('bar').style.width=((i+1)*20)+'%';
+document.getElementById('bf').textContent=s.b;document.getElementById('af').textContent=s.a;
+document.getElementById('who').innerHTML=s.w.map(x=>`<span class="${x[0]}">${x[0]==='ag'?'◆ ':''}${x[1]}</span>`).join('');
+document.getElementById('art').textContent=ART[i][0];document.getElementById('dec').textContent=ART[i][1];document.getElementById('gck').textContent=ART[i][2];
+document.getElementById('cap').innerHTML='<b>'+s.t+'.</b> Model I: '+s.c;
+MI.forEach(id=>document.getElementById(id).classList.toggle('hl',id===s.m||(i===1&&id==='m-bot')));
+document.querySelectorAll('#cap [data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();tab(a.dataset.go);ev('tab/'+a.dataset.go);scrollTo(0,0)})}
+st.querySelectorAll('.st').forEach(b=>b.onclick=()=>{stop();show(+b.dataset.i);ev('step/'+b.dataset.i)});
+const pb=document.getElementById('play');
+function stop(){clearInterval(t);t=null;pb.innerHTML='<span class="dot"></span>▶ Play the mission · see it in action'}
+pb.onclick=()=>{if(t){stop();return}ev('play');show(0);pb.innerHTML='❚❚ Pause';t=setInterval(()=>{if(cur<S.length-1)show(cur+1);else stop()},6000)};
+show(0);
+const s=new URLSearchParams(location.search).get('src'),base=location.pathname.replace(/\/$/,'');
+function ev(n){if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:base+'/'+n+(s?'?src='+s:''),title:n,event:true})}
+function tab(n){document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===n));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+n));history.replaceState(null,'',location.search+'#'+n)}
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{tab(b.dataset.t);ev('tab/'+b.dataset.t);scrollTo(0,0)});
+document.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();tab(a.dataset.go);ev('tab/'+a.dataset.go);scrollTo(0,0)});
+const h=location.hash.replace('#','');if(['journey','os','score','proof'].includes(h))tab(h);
+</script></body></html>
