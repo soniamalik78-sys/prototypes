@@ -159,6 +159,7 @@ a{color:var(--a)}
 .recon div{background:var(--bg);border-radius:8px;padding:6px 8px;font-size:12.5px;text-align:center}.recon b{display:block;font:700 16px Fraunces,Georgia,serif;color:var(--a2)}
 .recon .bad b{color:var(--r)}
 .peak{font-size:12px;color:var(--mut);margin-top:4px}
+.mproof{display:none;margin:8px 0 0;font-size:12.5px;background:var(--gs);border-radius:8px;padding:6px 10px}@media(max-width:700px){.mproof{display:block}}
 .exc{margin-top:8px;font-size:12.5px;background:var(--golds);border:1px solid var(--gold);border-radius:8px;padding:6px 10px;display:none}.exc.on{display:block}
 .chk div.miss{background:var(--rs);border-color:#e6b3a6}
 .btn2.done{background:var(--a2);color:#fff;border-color:var(--a2);opacity:1}
@@ -170,6 +171,7 @@ a{color:var(--a)}
 <h1>How Grant Street Group Ships Software Taxpayers Can Trust on Every Due Date</h1>
 <p class="sub">When a county's property tax deadline arrives, there is no second chance. Here is one quality operating system that turns client obligations into standards, gates, monitoring and learning, shown on one illustrative release. <b>Model I</b> is how I think about quality; below is how I would apply it here. Phased release, synthetic monitoring, reconciliation and blameless reviews are my proposal, not past results.</p>
 <p class="band"><span>Year one, illustrative targets</span> Serious defects reaching clients −50% · Every due-date reconciliation break resolved the same day · Rollback in under 15 minutes · Change failure rate below 10%</p>
+<p class="mproof">Delivered: sign-off 3 days → same day · regression 9 → 4 days, then daily · production defects −20% · Audible Sev2s −30%</p>
 </header>
 <nav class="tabs" role="tablist" aria-label="Sections"><button role="tab" aria-selected="true" data-t="journey" id="tab-journey" aria-controls="p-journey" class="on">1 · One Release<span class="tl"> + Model I</span></button><button role="tab" aria-selected="false" data-t="os" id="tab-os" aria-controls="p-os">2 · <span class="tl">The </span>Operating System</button><button role="tab" aria-selected="false" data-t="score" id="tab-score" aria-controls="p-score">3 · Scorecard</button><button role="tab" aria-selected="false" data-t="proof" id="tab-proof" aria-controls="p-proof">4 · Proof<span class="tl"> + First 90 Days</span></button></nav>
 
@@ -221,7 +223,6 @@ a{color:var(--a)}
 </ul>
 <a class="cta" data-go="os" href="#os"><b>See prevent, detect, recover →</b><span>Standards · AI UAT and regression · monitoring · learning</span></a>
 <a class="cta alt" data-go="proof" href="#proof"><b>Proof + first 90 days →</b><span>What I have done, and how I'd start</span></a>
-<p class="honest">Delivery teams keep owning quality in what they build; this system gives them the standards, evidence and tooling to do it consistently.</p>
 </div>
 </div>
 </section>
@@ -279,7 +280,7 @@ a{color:var(--a)}
 <div class="card"><b>AI testing with evidence</b>At S&amp;P Global, an AI decision-support product tested with benchmark validation, A/B tests, drift and bias monitoring and adversarial testing.</div>
 <div class="card"><b>Shared accountability</b>At S&amp;P Global, Dev:QE ratio from 2.5:1 to 4:1, with QE leaders embedded in delivery teams and a central platform team owning shared tooling.</div>
 <div class="card"><b>Built and scaled teams</b>Scaled Audible's function from 4 to 41 engineers; built quality organizations at Prudential (40+), TheMarkets.com and SanPulse.</div>
-<div class="card"><b>Data integrity</b>At S&amp;P Global, a QE lead on my team owned end-to-end data quality testing from data ingestion to the published rating, with daily testing.</div>
+<div class="card"><b>Data integrity</b>At S&amp;P Global, a QE lead on my team owned end-to-end data quality testing from ingestion to the published rating, run daily.</div>
 <div class="card"><b>Audit evidence</b>Control evidence for SEC examinations at S&amp;P Global; SOX findings closed with auditors at DoubleVerify.</div>
 </div>
 <div class="d90">
@@ -287,7 +288,7 @@ a{color:var(--a)}
 <div class="card"><h4>Days 31–60 · Standards and first gates</h4><ul><li>Agree risk tiers and readiness evidence with leaders</li><li>Stand up synthetic transactions on the top payment paths</li><li>Pilot the gate and exception process on one product line</li></ul></div>
 <div class="card"><h4>Days 61–90 · Scale before the next peak</h4><ul><li>Extend gates and monitoring to all high-risk lines</li><li>First blameless reviews feeding standards and tests</li><li>12-month quality roadmap and team plan</li></ul></div>
 </div>
-<div class="card learn1"><b>What I'd learn first:</b> which client obligations carry the most risk; when the peak periods fall for each product line; where defects have reached clients before and why; and which tools and practices teams already trust; and how payment flows, settlement timing and PCI scope work across each product line.</div>
+<div class="card learn1"><b>What I'd learn first:</b> which client obligations carry the most risk; when the peak periods fall for each product line; where defects have reached clients before and why; which tools and practices teams already trust; and how payment flows, settlement timing and PCI scope work across each product line.</div>
 </section>
 
 <p class="foot">TALLY is a work sample by Sonia Malik for the VP, Software Quality Engineering role at Grant Street Group. Model I is how I think about quality; the practices shown for Grant Street are my proposal, not past results. The release, scorecard and operational numbers are illustrative, not Grant Street Group data. Proof points about my past work are factual. · NJ / NYC · <a href="mailto:sonia.malik78@gmail.com?subject=TALLY%20walkthrough">sonia.malik78@gmail.com</a> · <a href="https://www.linkedin.com/in/sonia-malik-b059705">LinkedIn</a></p>
@@ -307,7 +308,7 @@ st.innerHTML=S.map((s,i)=>`<button class="st" data-i="${i}" aria-pressed="false"
 const MI=['m-top','m-stem','m-bot','m-gate','m-learn','m-fnd'];
 const CHK=['Unit and integration tests','Load test at agreed peak multiple','Edge cases for county setups','Reconciliation checks','Security scan','Rollback rehearsed'];
 function extra(s){const x=document.getElementById('extra');
- if(s.gate){x.innerHTML=`<div class="gate"><h5>Run the gate · readiness evidence</h5><div class="chk">${CHK.map((c,i)=>`<div id="c${i}"><b>${c}</b><span>pending</span></div>`).join('')}</div><div class="grow"><button class="btn2" id="rg">Run the gate</button><div class="meter"><div id="mt"></div></div><span class="score" id="sc">— / 100</span><button class="btn2" id="ap" disabled>Approve release</button></div><div class="exc" id="exc"><b>Exception:</b> rollback not yet rehearsed. Reviewed by the QA lead, approved by the release approver, documented, with a follow-up to rehearse rollback before the next cohort.</div><p class="peak">Threshold for a high-risk release: 85. Below it, the exception process applies.</p></div>`;
+ if(s.gate){x.innerHTML=`<div class="gate"><h5>Run the gate · readiness evidence</h5><div class="chk">${CHK.map((c,i)=>`<div id="c${i}"><b>${c}</b><span>pending</span></div>`).join('')}</div><div class="grow"><button class="btn2" id="rg">Run the gate</button><div class="meter"><div id="mt"></div></div><span class="score" id="sc">— / 100</span><button class="btn2" id="ap" disabled>Approve release</button></div><div class="exc" id="exc"><b>Exception:</b> rollback rehearsal not yet complete. Reviewed by the QA lead, approved by the release approver and documented, on condition that rollback is rehearsed before the first county cohort goes live.</div><p class="peak">Threshold for a high-risk release: 85. Below it, the exception process applies.</p></div>`;
   document.getElementById('rg').onclick=runGate}
  else if(s.recon){x.innerHTML=`<div class="gate"><h5>Reconciliation · county cohort 1, due-date morning <span class="ill">ILLUSTRATIVE SCENARIO</span></h5><div class="recon"><div><b>$4.82M</b>Collected</div><div><b>$4.82M</b>Posted</div><div class="bad"><b>$4.79M</b>Distributed + scheduled</div></div><p class="peak">Timing items (settlement, returns, scheduled distributions) are matched first; only unexplained differences are breaks. A $30K unexplained break would be flagged within the hour, traced (for example to a batch that did not run) and fixed before it reaches the county.</p></div>`} else x.innerHTML=''}
 let gT=[];function clearGate(){gT.forEach(clearTimeout);gT=[]}
