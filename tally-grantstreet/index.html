@@ -1,0 +1,327 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Grant Street Group Ships Software Taxpayers Can Trust on Every Due Date · TALLY · Sonia Malik</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="TALLY: one quality operating system for software with due dates, payments and public obligations. A work sample by Sonia Malik.">
+<meta property="og:title" content="How Grant Street Group Ships Software Taxpayers Can Trust on Every Due Date · TALLY">
+<meta property="og:description" content="One release walked through prevent, gate, phased rollout, detect and recover, with a scorecard and a 90-day plan. Work sample by Sonia Malik.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%230d2b45%22/%3E%3Cpath d=%22M8 9h16v4h-6v11h-4V13H8z%22 fill=%22%23fff%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script data-goatcounter="https://soniamalik78.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+:root{--bg:#f6f3ee;--card:#fff;--ink:#1b2430;--mut:#5d6672;--line:#e2ddd4;--a:#0b6e4f;--a2:#0d2b45;--soft:#e6f3ee;--g:#1f7a55;--gs:#e7f4ee;--r:#b0472f;--rs:#fbece8;--gold:#b3862d;--goldt:#7a5a14;--golds:#fbf3e2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.w{max-width:1320px;margin:0 auto;padding:0 24px}
+.serif{font-family:Fraunces,Georgia,serif}
+header{padding:18px 0 4px}
+.eyb{font-size:12.5px;letter-spacing:.02em;color:var(--mut);margin:0}
+.eyb b{color:var(--a);font-weight:600}
+h1{font:700 clamp(24px,2.5vw,34px)/1.12 Fraunces,Georgia,serif;margin:6px 0 4px;letter-spacing:-.01em}
+.sub{color:var(--mut);margin:0;font-size:15px;max-width:980px}
+nav.tabs{display:flex;gap:4px;margin:14px 0 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+nav.tabs button{font:500 14px Inter,sans-serif;border:0;background:none;padding:9px 14px;cursor:pointer;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px}
+nav.tabs button.on{color:var(--ink);border-bottom-color:var(--a)}
+.pane{display:none}.pane.on{display:block;animation:f .25s ease}
+@keyframes f{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.band{margin:10px 0 0;font-size:13.5px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 12px}.band span{font-weight:600;color:var(--goldt);margin-right:6px;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase}
+/* hero */
+.hero{display:grid;grid-template-columns:1.75fr 1fr;gap:16px}
+.mission{padding:14px 16px}
+.mhd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.mhd h2{font:700 19px/1.25 Fraunces,Georgia,serif;margin:0}
+.mhd small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.ill{font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--goldt);background:var(--golds);border-radius:20px;padding:3px 9px;white-space:nowrap}
+.play{font:600 14px Inter,sans-serif;background:var(--a);color:#fff;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 0 0 0 rgba(11,110,79,.45);animation:pulse 2.2s infinite}
+.play .dot{width:8px;height:8px;border-radius:50%;background:#7fffc4;animation:blink 1.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(11,110,79,0)}100%{box-shadow:0 0 0 0 rgba(11,110,79,0)}}
+@keyframes blink{50%{opacity:.25}}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0 8px;position:relative}
+.st{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 9px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:all .2s}
+.st i{font-style:normal;font-size:11px;color:var(--mut);display:block}
+.st b{font:600 14px Inter,sans-serif;display:block}
+.st.on{border-color:var(--a);background:var(--soft);box-shadow:0 2px 10px rgba(11,110,79,.12)}
+.prog{height:3px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:10px}.prog div{height:100%;width:20%;background:var(--a);transition:width .4s}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ba>div{border-radius:10px;padding:10px 12px;font-size:14px}
+.ba .b{background:var(--rs)}.ba .a{background:var(--gs)}
+.ba h4{margin:0 0 4px;font:600 12px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.ba .b h4{color:var(--r)}.ba .a h4{color:var(--g)}
+.who{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.who span{font-size:12px;border-radius:999px;padding:3px 9px;background:var(--bg);border:1px solid var(--line)}
+.who span.ag{background:var(--soft);border-color:#c7d9f5;color:var(--a2)}
+.who span.hu{background:#fff}
+.cap{margin-top:8px;font-size:13px;color:var(--mut)}.cap b{color:var(--ink);font-weight:600}
+.cap a{color:var(--a);cursor:pointer}
+.art{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.art div{border:1px dashed #c9d6e8;border-radius:10px;padding:8px 10px}.art h5{margin:0 0 2px;font:600 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}.art p{margin:0;font-size:13.5px}
+.ishape{position:relative}.gates:before{content:"Delivery →";display:block;font-size:11px;color:var(--mut);margin-bottom:2px}
+.sk{margin-top:10px;border:1px solid var(--line);border-radius:10px;overflow:hidden}.skh{background:var(--bg);font-size:11.5px;color:var(--goldt);font-weight:600;padding:4px 10px;letter-spacing:.03em}.skb{display:grid;grid-template-columns:1.1fr 1fr;gap:0}.cons{padding:10px;border-right:1px solid var(--line);font-size:12.5px}.cr{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.chip{font-size:11px;background:var(--soft);color:var(--a2);border-radius:999px;padding:1px 8px}.sumy{background:var(--soft);border-radius:8px;padding:7px 9px;margin-bottom:6px}.sumy b{display:block;color:var(--a2);font-size:12px}.hand{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.hand b{font-size:12px;margin-right:4px}.hand span{border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:12px;background:#fff}.notes{padding:10px;font-size:12.5px}.notes b{display:block;font-size:12.5px;margin-bottom:4px}.notes p{margin:2px 0}.notes i{font-style:normal;font-weight:600;color:var(--goldt);margin-right:4px}.notes small{display:block;color:var(--mut);margin-top:4px;font-size:11.5px}
+@media(max-width:1020px){.skb{grid-template-columns:1fr}.cons{border-right:0;border-bottom:1px solid var(--line)}}
+/* side */
+.side{display:flex;flex-direction:column;gap:10px}
+.proof{padding:12px 14px}
+.proof h3{margin:0 0 6px;font:600 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.pm{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pm div{background:var(--bg);border-radius:10px;padding:8px 10px;font-size:12.5px;color:var(--mut);line-height:1.35}
+.pm b{display:block;font:700 21px Fraunces,Georgia,serif;color:var(--a2)}
+.pf{font-size:11.5px;color:var(--mut);margin:6px 0 0}
+.quote{padding:12px 14px;background:var(--a2);color:#fff;border:0}
+.quote p{margin:0;font:500 16px/1.4 Fraunces,Georgia,serif}
+.quote small{display:block;margin-top:6px;opacity:.8;font-size:12px}
+.port{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.port span{font-size:12px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+/* model I */
+.mrow{display:grid;grid-template-columns:1.45fr 1fr;gap:16px;margin-top:16px}
+.model{padding:14px 16px}
+.model>h3,.secth{font:700 18px Fraunces,Georgia,serif;margin:0 0 10px}
+.ishape{display:grid;grid-template-columns:1fr 210px;gap:12px;align-items:stretch}
+.I{display:flex;flex-direction:column;align-items:center}
+.bar{width:100%;border-radius:10px;padding:9px 12px;text-align:center;color:#fff;transition:all .25s}
+.bar b{font:600 14.5px Inter,sans-serif;display:block}.bar small{font-size:12px;opacity:.9}
+.top{background:var(--a)}.bot{background:var(--a2)}
+.stem{width:58%;background:var(--soft);border-left:3px solid var(--a);border-right:3px solid var(--a);padding:12px 10px;text-align:center;font-size:13px;transition:all .25s}
+.stem b{display:block;font-weight:600;font-size:14px}
+.hl{outline:3px solid var(--gold);outline-offset:2px;box-shadow:0 0 0 6px rgba(179,134,45,.15)}
+.rt{display:flex;flex-direction:column;gap:8px}
+.gates{background:var(--golds);border:1.5px solid var(--gold);border-radius:10px;padding:9px;font-size:12.5px;text-align:center;transition:all .25s}
+.gates b{display:block;font-size:13.5px;font-weight:600;color:#7a5a14}
+.gates i{font-style:normal;display:inline-block;background:var(--goldt);color:#fff;border-radius:5px;padding:1px 6px;margin:2px 1px;font-size:11.5px}
+.lrn{background:var(--gs);border:1.5px solid var(--g);border-radius:10px;padding:9px;font-size:12.5px;text-align:center;transition:all .25s}
+.lrn b{display:block;font-size:13.5px;font-weight:600;color:var(--g)}
+.arw{text-align:center;color:var(--mut);font-size:13px;line-height:1}
+.fnd{margin-top:10px;border:1px dashed #b9c6d8;border-radius:10px;padding:7px 10px;text-align:center;font-size:12.5px;color:var(--mut);transition:all .25s}
+.fnd b{color:var(--ink);font-weight:600}
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.qs div{font:500 14px Fraunces,Georgia,serif;background:var(--bg);border-radius:8px;padding:7px 10px;text-align:center}
+.why{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.why h3{font:700 18px Fraunces,Georgia,serif;margin:0}
+.why ul{margin:0;padding-left:18px;font-size:14px}.why li{margin:3px 0}
+.why .cta{display:block;text-decoration:none;background:var(--a);color:#fff;border-radius:12px;padding:12px 14px}
+.why .cta b{display:block;font:700 17px Fraunces,Georgia,serif}.why .cta span{font-size:13px;opacity:.9}
+.why .cta.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.honest{font-size:13px;color:var(--mut);border-left:3px solid var(--gold);padding:2px 0 2px 10px}
+/* tab 2 */
+.caps{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.capc{padding:14px 16px}
+.capc .n{font:700 13px Inter,sans-serif;color:var(--a);letter-spacing:.04em}
+.capc h3{font:700 18px Fraunces,Georgia,serif;margin:2px 0 6px}
+.capc .mi{font-size:12px;display:inline-block;background:var(--soft);color:var(--a2);border-radius:6px;padding:2px 8px;margin-bottom:6px}
+.capc ul{margin:0;padding-left:18px;font-size:14px}.capc li{margin:2px 0}
+.capc .pr{margin-top:8px;font-size:13px;background:var(--bg);border-radius:8px;padding:7px 10px}
+.capc .pr b{color:var(--g);font-weight:600}
+.retire{margin-top:14px;padding:14px 16px}
+.rg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
+.rg div{background:var(--bg);border-radius:10px;padding:9px 10px;font-size:13px}
+.rg b{display:block;font-weight:600;font-size:13.5px;margin-bottom:2px}
+/* tab 3 */
+.sc{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.sc div{padding:12px;font-size:12.5px;color:var(--mut);line-height:1.35}
+.sc b{display:block;font:700 24px Fraunces,Georgia,serif;color:var(--ink)}
+.sc em{font-style:normal;display:block;font-size:12px;font-weight:600;margin-top:4px}
+.up{color:var(--g)}.dn{color:var(--r)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);background:var(--bg)}
+.pill{display:inline-block;font-size:11.5px;border-radius:999px;padding:1px 8px;font-weight:600}
+.p-g{background:var(--gs);color:var(--g)}.p-y{background:var(--golds);color:#7a5a14}.p-r{background:var(--rs);color:var(--r)}
+.tw{overflow-x:auto;padding:4px 4px 2px}
+.rn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.rn div{padding:12px 14px;font-size:14px}.rn h4{margin:0 0 4px;font:700 16px Fraunces,Georgia,serif}
+/* tab 4 */
+.prf{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.prf div{padding:12px 14px;font-size:13.5px}
+.prf b{display:block;font:700 17px Fraunces,Georgia,serif;color:var(--a2);margin-bottom:2px}
+.d90{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.d90 div{padding:12px 14px;border-top:4px solid var(--a);font-size:14px}
+.d90 h4{margin:0 0 4px;font:700 16px Fraunces,Georgia,serif}
+.d90 ul{margin:0;padding-left:18px}
+.learn1{margin-top:14px;padding:12px 16px;font-size:14px}
+.foot{color:var(--mut);font-size:12.5px;margin:22px 0 28px;border-top:1px solid var(--line);padding-top:12px}
+a{color:var(--a)}
+@media(prefers-reduced-motion:reduce){.play,.play .dot,.pane.on{animation:none}}
+.sr{position:absolute;left:-9999px}
+@media(max-width:1020px){.hero,.mrow{grid-template-columns:minmax(0,1fr)}.hero>*,.mrow>*{min-width:0}.art{grid-template-columns:1fr}.caps,.rn,.ba{grid-template-columns:1fr}.steps{grid-template-columns:repeat(5,minmax(110px,1fr));overflow-x:auto}.sc,.rg,.prf,.d90{grid-template-columns:1fr 1fr}.ishape{grid-template-columns:1fr}}
+
+.gate{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.gate h5{margin:0 0 6px;font:600 12px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.chk{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.chk div{font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--bg);transition:all .3s}
+.chk div.ok{background:var(--gs);border-color:#9fd3bb}
+.chk div b{display:block;font-size:12px}
+.grow{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
+.meter{flex:1;min-width:160px;height:10px;background:var(--line);border-radius:6px;overflow:hidden}.meter div{height:100%;width:0;background:var(--a);transition:width .5s}
+.btn2{font:600 13px Inter,sans-serif;border:1px solid var(--a);color:var(--a);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer}
+.btn2[disabled]{opacity:.45;cursor:not-allowed}
+.btn2.go{background:var(--a);color:#fff}
+.score{font:700 18px Fraunces,Georgia,serif;color:var(--a2);min-width:90px}
+.recon{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.recon div{background:var(--bg);border-radius:8px;padding:6px 8px;font-size:12.5px;text-align:center}.recon b{display:block;font:700 16px Fraunces,Georgia,serif;color:var(--a2)}
+.recon .bad b{color:var(--r)}
+.peak{font-size:12px;color:var(--mut);margin-top:4px}
+</style></head><body>
+<main class="w">
+<header>
+<p class="eyb"><b>TALLY</b> · Model I, by Sonia Malik · A work sample for the VP, Software Quality Engineering role · Illustrative, not Grant Street Group data</p>
+<h1>How Grant Street Group Ships Software Taxpayers Can Trust on Every Due Date</h1>
+<p class="sub">When a county's property tax deadline arrives, there is no second chance. Here is one quality operating system that turns client obligations into standards, gates, monitoring and learning, shown on one illustrative release. <b>Model I</b> is the operating model I have used to run that system.</p>
+<p class="band"><span>Year one, illustrative targets</span> Serious defects reaching clients −50% · Zero payment-reconciliation breaks on due dates · Rollback in under 15 minutes · Change failure rate below 10%</p>
+</header>
+<nav class="tabs" role="tablist" aria-label="Sections"><button role="tab" aria-selected="true" data-t="journey" class="on">1 · One Release + Model I</button><button role="tab" aria-selected="false" data-t="os">2 · The Quality Operating System</button><button role="tab" aria-selected="false" data-t="score">3 · Scorecard</button><button role="tab" aria-selected="false" data-t="proof">4 · Proof + First 90 Days</button></nav>
+
+<section class="pane on" id="p-journey">
+<div class="hero">
+<div class="card mission">
+<div class="mhd"><div><h2>Release: a new online payment option, three weeks before a county's due date</h2><small>From client obligation to a release taxpayers never have to think about</small></div>
+<div style="display:flex;gap:8px;align-items:center"><span class="ill">ILLUSTRATIVE</span><button class="play" id="play"><span class="dot"></span>▶ Play the release · see it in action</button></div></div>
+<div class="steps" id="steps"></div>
+<div class="prog"><div id="bar"></div></div>
+<div class="ba"><div class="b"><h4>A common pattern at scale</h4><div id="bf"></div></div><div class="a"><h4>With one quality operating system</h4><div id="af"></div></div></div>
+<div id="extra"></div>
+<p class="cap" id="cap" aria-live="polite"></p>
+<div class="art"><div><h5>Evidence produced</h5><p id="art"></p></div><div><h5>Who decides</h5><p id="dec"></p></div><div><h5>Standard applied</h5><p id="gck"></p></div></div>
+</div>
+<div class="side">
+<div class="card proof"><h3>What I've delivered in quality engineering</h3>
+<div class="pm"><div><b>3 days → same day</b>regulated sign-off on release health scores, S&amp;P Global</div><div><b>9 days → daily</b>regression, with releases weekly → twice-weekly</div><div><b>−20%</b>production defects in 6 months, S&amp;P Global</div><div><b>−30%</b>Sev2s, vulnerabilities and launch risk, Audible</div></div>
+<p class="pf">My results (factual). The release on the left is illustrative.</p></div>
+<div class="card quote"><p>"Delivery teams own quality in what they build. The quality organization owns the standards, the evidence and the measurement."</p><small>The shared-accountability model behind TALLY</small></div>
+<div class="card proof"><h3>One system across the portfolio</h3><div class="port"><span>Tax collection</span><span>ePayments</span><span>Online auctions</span><span>Reconciliation and distribution</span><span>Client portals</span><span>AI-enabled features</span></div><p class="pf">Designed to travel across product lines; a hypothesis to test with Grant Street's engineering and product leaders.</p></div>
+</div>
+</div>
+
+<div class="mrow">
+<div class="card model"><h3>My Proposed Solution: Model I as Grant Street's quality operating system</h3>
+<div class="ishape">
+<div class="I">
+<div class="bar top" id="m-top"><b>Customer Centricity · Build the right thing</b><small>Client obligations, due dates and taxpayer journeys become quality expectations</small></div>
+<div class="stem" id="m-stem"><b>Product + Engineering + AI agents</b>Delivery teams build and own quality; creator agents draft tests and edge cases, judge agents score them, engineers approve</div>
+<div class="bar bot" id="m-bot"><b>Engineering Excellence · Build it right</b><small>Shared tooling: automation, load and performance, synthetic transactions, test data, county-environment simulation</small></div>
+</div>
+<div class="rt">
+<div class="gates" id="m-gate"><b>Quality Gates</b>Evidence at every stage<br><i>Dev</i><i>QA</i><i>UAT</i><i>Phased</i><i>Prod</i><br>One readiness score; exceptions reviewed, approved and tracked</div>
+<div class="arw">↓</div>
+<div class="lrn" id="m-learn"><b>Learnings</b>Blameless root-cause reviews; corrective actions feed standards and tests ↺</div>
+</div>
+</div>
+<div class="fnd" id="m-fnd"><b>Foundation: people, standards and policies.</b> QA team · standards and exception process · environments · test data · incident response partnership</div>
+<div class="qs"><div>Did we build the right thing for clients?</div><div>Did we build it the right way?</div></div>
+</div>
+<div class="card why">
+<h3>Why it fits Grant Street</h3>
+<ul>
+<li>The role's prevent, detect and recover mandate maps onto one model, not three programs. <a data-go="os" href="#os">See the operating system →</a></li>
+<li>Release gates require <b>evidence of readiness</b>, with a clear exception path, so speed never depends on luck at peak periods.</li>
+<li>A small set of outcome metrics for executives, with detail engineering leaders can act on. <a data-go="score" href="#score">See the scorecard →</a></li>
+</ul>
+<a class="cta" data-go="os" href="#os"><b>See prevent, detect, recover →</b><span>Standards · AI UAT and regression · monitoring · learning</span></a>
+<a class="cta alt" data-go="proof" href="#proof"><b>Proof + first 90 days →</b><span>What I have done, and how I'd start</span></a>
+<p class="honest">I haven't worked in government tax software. I have spent my career in regulated financial systems where a missed release window has real consequences, and learning Grant Street's client obligations is where I'd start.</p>
+</div>
+</div>
+</section>
+
+<section class="pane" id="p-os">
+<div class="caps">
+<div class="card capc"><span class="n">STRATEGY</span><h3>Standards, gates and exceptions</h3><span class="mi">Model I: Customer Centricity + Quality Gates</span>
+<ul><li>Risk tiers per product line, tied to client obligations and due dates</li><li>Release gates with required evidence of readiness at each tier</li><li>Exception process: review, approval, documentation and follow-up</li></ul>
+<div class="pr"><b>Proof:</b> S&amp;P Global, a 16-metric health index set entry and exit criteria for every phase, and its release score gated promotion between environments; regulated sign-off went from 3 days to the same day.</div></div>
+<div class="card capc"><span class="n">PREVENT</span><h3>A stack-wide test strategy</h3><span class="mi">Model I: Engineering Excellence</span>
+<ul><li>Automation, load and performance at peak volumes, edge cases</li><li>Customer-environment simulation and ready test data</li><li>Buy-versus-build decisions for shared QA tooling</li></ul>
+<div class="pr"><b>Proof:</b> S&amp;P Global, regression from 9 days to daily, flaky tests −60%, 8–10 tools consolidated; Prudential, testing time −30% in 9 months with test data virtualization; Audible, the performance, security and accessibility center of excellence behind $50M+ revenue.</div></div>
+<div class="card capc"><span class="n">DETECT</span><h3>Catch it before taxpayers do</h3><span class="mi">Model I: Quality Gates → Prod</span>
+<ul><li>Synthetic transactions on every critical payment path</li><li>Payment and data reconciliation: collected, posted and distributed</li><li>Heightened watch around due dates and peak periods</li></ul>
+<div class="pr"><b>Proof:</b> Audible, machine learning on production-incident patterns warned developers before repeat failures, with Sev2s, vulnerabilities and launch risk each down 30%.</div></div>
+<div class="card capc"><span class="n">RECOVER + LEARN</span><h3>Phased releases, fast rollback, real lessons</h3><span class="mi">Model I: Learnings loop</span>
+<ul><li>Phased rollout by client cohort; rollback rehearsed</li><li>Blameless root-cause reviews alongside Incident Response</li><li>Corrective actions tracked to done and fed into standards and tests</li></ul>
+<div class="pr"><b>Proof:</b> S&amp;P Global, production defects −20% in 6 months.</div></div>
+</div>
+<div class="card retire"><h3 class="secth">AI user-acceptance and regression testing <span class="ill" style="font-family:Inter">HOW I'D APPROACH IT</span></h3>
+<div class="rg"><div><b>Golden sets</b>Labelled cases per AI feature, with expected outcomes</div><div><b>Benchmark</b>Compare AI output with a human baseline before release</div><div><b>Judge agents</b>Score outputs against rubrics; humans sample every week</div><div><b>Drift and bias</b>Monitor after release; regressions block the next one</div><div><b>Acceptance</b>Client-facing users sign off on evidence, not demos</div></div>
+<p class="pf">Proof: at S&amp;P Global, an AI decision-support product was tested with benchmark validation, A/B tests, drift and bias monitoring and adversarial testing; creator agents wrote 50–60% of test cases on 2 projects, scored by judge agents.</p></div>
+</section>
+
+<section class="pane" id="p-score">
+<h3 class="secth">Executive quality scorecard <span class="ill" style="font-family:Inter">ILLUSTRATIVE TARGETS</span></h3>
+<div class="sc">
+<div class="card"><b>−50%</b>Serious defects reaching clients<em class="up">Target, year 1</em></div>
+<div class="card"><b>0</b>Reconciliation breaks on due dates<em class="up">Target, year 1</em></div>
+<div class="card"><b>&lt;10%</b>Change failure rate<em class="up">Target, year 1</em></div>
+<div class="card"><b>&lt;15 min</b>Time to roll back a release<em class="up">Target, year 1</em></div>
+<div class="card"><b>90%</b>Releases passing the gate without exception<em class="up">Target, year 1</em></div>
+</div>
+<h3 class="secth" style="margin-top:16px">Operational detail for engineering and product leaders</h3>
+<div class="card tw"><table>
+<tr><th>Product line (illustrative)</th><th>Risk tier</th><th>Readiness score</th><th>Escaped defects / quarter</th><th>Synthetic coverage of payment paths</th><th>Open corrective actions</th><th>Next action</th></tr>
+<tr><td>Product line A</td><td>High</td><td><span class="pill p-y">78</span></td><td>4</td><td>60%</td><td>5</td><td>Load test at 10× due-date volume</td></tr>
+<tr><td>Product line B</td><td>High</td><td><span class="pill p-y">74</span></td><td>6</td><td>45%</td><td>7</td><td>Add reconciliation checks</td></tr>
+<tr><td>Product line C</td><td>Medium</td><td><span class="pill p-y">81</span></td><td>2</td><td>55%</td><td>3</td><td>Rehearse rollback</td></tr>
+<tr><td>Product line D</td><td>Medium</td><td><span class="pill p-y">76</span></td><td>3</td><td>40%</td><td>4</td><td>Golden set for the AI feature</td></tr>
+</table></div>
+<div class="rn">
+<div class="card"><h4>Signals I would act on</h4>Serious defects reaching clients · reconciliation breaks · gate exceptions rising · corrective actions aging past due · AI judge scores drifting from human review</div>
+<div class="card"><h4>Noise I would not chase</h4>Number of test cases · pass rates without coverage of risk · hours of manual testing · tool counts</div>
+</div>
+<p class="pf">All numbers and product lines on this tab are illustrative, not Grant Street Group data. Baselines would be set with engineering and product leaders.</p>
+</section>
+
+<section class="pane" id="p-proof">
+<h3 class="secth">Proof from my work (factual)</h3>
+<div class="prf">
+<div class="card"><b>Evidence-based release decisions</b>At S&amp;P Global, a regulated financial firm, a 16-metric health index gated promotion between environments and took regulated sign-off from 3 days to the same day.</div>
+<div class="card"><b>Fewer escaped defects</b>Production defects −20% in 6 months at S&amp;P Global; Sev2s, vulnerabilities and launch risk each −30% at Audible.</div>
+<div class="card"><b>Faster, broader testing</b>Regression from 9 days to daily at S&amp;P Global; 5 days to 2 across 17 teams at Audible with test impact analysis.</div>
+<div class="card"><b>AI testing with evidence</b>At S&amp;P Global, an AI decision-support product tested with benchmark validation, A/B tests, drift and bias monitoring and adversarial testing.</div>
+<div class="card"><b>Shared accountability</b>At S&amp;P Global, Dev:QE ratio from 2.5:1 to 4:1, with QE leaders embedded in delivery teams and a central platform team owning shared tooling.</div>
+<div class="card"><b>Built from scratch</b>Quality organizations built at Audible (4 to 41 engineers), Prudential (40+), TheMarkets.com and SanPulse.</div>
+</div>
+<div class="d90">
+<div class="card"><h4>Days 1–30 · Listen and baseline</h4><ul><li>Meet engineering, product, operations and client-facing leaders</li><li>Map client obligations, due dates and peak periods by product line</li><li>Baseline escaped defects, change failure rate and rollback time</li></ul></div>
+<div class="card"><h4>Days 31–60 · Standards and first gates</h4><ul><li>Agree risk tiers and readiness evidence with leaders</li><li>Stand up synthetic transactions on the top payment paths</li><li>Pilot the gate and exception process on one product line</li></ul></div>
+<div class="card"><h4>Days 61–90 · Scale before the next peak</h4><ul><li>Extend gates and monitoring to all high-risk lines</li><li>First blameless reviews feeding standards and tests</li><li>12-month quality roadmap and team plan</li></ul></div>
+</div>
+<div class="card learn1"><b>What I'd learn first:</b> which client obligations carry the most risk; when the peak periods fall for each product line; where defects have reached clients before and why; and which tools and practices teams already trust.</div>
+</section>
+
+<p class="foot">TALLY is a work sample by Sonia Malik for the VP, Software Quality Engineering role at Grant Street Group. Model I is the operating model I have used across past roles. The release, scorecard and operational numbers are illustrative, not Grant Street Group data. Proof points about my past work are factual. · NJ / NYC · <a href="mailto:sonia.malik78@gmail.com?subject=TALLY%20walkthrough">sonia.malik78@gmail.com</a> · <a href="https://www.linkedin.com/in/sonia-malik-b059705">LinkedIn</a></p>
+</main>
+<script>
+const S=[
+{n:'Obligation',t:'Turn the client commitment into a quality expectation',b:'A ticket says "add a new payment option by April." Nobody writes down what failure would cost the county or taxpayers.',a:'The client obligation, due date and expected peak volume set a risk tier. High tier means load testing, reconciliation checks and a phased rollout are required, not optional.',m:'m-top',c:'Customer Centricity · <a data-go="os" href="#os">Standards, gates and exceptions</a>',e:['Risk tier and required evidence','Product leader and QA lead agree','Risk-based standard for payment changes']},
+{n:'Prevent',t:'Test what matters, at peak volume',b:'Happy-path tests pass; nobody tests the due-date surge or a county\'s unusual setup.',a:'Creator agents draft tests and edge cases from the requirement; judge agents score them; engineers approve. Load tests run at 10× due-date volume against a simulated county environment with ready test data.',m:'m-bot',c:'Engineering Excellence · <a data-go="os" href="#os">Prevent</a>',e:['Test plan, load results, coverage of risk','Delivery team owns; QA reviews','Stack-wide test strategy']},
+{n:'Gate',t:'Release on evidence, not hope',b:'"It passed QA" is the only evidence. Exceptions happen in hallway conversations.',a:'The gate checks the evidence pack. Anything missing goes through the exception process: reviewed, approved, documented and followed up.',m:'m-gate',c:'Quality Gates · <a data-go="os" href="#os">Standards, gates and exceptions</a>',e:['Readiness score and evidence pack','Named release approver','Release gate for high-risk tier'],gate:1},
+{n:'Phased release',t:'Start small, roll back fast',b:'Everything goes live for every county at once, the week before the deadline.',a:'Release to a small cohort of counties first, then expand. Rollback is rehearsed and takes minutes, not hours.',m:'m-gate',c:'Quality Gates → Prod · <a data-go="os" href="#os">Recover + learn</a>',e:['Cohort plan and rollback rehearsal','Release manager with QA','Phased delivery standard']},
+{n:'Detect',t:'Catch it before taxpayers do',b:'The first sign of trouble is a county calling about missing payments.',a:'Synthetic transactions run every few minutes on each payment path. Reconciliation compares collected, posted and distributed amounts and flags a break within the hour.',m:'m-learn',c:'Quality Gates → Prod · <a data-go="os" href="#os">Detect</a>',e:['Synthetic results and reconciliation report','On-call engineer and QA','Monitoring standard for peak periods'],recon:1},
+{n:'Recover + Learn',t:'Fix the cause, not just the incident',b:'The issue is patched; a month later, the same pattern breaks somewhere else.',a:'A blameless root-cause review with Incident Response. The corrective action is tracked to done, a new test joins the suite, and the standard is updated for every product line.',m:'m-learn',c:'Learnings → back to the top and bottom of the I · <a data-go="score" href="#score">Scorecard</a>',e:['Root-cause review and corrective action','Engineering leader owns the fix','Learning loop into standards and tests']}
+];
+const st=document.getElementById('steps');let cur=0,t=null;
+st.style.gridTemplateColumns='repeat(6,1fr)';
+st.innerHTML=S.map((s,i)=>`<button class="st" data-i="${i}" aria-pressed="false"><i>Step ${i+1}</i><b>${s.n}</b></button>`).join('');
+const MI=['m-top','m-stem','m-bot','m-gate','m-learn','m-fnd'];
+const CHK=['Unit and integration tests','Load test at 10× peak','Edge cases for county setups','Reconciliation checks','Security scan','Rollback rehearsed'];
+function extra(s){const x=document.getElementById('extra');
+ if(s.gate){x.innerHTML=`<div class="gate"><h5>Run the gate · readiness evidence</h5><div class="chk">${CHK.map((c,i)=>`<div id="c${i}"><b>${c}</b><span>pending</span></div>`).join('')}</div><div class="grow"><button class="btn2" id="rg">Run the gate</button><div class="meter"><div id="mt"></div></div><span class="score" id="sc">— / 100</span><button class="btn2" id="ap" disabled>Approve release</button></div><p class="peak">Threshold for a high-risk release: 85. Below it, the exception process applies.</p></div>`;
+  document.getElementById('rg').onclick=runGate}
+ else if(s.recon){x.innerHTML=`<div class="gate"><h5>Reconciliation · county cohort 1, due-date morning</h5><div class="recon"><div><b>$4.82M</b>Collected</div><div><b>$4.82M</b>Posted</div><div class="bad"><b>$4.79M</b>Distributed</div></div><p class="peak">Break of $30K flagged in 40 minutes; traced to a batch that had not run; fixed before the county noticed.</p></div>`}
+ else x.innerHTML=''}
+function runGate(){ev('gate/run');const sc=[16,16,15,15,14,14];let tot=0;CHK.forEach((c,i)=>setTimeout(()=>{const d=document.getElementById('c'+i);d.classList.add('ok');d.querySelector('span').textContent='evidence attached';tot+=sc[i];document.getElementById('mt').style.width=tot+'%';document.getElementById('sc').textContent=tot+' / 100';if(i===CHK.length-1){const a=document.getElementById('ap');a.disabled=false;a.classList.add('go');a.onclick=()=>{a.textContent='Approved by release approver ✓';a.disabled=true;ev('gate/approve')}}},350*(i+1)))}
+function show(i){cur=i;const s=S[i];st.querySelectorAll('.st').forEach(b=>{const on=+b.dataset.i===i;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+document.getElementById('bar').style.width=((i+1)/S.length*100)+'%';
+document.getElementById('bf').textContent=s.b;document.getElementById('af').textContent=s.a;extra(s);
+document.getElementById('art').textContent=s.e[0];document.getElementById('dec').textContent=s.e[1];document.getElementById('gck').textContent=s.e[2];
+document.getElementById('cap').innerHTML='<b>'+s.t+'.</b> Model I: '+s.c;
+MI.forEach(id=>document.getElementById(id).classList.toggle('hl',id===s.m||(i===1&&id==='m-stem')));
+document.querySelectorAll('#cap [data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();tab(a.dataset.go);ev('tab/'+a.dataset.go);scrollTo(0,0)});
+if(t&&s.gate)setTimeout(runGate,600)}
+st.querySelectorAll('.st').forEach(b=>b.onclick=()=>{stop();show(+b.dataset.i);ev('step/'+b.dataset.i)});
+const pb=document.getElementById('play');
+function stop(){clearInterval(t);t=null;pb.innerHTML='<span class="dot"></span>▶ Play the release · see it in action'}
+pb.onclick=()=>{if(t){stop();return}ev('play');pb.innerHTML='❚❚ Pause';t=1;show(0);t=setInterval(()=>{if(cur<S.length-1)show(cur+1);else stop()},6500)};
+show(0);
+const s0=new URLSearchParams(location.search).get('src'),base=location.pathname.replace(/\/$/,'');
+function ev(n){if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:base+'/'+n+(s0?'?src='+s0:''),title:n,event:true})}
+function tab(n){document.querySelectorAll('nav.tabs button').forEach(b=>{const on=b.dataset.t===n;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+n));history.replaceState(null,'',location.search+'#'+n)}
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{tab(b.dataset.t);ev('tab/'+b.dataset.t);scrollTo(0,0)});
+document.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();tab(a.dataset.go);ev('tab/'+a.dataset.go);scrollTo(0,0)});
+const h=location.hash.replace('#','');if(['journey','os','score','proof'].includes(h))tab(h);
+</script></body></html>
