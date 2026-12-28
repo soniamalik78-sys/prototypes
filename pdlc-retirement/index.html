@@ -44,17 +44,15 @@ nav.tabs a.on{background:var(--a);color:#fff}
 </div></nav>
 
 <div class="pane" id="p-why">
-<style>@media(min-width:1100px){header.hero>.w{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);column-gap:40px}header.hero>.w>h1{grid-column:1/-1}header.hero .qs,header.hero .fixl{grid-column:1}header.hero .today{grid-column:2;grid-row:2/4;align-self:center;margin-top:14px;font-size:18px;padding:22px 24px}}</style><style>@media(min-width:1300px){#miw{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);column-gap:28px;align-items:start}#miw>h2,#miw>.next{grid-column:1/-1}#miw>.mi2{grid-column:1}#miw>.vp1{grid-column:2;margin-top:0;height:100%;display:flex;flex-direction:column;justify-content:center}}</style><header class="hero"><div class="w">
-<h1>Are We Building the Right Product for Our Customers, the Right Way?</h1>
-<style>.qs{margin:14px 0 0;padding-left:22px;font-size:18px}.qs li{margin:6px 0}.fixl{font:500 18px "Red Hat Text",system-ui,sans-serif;margin:12px 0 0}</style>
-<ul class="qs">
-<li>Does customer centricity reach the delivery floor, or stay at the leadership table?</li>
-<li>Do product and engineering teams see the customer problem, KPI and OKR behind every ticket?</li>
-<li>As AI speeds up how products get built, are we shipping the right thing faster, or the wrong thing faster?</li>
-<li>Is governance built into delivery, or bolted on at the end?</li>
-<li><b>Cybersecurity and resilience:</b> as AI writes more code faster, is every release secured and tested to recover before participants’ money and data are exposed?</li>
-</ul>
-<p class="fixl"><b style="color:var(--a)">The fix:</b> customer centricity that reaches every delivery team, with governed AI, cybersecurity and resilience built in.</p>
+<style>@media(min-width:1100px){header.hero>.w{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);column-gap:40px}header.hero>.w>h1{grid-column:1/-1}header.hero .q3{grid-column:1/-1;grid-row:2}header.hero .fixl{grid-column:1;grid-row:3;align-self:center}header.hero .today{grid-column:2;grid-row:3;align-self:center;margin-top:14px;font-size:16px;padding:14px 18px}header.hero .cyb{grid-column:1;grid-row:4}header.hero .nfr{grid-column:2;grid-row:4}}</style><style>@media(min-width:1300px){#miw{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);column-gap:28px;align-items:start}#miw>h2,#miw>.next{grid-column:1/-1}#miw>.mi2{grid-column:1}#miw>.vp1{grid-column:2;margin-top:0;height:100%;display:flex;flex-direction:column;justify-content:center}}</style><header class="hero"><div class="w">
+<h1>Three Questions I Kept Asking</h1>
+<style>.q3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0 0}.q3>div{background:var(--bg2);border-radius:12px;padding:16px 18px;border-top:4px solid var(--a)}.q3 small{display:block;font:800 13px "Red Hat Display",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--a)}.q3 b{display:block;font:800 19px/1.25 "Red Hat Display",system-ui,sans-serif;margin:6px 0}.q3 span{font-size:15px}.fixl{font:500 18px "Red Hat Text",system-ui,sans-serif;margin:14px 0 0}.fixl a{color:var(--a);font-weight:700}@media(max-width:820px){.q3{grid-template-columns:minmax(0,1fr)}}</style>
+<div class="q3">
+<div><small>1 · Right product</small><b>Are we building what our customers actually need?</b><span>Journeys, value and discovery first, tied to KPIs and OKRs, so AI helps us ship the right thing faster, not the wrong thing faster.</span></div>
+<div><small>2 · Right way</small><b>Are we building it with quality, security and speed we can prove?</b><span>Governed AI, quality gates, cybersecurity and resilience built in, not bolted on at the end.</span></div>
+<div><small>3 · Right mindset</small><b>Does every engineer and delivery team member think like the customer in every action?</b><span>Customer centricity that reaches the delivery floor, not just the leadership table.</span></div>
+</div>
+<p class="fixl"><b style="color:var(--a)">My answer:</b> <a href="#miw">Model I</a>, one operating model that answers all three, with cybersecurity and resilience built in.</p>
 <div class="nfr"><b>Other Non-Functional Qualities, Built In Too</b><div class="nfg">
 <div><b>Performance and scale</b>Fast at peak: open enrollment, payday, volatile market days</div>
 <div><b>Availability and recovery</b>Reliability targets per journey; failover and recovery tested before release</div>
@@ -64,7 +62,7 @@ nav.tabs a.on{background:var(--a);color:#fff}
 <div><b>Auditability</b>Every check leaves evidence, ready for auditors and the C-suite</div>
 </div><div class="nfp">Proof: at Audible, the non-functional center of excellence I set up, led by accessibility, raised search (SEO) scores and drove $50M+ in revenue.</div></div>
 <div class="cyb"><b>Why Cyber and Resilience Come First</b><div class="cyg"><div><b>Participant money and data</b>Retirement accounts hold savings and personal data that attackers target</div><div><b>Regulators expect it</b>U.S. Department of Labor cybersecurity guidance now applies to all ERISA plans; recordkeepers follow SPARK data-security standards</div><div><b>AI speeds up code, and risk</b>More code, faster, means security and resilience checks must run in every build, not once a quarter</div><div><b>Built in, with evidence</b>Security testing at every gate, recovery tested before release, evidence ready for audit and the C-suite</div></div><div class="nfp">Proof: at S&amp;P Global, I stopped a release approved on code scans alone after runtime testing exposed server paths, then built a 4-stage security testing framework adopted by 100+ scrum teams.</div></div>
-<div class="today">Today I'll take you through one retirement use case: shifting customer value and discovery to the start of the lifecycle, building with governed AI, hearing real users in UAT insight sessions, and closing the loop with CSAT and NPS to prove the impact. <span class="s">Sonia Malik · NJ / NYC</span></div>
+<div class="today">This page walks through one retirement use case: shifting customer value and discovery to the start of the lifecycle, building with governed AI, hearing real users in UAT insight sessions, and closing the loop with CSAT and NPS to prove the impact. <span class="s">Sonia Malik · NJ / NYC</span></div>
 </div></header>
 <section style="border-top:0;padding-top:8px"><div class="w" id="miw">
 <h2>Model I: The Operating Model Behind It</h2>
@@ -347,6 +345,23 @@ window.goatcounter={path:function(p){return location.pathname+(s?'?src='+s:'')}}
 function ev(n){if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:base+'/'+n+(s?'?src='+s:''),title:n,event:true});}
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('nav.tabs a,#play,#bB,#bA,.next a');if(!t)return;
 var n=t.dataset&&t.dataset.t?'tab/'+t.dataset.t:t.id=='play'?'play':t.id=='bB'?'toggle/before':t.id=='bA'?'toggle/after':'next';ev(n);},true);})();
+</script>
+<style>
+#wm{position:fixed;inset:0;pointer-events:none;z-index:9999;background-repeat:repeat;opacity:.09}
+.cfoot{border-top:1px solid #d9dedd;margin-top:40px;padding:16px 0 28px;font:500 13px "Red Hat Text",system-ui,sans-serif;color:#5b6664;text-align:center}
+@media print{#wm{opacity:.12}}
+</style>
+<div id="wm" aria-hidden="true"></div>
+<footer class="cfoot"><span id="cf">© 2026 Sonia Malik · Model I · Confidential: shared for discussion only; please do not copy or forward.</span></footer>
+<script>
+(function(){
+ var q=new URLSearchParams(location.search), who=(q.get('for')||'').replace(/[^A-Za-z .'\-]/g,'').slice(0,40);
+ var txt=who?('Prepared for '+who+' · Sonia Malik · Confidential'):'Sonia Malik · Model I · Confidential';
+ var svg='<svg xmlns="http://www.w3.org/2000/svg" width="460" height="260"><text x="20" y="160" transform="rotate(-24 230 130)" font-family="Arial,sans-serif" font-size="17" fill="#0b2b28">'+txt.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</text></svg>';
+ document.getElementById('wm').style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';
+ if(who){document.getElementById('cf').textContent='© 2026 Sonia Malik · Model I · Prepared for '+who+' · Confidential: shared for discussion only; please do not copy or forward.';}
+ if(location.search){setTimeout(function(){document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(/^(live\/|\.\.\/)/.test(h)){var p=h.split('#');a.setAttribute('href',p[0].split('?')[0]+location.search+(p[1]?'#'+p[1]:''));}});},300);}
+})();
 </script>
 <script data-goatcounter="https://soniamalik78.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

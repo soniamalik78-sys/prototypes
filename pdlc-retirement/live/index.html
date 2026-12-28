@@ -462,6 +462,23 @@ window.goatcounter={path:function(p){return location.pathname+(s?'?src='+s:'')}}
 function ev(n){if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:base+'/'+n+(s?'?src='+s:''),title:n,event:true});}
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#steps button,#play,#sub');if(!t)return;ev(t.id||('step/'+[].indexOf.call(t.parentNode.children,t)));},true);})();
 </script>
+<style>
+#wm{position:fixed;inset:0;pointer-events:none;z-index:9999;background-repeat:repeat;opacity:.09}
+.cfoot{border-top:1px solid #d9dedd;margin-top:40px;padding:16px 0 28px;font:500 13px "Red Hat Text",system-ui,sans-serif;color:#5b6664;text-align:center}
+@media print{#wm{opacity:.12}}
+</style>
+<div id="wm" aria-hidden="true"></div>
+<footer class="cfoot"><span id="cf">© 2026 Sonia Malik · Model I · Confidential: shared for discussion only; please do not copy or forward.</span></footer>
+<script>
+(function(){
+ var q=new URLSearchParams(location.search), who=(q.get('for')||'').replace(/[^A-Za-z .'\-]/g,'').slice(0,40);
+ var txt=who?('Prepared for '+who+' · Sonia Malik · Confidential'):'Sonia Malik · Model I · Confidential';
+ var svg='<svg xmlns="http://www.w3.org/2000/svg" width="460" height="260"><text x="20" y="160" transform="rotate(-24 230 130)" font-family="Arial,sans-serif" font-size="17" fill="#0b2b28">'+txt.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</text></svg>';
+ document.getElementById('wm').style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';
+ if(who){document.getElementById('cf').textContent='© 2026 Sonia Malik · Model I · Prepared for '+who+' · Confidential: shared for discussion only; please do not copy or forward.';}
+ if(location.search){setTimeout(function(){document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(/^(live\/|\.\.\/)/.test(h)){var p=h.split('#');a.setAttribute('href',p[0].split('?')[0]+location.search+(p[1]?'#'+p[1]:''));}});},300);}
+})();
+</script>
 <script data-goatcounter="https://soniamalik78.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
