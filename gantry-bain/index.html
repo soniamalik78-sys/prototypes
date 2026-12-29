@@ -1,0 +1,313 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Bain Turns a Practice Idea into a Secure, Running Product in Weeks · GANTRY · Sonia Malik</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="GANTRY: one operating model for a Bain product family. Persistent build-and-run teams, agents in the way engineers work, security and reliability as gates. A work sample by Sonia Malik.">
+<meta property="og:title" content="How Bain Turns a Practice Idea into a Secure, Running Product in Weeks · GANTRY">
+<meta property="og:description" content="An illustrative product journey, the operating model, a scorecard and a 90-day plan. Work sample by Sonia Malik.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%2314323a%22/%3E%3Cpath d=%22M8 25V9h16v16M8 13h16M13 9v16M19 9v16%22 stroke=%22%23fff%22 stroke-width=%222%22 fill=%22none%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script data-goatcounter="https://soniamalik78.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+:root{--bg:#f4f2ee;--card:#fff;--ink:#17242b;--mut:#5b6670;--line:#e0dcd4;--a:#14646e;--a2:#14323a;--soft:#e6f1f1;--g:#1f7a55;--gs:#e7f4ee;--r:#a9442c;--rs:#fbece8;--gold:#b3862d;--goldt:#6f5212;--golds:#fbf3e2;--v:#4b4b9a;--vs:#ecebf8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.w{max-width:1320px;margin:0 auto;padding:0 24px}
+header{padding:16px 0 2px}
+.eyb{font-size:12.5px;color:var(--mut);margin:0}.eyb b{color:var(--a);font-weight:600}
+h1{font:700 clamp(23px,2.4vw,33px)/1.12 Fraunces,Georgia,serif;margin:6px 0 4px;letter-spacing:-.01em}
+h1 .nm{color:var(--a);font-size:.62em;letter-spacing:.12em;vertical-align:middle;margin-left:6px}
+.sub{color:var(--mut);margin:0;font-size:15px;max-width:1000px}
+nav.tabs{display:flex;gap:2px;margin:12px 0 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+nav.tabs button{font:500 14px Inter,sans-serif;border:0;background:none;padding:9px 13px;cursor:pointer;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px}
+nav.tabs button.on{color:var(--ink);border-bottom-color:var(--a);font-weight:600}
+.pane{display:none}.pane.on{display:block;animation:f .25s ease}
+@keyframes f{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.ill{font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--goldt);background:var(--golds);border-radius:20px;padding:3px 9px;white-space:nowrap}
+a.tl{color:var(--a);font-weight:600;text-decoration:none;border-bottom:1px dotted var(--a);cursor:pointer}
+/* hero */
+.hero{display:grid;grid-template-columns:1.8fr 1fr;gap:16px}.hero>*,.mgrid>*{min-width:0}
+.nx{padding:12px 15px;font-size:13.5px;display:flex;flex-direction:column;justify-content:center;gap:6px;background:var(--a2);color:#dfeeee;border:0}.nx b{color:#fff;font:700 15px Fraunces,Georgia,serif}.nx a.tl{color:#9fe3d6;border-color:#9fe3d6}
+.jr{padding:14px 16px}
+.jhd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.jhd h2{font:700 18.5px/1.25 Fraunces,Georgia,serif;margin:0}
+.jhd small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.play{font:600 14px Inter,sans-serif;background:var(--a);color:#fff;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;animation:pulse 2.2s infinite}
+.play .dot{width:8px;height:8px;border-radius:50%;background:#8ff0cf;animation:blink 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(20,100,110,.45)}70%{box-shadow:0 0 0 10px rgba(20,100,110,0)}100%{box-shadow:0 0 0 0 rgba(20,100,110,0)}}
+@keyframes blink{50%{opacity:.25}}
+.steps{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0 10px}
+.st{border:1px solid var(--line);border-radius:10px;padding:8px 8px 7px;background:#fbfaf8;cursor:pointer;text-align:left;font:inherit;transition:.2s}
+.st:hover{border-color:var(--a)}
+.st .wk{font-size:10.5px;font-weight:700;letter-spacing:.05em;color:var(--mut);text-transform:uppercase}
+.st .t{font-weight:700;font-size:14px;display:block;margin-top:1px}
+.st .bar{display:block;height:4px;border-radius:3px;background:var(--line);margin-top:7px;overflow:hidden}
+.st .bar i{display:block;height:100%;width:0;background:var(--a);transition:width .3s}
+.st.done .bar i{width:100%}
+.st.on{background:var(--soft);border-color:var(--a);box-shadow:0 2px 0 var(--a)}
+.st.on .bar i{width:100%}
+.det{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.dc{border-radius:10px;padding:9px 11px;font-size:13.5px;line-height:1.45}
+.dc h4{margin:0 0 3px;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.dc.h{background:var(--golds)}.dc.h h4{color:var(--goldt)}
+.dc.ag{background:var(--vs)}.dc.ag h4{color:var(--v)}
+.dc.gt{background:var(--gs)}.dc.gt h4{color:var(--g)}
+.dc.pf{background:var(--soft)}.dc.pf h4{color:var(--a)}
+.jfoot{font-size:12.5px;color:var(--mut);margin-top:9px}
+.outc{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}.outc div{font-size:12.8px;color:var(--mut);line-height:1.35}.outc .ok{display:block;font:700 20px/1.1 Fraunces,Georgia,serif;color:var(--g);margin-bottom:2px}
+.crew{margin-top:12px;font-size:13px;background:#faf8f5;border:1px solid var(--line);border-radius:9px;padding:8px 11px}.crew b{color:var(--a2)}
+.side{display:flex;flex-direction:column;gap:12px}
+.q3{padding:13px 15px}
+.q3 h3{margin:0 0 7px;font:700 15.5px Fraunces,Georgia,serif}
+.q{display:flex;gap:9px;align-items:flex-start;font-size:14px;margin:5px 0}
+.q b.n{flex:0 0 22px;height:22px;border-radius:50%;background:var(--a2);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
+.ans{margin-top:8px;font-size:13.5px;background:var(--soft);border-radius:9px;padding:7px 10px}
+.ans b{color:var(--a)}
+.proof{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pt{padding:10px 11px}
+.pt .k{font:700 21px/1.1 Fraunces,Georgia,serif;color:var(--a2)}
+.pt .l{font-size:12.3px;color:var(--mut);line-height:1.35;margin-top:3px}
+/* sections */
+.sec{margin:14px 0 0}
+.sec h3{font:700 18px Fraunces,Georgia,serif;margin:0 0 8px}
+.ft{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.fc{padding:11px 12px;font-size:13.5px}
+.fc .fr{color:var(--r);text-decoration:line-through;text-decoration-thickness:1px;font-size:13px}
+.fc .to{font-weight:600;margin-top:3px}
+.fc .hw{color:var(--mut);font-size:12.5px;margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);font-weight:600;background:#faf8f5}
+.tw{padding:4px 6px;overflow-x:auto}
+/* model */
+.mgrid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}
+.mi{padding:12px}
+.legend div{margin:0 0 10px;font-size:14px}
+.legend b{display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--a)}
+/* families */
+.fam{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.fm{padding:13px 14px;font-size:13.5px}
+.fm h4{margin:0 0 2px;font:700 16px Fraunces,Georgia,serif}
+.fm .pr{font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--g);text-transform:uppercase}
+.fm ul{margin:6px 0 0;padding-left:16px}.fm li{margin:3px 0}
+.hz{margin-top:12px;padding:11px 14px;font-size:14px;background:var(--a2);color:#e8f1f1;border-radius:12px}
+.hz b{color:#fff}
+/* scorecard */
+.sc{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.sk{padding:12px}
+.sk .m{font-size:12.5px;color:var(--mut);font-weight:600}
+.sk .v{font:700 22px/1.15 Fraunces,Georgia,serif;color:var(--a2);margin:4px 0 2px}
+.sk .b{font-size:12px;color:var(--mut)}
+/* 90 */
+.n90{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.nc{padding:13px 15px;font-size:14px}
+.nc h4{margin:0 0 4px;font:700 16px Fraunces,Georgia,serif}
+.nc .d{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--a);text-transform:uppercase}
+.nc ul{margin:6px 0 0;padding-left:17px}.nc li{margin:4px 0}
+.gap td:first-child{color:var(--r);font-weight:600}
+footer{margin:22px 0 26px;font-size:12.5px;color:var(--mut);border-top:1px solid var(--line);padding-top:12px}
+footer a{color:var(--a)}
+@media(max-width:1100px){.hero,.mgrid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(4,1fr)}.det{grid-template-columns:1fr 1fr}.ft,.sc{grid-template-columns:repeat(2,1fr)}.fam{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.ill{white-space:normal}.outc{grid-template-columns:1fr 1fr}.w{padding:0 14px}.steps{grid-template-columns:repeat(2,1fr)}.det,.ft,.sc,.fam,.n90{grid-template-columns:1fr}.proof{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<div class="w">
+<header>
+<p class="eyb"><b>Work sample by Sonia Malik</b> · for the Vice President, TSG Product Engineering role · illustrative, built from the public job description, not Bain data</p>
+<h1>How Bain Turns a Practice Idea into a Secure, Running Product in Weeks <span class="nm">GANTRY</span></h1>
+<p class="sub">One operating model for a product family: persistent teams that build and run what they ship, agents in the way engineers work, and security and reliability as gates rather than reviews.</p>
+</header>
+
+<nav class="tabs" id="tabs">
+<button data-t="journey" class="on">Journey</button>
+<button data-t="model">Operating model</button>
+<button data-t="families">Product families</button>
+<button data-t="scorecard">Scorecard</button>
+<button data-t="plan">First 90 days</button>
+<button data-t="proof">Proof &amp; gaps</button>
+</nav>
+
+<!-- JOURNEY -->
+<section class="pane on" id="journey">
+<div class="hero">
+<div class="card jr">
+<div class="jhd"><div><h2>A practice’s diagnostic, run by hand on every case, becomes a client-facing product</h2><small>One persistent team, from intake to run. Click a stage or press play.</small></div>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="ill">ILLUSTRATIVE PILOT · TARGETS, NOT RESULTS</span><button class="play" id="play"><span class="dot"></span><span id="pl">Play the journey</span></button></div></div>
+<div class="steps" id="steps"></div>
+<div class="det" id="det"></div>
+<div class="jfoot" id="jfoot"></div>
+<div class="outc"><div><span class="ok">5 weeks</span>from practice intake to first client use</div><div><span class="ok">0</span>rebuilds by hand on each new case</div><div><span class="ok">1 team</span>owns it from intake through run</div><div><span class="ok">Every</span>change approved by an engineer, every release gated</div></div>
+<div class="crew"><b>The persistent team:</b> tech lead · product manager · practice expert · 5–7 engineers · creator, judge, testing, security and code-review agents · cyber partner</div>
+</div>
+<div class="side">
+<div class="card q3">
+<h3>Three questions every product engineering leader is asked</h3>
+<div class="q"><b class="n">1</b><span>Are we building the right products for the practices and their clients?</span></div>
+<div class="q"><b class="n">2</b><span>Are we building them right: secure, reliable and fast enough to matter?</span></div>
+<div class="q"><b class="n">3</b><span>Is it getting easier to build, or are we adding stacks and handoffs?</span></div>
+<div class="ans"><b>My answer: Model “I”.</b> One operating model where outcomes sit on top, a shared platform sits underneath, and run signals feed both. <a class="tl" data-go="model">See the model</a></div>
+</div>
+<div class="proof">
+<div class="card pt"><div class="k">350+</div><div class="l">engineers on governed, AI-enabled delivery in 13 months (S&amp;P Global)</div></div>
+<div class="card pt"><div class="k">3 days → same day</div><div class="l">regulated sign-off, on a release quality score (S&amp;P Global)</div></div>
+<div class="card pt"><div class="k">12 teams</div><div class="l">that built and ran the software, with on-call and service levels (DoubleVerify)</div></div>
+<div class="card pt"><div class="k">8–10 tools</div><div class="l">retired into one shared developer platform stood up in 6 months</div></div>
+</div>
+<div class="card nx"><b>Where I would start</b><span>Listen to the practices, baseline the family, then prove one product end to end in 90 days.</span><span><a class="tl" data-go="plan">See the 90-day plan</a> · <a class="tl" data-go="scorecard">See the scorecard</a></span></div>
+</div>
+</div>
+
+<div class="sec"><h3>What changes for a product family</h3>
+<div class="ft">
+<div class="card fc"><div class="fr">Projects funded one at a time</div><div class="to">Persistent teams with a product mission</div><div class="hw">Staffed to the roadmap; the team keeps the product after launch.</div></div>
+<div class="card fc"><div class="fr">Builders hand off to support</div><div class="to">The team that builds it runs it</div><div class="hw">On-call, service levels and incidents feed the roadmap.</div></div>
+<div class="card fc"><div class="fr">Parallel stacks per engagement</div><div class="to">One shared platform and standards</div><div class="hw">Duplicates retired; exceptions agreed with Platforms &amp; Architecture.</div></div>
+<div class="card fc"><div class="fr">Security review at the end</div><div class="to">Security gates in the pipeline</div><div class="hw">Secure by default; vulnerabilities closed on a clear timeline.</div></div>
+<div class="card fc"><div class="fr">AI pilots and vendor demos</div><div class="to">Agents in daily work, evaluated</div><div class="hw">Judges score agent output; humans approve; agreement is tracked.</div></div>
+</div></div>
+</section>
+
+<!-- MODEL -->
+<section class="pane" id="model">
+<div class="mgrid">
+<div class="card mi">
+<svg viewBox="0 0 1000 560" width="100%" role="img" aria-label="Model I operating model for a product family">
+<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#14646e"/></marker><marker id="ag" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b3862d"/></marker></defs>
+<rect x="40" y="20" width="560" height="64" rx="12" fill="#14323a"/>
+<text x="320" y="47" text-anchor="middle" fill="#fff" font-family="Fraunces,Georgia,serif" font-size="21" font-weight="700">Practice &amp; client outcomes</text>
+<text x="320" y="70" text-anchor="middle" fill="#cfe3e3" font-family="Inter,sans-serif" font-size="14">Is it the right product? Journey: goal, intent, KPI</text>
+<g font-family="Inter,sans-serif" font-size="14" text-anchor="middle">
+<rect x="230" y="100" width="180" height="44" rx="9" fill="#e6f1f1" stroke="#14646e"/><text x="320" y="127" fill="#14323a">Client-facing apps team</text>
+<rect x="230" y="152" width="180" height="44" rx="9" fill="#e6f1f1" stroke="#14646e"/><text x="320" y="179" fill="#14323a">Staffing products team</text>
+<rect x="230" y="204" width="180" height="44" rx="9" fill="#e6f1f1" stroke="#14646e"/><text x="320" y="231" fill="#14323a">Knowledge &amp; IP team</text>
+<rect x="230" y="256" width="180" height="44" rx="9" fill="#e6f1f1" stroke="#14646e"/><text x="320" y="283" fill="#14323a">Firm operations team</text>
+</g>
+<text x="215" y="205" text-anchor="end" fill="#5b6670" font-family="Inter,sans-serif" font-size="13">Persistent build-and-run</text>
+<text x="215" y="222" text-anchor="end" fill="#5b6670" font-family="Inter,sans-serif" font-size="13">teams, each with a PM</text>
+<rect x="40" y="316" width="560" height="64" rx="12" fill="#14646e"/>
+<text x="320" y="343" text-anchor="middle" fill="#fff" font-family="Fraunces,Georgia,serif" font-size="21" font-weight="700">Shared platform &amp; engineering standards</text>
+<text x="320" y="366" text-anchor="middle" fill="#d7ecec" font-family="Inter,sans-serif" font-size="14">One architecture · agents in the SDLC · security gates</text>
+<rect x="40" y="420" width="560" height="56" rx="12" fill="#fbf3e2" stroke="#b3862d" stroke-dasharray="5 4"/>
+<text x="320" y="444" text-anchor="middle" fill="#6f5212" font-family="Inter,sans-serif" font-size="15" font-weight="700">Foundation: better developer experience</text>
+<text x="320" y="464" text-anchor="middle" fill="#6f5212" font-family="Inter,sans-serif" font-size="13">talent · tooling · environments · test data · policies</text>
+<path d="M412 208 L682 208" stroke="#14646e" stroke-width="3" marker-end="url(#ar)" fill="none"/>
+<rect x="690" y="118" width="270" height="180" rx="12" fill="#fff" stroke="#14646e"/>
+<text x="825" y="144" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#14323a">Quality gates in CI/CD</text>
+<g font-family="Inter,sans-serif" font-size="13" fill="#14323a">
+<rect x="708" y="156" width="234" height="26" rx="6" fill="#e7f4ee"/><text x="720" y="174">Dev · tests + judge score</text>
+<rect x="708" y="188" width="234" height="26" rx="6" fill="#e7f4ee"/><text x="720" y="206">Test · security gate (SAST, DAST)</text>
+<rect x="708" y="220" width="234" height="26" rx="6" fill="#e7f4ee"/><text x="720" y="238">Staging · performance, resiliency</text>
+<rect x="708" y="252" width="234" height="26" rx="6" fill="#e7f4ee"/><text x="720" y="270">Prod · release score, human go</text>
+</g>
+<path d="M825 298 L825 350" stroke="#14646e" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="690" y="356" width="270" height="72" rx="12" fill="#14323a"/>
+<text x="825" y="384" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="14.5" font-weight="700">Run signals</text>
+<text x="825" y="406" text-anchor="middle" fill="#cfe3e3" font-family="Inter,sans-serif" font-size="13">incidents · SLOs · adoption · client NPS</text>
+<path d="M960 392 L985 392 L985 52 L610 52" stroke="#b3862d" stroke-width="2.5" stroke-dasharray="7 5" fill="none" marker-end="url(#ag)"/>
+<path d="M690 392 C 650 392, 650 348, 610 348" stroke="#b3862d" stroke-width="2.5" stroke-dasharray="7 5" fill="none" marker-end="url(#ag)"/>
+<path d="M825 428 L825 448 L610 448" stroke="#b3862d" stroke-width="2.5" stroke-dasharray="7 5" fill="none" marker-end="url(#ag)"/>
+<text x="975" y="44" fill="#6f5212" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="end">learning loops back to roadmap, platform and foundation</text>
+<text x="40" y="520" fill="#5b6670" font-family="Inter,sans-serif" font-size="13">The “I”: outcomes on top, teams in the stem, the shared platform underneath, a developer-experience foundation below.</text>
+<text x="40" y="540" fill="#5b6670" font-family="Inter,sans-serif" font-size="13">Team names are illustrative groupings from the job description, not Bain’s actual structure.</text>
+</svg>
+</div>
+<div class="card mi legend">
+<div><b>Top: are we building the right product?</b>Every product starts as a journey with a goal, intent and KPI, agreed with the practice. The PMs own the roadmap; I own the technical answer and the staffing to it.</div>
+<div><b>Stem: persistent teams</b>Each team builds and runs its products. Demand comes through one front door, and when demand outruns capacity or risk rises, the team brings a mitigation plan, not a surprise.</div>
+<div><b>Bottom: are we building it right?</b>One architecture and the firm’s shared platform. Creator agents draft, judge agents score, engineers approve; security, performance and a release score gate every promotion.</div>
+<div><b>Loops: is it getting easier to build?</b>Incidents, SLO misses, adoption and client NPS flow back to the roadmap, the platform and the developer-experience foundation, so the reliability budget is held to the same standard as features.</div>
+<div style="font-size:13px;color:var(--mut)">This is the model I ran at S&amp;P Global and DoubleVerify, adapted to a product family. <a class="tl" data-go="proof">See the proof</a></div>
+</div>
+</div>
+</section>
+
+<!-- FAMILIES -->
+<section class="pane" id="families">
+<p class="sub" style="margin-bottom:10px">The job description starts with client-facing applications and extends to staffing and the firm’s other products. The same model covers all of them; what changes is the risk profile and the AI agenda. <span class="ill">ILLUSTRATIVE</span></p>
+<div class="fam">
+<div class="card fm"><span class="pr">Start here</span><h4>Client-facing applications</h4><ul><li>Practice diagnostics and tools turned into reusable products</li><li>Agentic features with evaluation and human sign-off before clients see output</li><li>Client data confidentiality as a gate, not a guideline</li></ul></div>
+<div class="card fm"><span class="pr">Next</span><h4>Staffing &amp; resourcing</h4><ul><li>High-availability internal products with clear service levels</li><li>Agents for matching and forecasting, judged against outcomes</li><li>On-call owned by the team that builds it</li></ul></div>
+<div class="card fm"><span class="pr">Next</span><h4>Knowledge &amp; IP products</h4><ul><li>Expert IP packaged so it scales beyond one engagement</li><li>Retrieval and agent context treated as infrastructure</li><li>Duplicate tools across practices retired</li></ul></div>
+<div class="card fm"><span class="pr">Then</span><h4>Firm operations products</h4><ul><li>Consolidation candidates and vendor mix decisions</li><li>Run cost and reliability tracked like features</li><li>AI-assisted delivery as the default way of building</li></ul></div>
+</div>
+<div class="hz"><b>Horizontal by design.</b> One journey template, one set of gates, one scorecard and one talent framework across every family, so a team can move between families without learning a new way of working, and the firm sees one picture of product health.</div>
+</section>
+
+<!-- SCORECARD -->
+<section class="pane" id="scorecard">
+<div class="sec" style="margin-top:0"><h3>For the EVP and practice leaders <span class="ill">ILLUSTRATIVE YEAR-ONE TARGETS · BASELINES SET IN THE FIRST 30 DAYS</span></h3>
+<div class="sc">
+<div class="card sk"><div class="m">Idea to working product</div><div class="v">Weeks, not quarters</div><div class="b">Time from practice intake to first client use</div></div>
+<div class="card sk"><div class="m">Secure by default</div><div class="v">100% gated</div><div class="b">Products passing security gates; vulnerabilities closed on timeline</div></div>
+<div class="card sk"><div class="m">Reliability budget</div><div class="v">SLOs met</div><div class="b">Held to the same standard as the feature roadmap</div></div>
+<div class="card sk"><div class="m">Duplicates retired</div><div class="v">Count ↑</div><div class="b">Overlapping products and stacks consolidated</div></div>
+<div class="card sk"><div class="m">Talent</div><div class="v">Bench ready</div><div class="b">Succession named; employee-to-vendor mix on target</div></div>
+</div></div>
+<div class="sec"><h3>For VPs, directors and team leads</h3>
+<div class="card tw"><table>
+<tr><th>Signal</th><th>What it shows</th><th>Who acts</th><th>Where I have run it</th></tr>
+<tr><td>Lead time and deployment frequency</td><td>Flow from approved story to production</td><td>Team lead</td><td>Release cadence doubled in 3 months (S&amp;P Global)</td></tr>
+<tr><td>Change failure rate and MTTR</td><td>Whether speed is costing reliability</td><td>Team lead with on-call</td><td>In every QE leader’s goals (S&amp;P Global)</td></tr>
+<tr><td>Release quality score</td><td>Evidence behind each promotion between environments</td><td>Approvers</td><td>Sign-off 3 days → same day (S&amp;P Global)</td></tr>
+<tr><td>Judge-to-human agreement</td><td>Whether agent scoring can be trusted</td><td>Engineering manager</td><td>Tracked for creator and judge agents (S&amp;P Global)</td></tr>
+<tr><td>Incident patterns</td><td>Repeat causes before they recur</td><td>Architects and teams</td><td>Sev2s −30% (Audible)</td></tr>
+<tr><td>Vulnerability closure time</td><td>Security debt by product</td><td>Team lead with cyber partner</td><td>4-stage framework, 100+ teams (S&amp;P Global)</td></tr>
+</table></div></div>
+</section>
+
+<!-- PLAN -->
+<section class="pane" id="plan">
+<div class="n90">
+<div class="card nc"><span class="d">Days 1–30</span><h4>Listen and baseline</h4><ul><li>Meet practice leaders, the PMs and every team lead in the family</li><li>Inventory products, stacks, vendors and run burden</li><li>Set baselines for the scorecard; agree three pilot candidates</li><li>Learn how practices judge value, before changing anything</li></ul></div>
+<div class="card nc"><span class="d">Days 31–60</span><h4>Shape the teams</h4><ul><li>Form persistent teams for the first products, each with a PM</li><li>Turn on the journey template, security gates and release score</li><li>Name duplicate products to retire with Platforms &amp; Architecture</li><li>Start the talent framework and the hiring plan</li></ul></div>
+<div class="card nc"><span class="d">Days 61–90</span><h4>Prove one product</h4><ul><li>Ship the pilot from intake to client use with agents in the workflow</li><li>Hand on-call to the team that built it</li><li>Report the first scorecard to the EVP and practices</li><li>Decide the next two products from evidence, not opinion</li></ul></div>
+</div>
+</section>
+
+<!-- PROOF -->
+<section class="pane" id="proof">
+<div class="card tw"><table>
+<tr><th style="width:32%">What the role asks for</th><th>Where I have done it</th></tr>
+<tr><td>Persistent teams that build and run, with on-call, service levels and incident response</td><td>DoubleVerify: 12 scrum teams that built and ran the software. S&amp;P Global: owned what 10 scrum teams shipped and how it ran in production. Audible: led the firm-wide Sev2 process revamp with Amazon’s bar-raising teams.</td></tr>
+<tr><td>AI-enabled SDLC and agentic capabilities, with evaluation</td><td>Built creator, judge, testing and code-review agents hands-on; 350+ engineers on governed AI in 13 months; judge-to-human agreement tracked; agents generated 50–60% of test cases on two projects.</td></tr>
+<tr><td>Separate proven capability from vendor claims</td><td>Chaired the AI Governance Committee with the CISO, Risk, Compliance and Legal; reviewed 10+ AI tools.</td></tr>
+<tr><td>Consolidate products and platforms; common standards</td><td>8–10 tools retired into one shared AI developer platform, stood up in 6 months and designed to serve ~1,200 engineers.</td></tr>
+<tr><td>Security built into the delivery pipeline</td><td>4-stage OWASP framework (including the LLM Top 10) adopted by 100+ scrum teams.</td></tr>
+<tr><td>Budgets, build vs buy, vendor strategy</td><td>$70M+ budget (S&amp;P Global), $35M (DoubleVerify); ROI scorecards to the CFO; build-vs-buy and vendor decisions since 2006; global capability center built in India.</td></tr>
+<tr><td>Manage senior leaders; calibration and succession</td><td>17 promotions including 2 to Director; 4 leaders groomed for Senior Director; engagement 85% → 95%; functions built from scratch at four companies.</td></tr>
+</table></div>
+<div class="sec"><h3>Where I would lean on others, and how</h3>
+<div class="card tw"><table class="gap">
+<tr><th style="width:32%">Gap</th><th>How I would close it</th></tr>
+<tr><td>No practice-led or professional-services background</td><td>Start with the practices: learn how they judge value and which IP travels across engagements before setting a roadmap.</td></tr>
+<tr><td>Cloud-native architecture depth</td><td>Partner closely with the VP of Platforms and Architecture, who owns standards and the shared platform; my strength is running teams on it and holding the bar on how products are built and run.</td></tr>
+</table></div></div>
+</section>
+
+<footer>Work sample by Sonia Malik · NJ / NYC · <a href="mailto:sonia.malik78@gmail.com">sonia.malik78@gmail.com</a> · <a href="https://www.linkedin.com/in/sonia-malik-b059705">LinkedIn</a><br>Illustrative only. Built from the public job description; it uses no Bain data and is not affiliated with or endorsed by Bain &amp; Company. Results cited are from my own roles.</footer>
+</div>
+
+<script>
+const S=[
+{wk:"Week 0",t:"Intake",h:"A practice partner brings a diagnostic that teams rebuild by hand on every case. I agree with the PM whether it fits the family's roadmap.",a:"An agent summarizes past versions of the tool and the engagements that used them.",g:"Front-door decision: fund, defer or decline, with capacity and risk shown.",p:"Journeys replaced the 1–2 line requests that were 80% of requirements (S&P Global)."},
+{wk:"Week 1",t:"Shape",h:"The PM, practice expert and tech lead write the journey: goal, intent, KPI and the client moment it serves.",a:"Creator agents draft the MVP, features and BDD scenarios from the journey.",g:"Judge agents score the drafts against a rubric; the team approves or edits.",p:"Features per PI +30% over 3 PIs on journeys (S&P Global)."},
+{wk:"Weeks 2–4",t:"Build",h:"The persistent team builds on the shared platform, not a new stack.",a:"Coding, testing and code-review agents work inside the team's flow, with full story context.",g:"Engineers approve every change; judge-to-human agreement is tracked.",p:"350+ engineers on governed AI in 13 months (S&P Global)."},
+{wk:"Weeks 2–4",t:"Secure",h:"Client data rules and the firm's minimum standards apply from the first commit.",a:"Security agents run static and runtime checks, including LLM-specific tests.",g:"Security gate in the pipeline; nothing promotes with open critical findings.",p:"4-stage framework adopted by 100+ scrum teams."},
+{wk:"Week 5",t:"Ship",h:"The practice partner and PM decide go-live on evidence.",a:"A release quality score summarizes tests, security, performance and judge scores.",g:"Score gates each promotion; a human gives the final go.",p:"Regulated sign-off 3 days → same day (S&P Global)."},
+{wk:"Ongoing",t:"Run",h:"The same team takes on-call and owns the service levels.",a:"Incident-pattern agents warn developers before repeat failures.",g:"SLOs and the reliability budget are reviewed with the feature roadmap.",p:"Sev2s −30%; 12 build-and-run teams (Audible; DoubleVerify)."},
+{wk:"Ongoing",t:"Learn",h:"Adoption and client feedback decide what comes next.",a:"Agents tag feedback to existing issues and journeys.",g:"Learnings feed the roadmap, the platform and developer experience.",p:"NPS +5 with journey-led delivery (S&P Global)."}];
+const st=document.getElementById('steps'),det=document.getElementById('det'),jf=document.getElementById('jfoot');let cur=0,tm=null;
+S.forEach((s,i)=>{const b=document.createElement('button');b.className='st';b.innerHTML=`<span class="wk">${s.wk}</span><span class="t">${s.t}</span><span class="bar"><i></i></span>`;b.onclick=()=>{stop();show(i)};st.appendChild(b)});
+function show(i){cur=i;[...st.children].forEach((b,j)=>{b.classList.toggle('on',j===i);b.classList.toggle('done',j<i)});const s=S[i];
+det.innerHTML=`<div class="dc h"><h4>People decide</h4>${s.h}</div><div class="dc ag"><h4>Agents do</h4>${s.a}</div><div class="dc gt"><h4>Gate</h4>${s.g}</div><div class="dc pf"><h4>Where I have done this</h4>${s.p}</div>`;
+jf.textContent=`Stage ${i+1} of ${S.length}. The team that starts the product at intake still owns it in run.`}
+function stop(){clearInterval(tm);tm=null;document.getElementById('pl').textContent='Play the journey'}
+document.getElementById('play').onclick=()=>{if(tm){stop();return}document.getElementById('pl').textContent='Pause';show(0);tm=setInterval(()=>{if(cur>=S.length-1){stop();return}show(cur+1)},3200)};
+show(0);
+const tabs=document.querySelectorAll('#tabs button');
+function go(t){tabs.forEach(b=>b.classList.toggle('on',b.dataset.t===t));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===t));history.replaceState(null,'',location.pathname+location.search+'#'+t)}
+tabs.forEach(b=>b.onclick=()=>go(b.dataset.t));
+document.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.go);window.scrollTo({top:0,behavior:'smooth'})});
+const h=location.hash.slice(1);if(h&&document.getElementById(h))go(h);
+</script>
+</body></html>
