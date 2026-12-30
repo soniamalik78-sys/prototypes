@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>How LPL Can Speed Up Delivery on the Platforms It Already Runs · Sonia Malik</title>
+<meta name="description" content="A working sample of Model “I” for a brownfield PDLC: phase metrics, inner and outer loops, role design, buy vs build, two 90-day tracks, and a scorecard. Illustrative, by Sonia Malik.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script data-goatcounter="https://soniamalik78.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+:root{
+  --bg:#f4f1eb;--card:#fff;--ink:#1c1916;--mut:#5a534c;--line:#ddd6cc;
+  --a:#3d4a42;--a2:#24302a;--soft:#e7eee9;--g:#1f6b4a;--gs:#e5f3ec;
+  --gold:#8a6230;--goldt:#6a4a1c;--golds:#f8f0e0;--r:#8f3d2c;--rs:#f8ebe6;
+  --focus:#1c1916
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.w{max-width:1180px;margin:0 auto;padding:0 22px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;z-index:20}
+.skip:focus{left:8px}
+header{padding:18px 0 8px}
+.eyb{font-size:12.5px;color:var(--mut);margin:0}
+.eyb b{color:var(--a);font-weight:600}
+h1{font:700 clamp(24px,2.6vw,34px)/1.15 Fraunces,Georgia,serif;margin:8px 0 6px;letter-spacing:-.015em}
+.sub{color:var(--mut);margin:0 0 14px;font-size:16px;max-width:920px}
+.sub b{color:var(--ink);font-weight:600}
+.ill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--goldt);background:var(--golds);border-radius:20px;padding:3px 9px;white-space:nowrap}
+.proof{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.proof div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.proof b{display:block;font:700 20px/1.2 Fraunces,Georgia,serif;color:var(--a2)}
+.proof span{display:block;margin-top:4px;font-size:12.5px;color:var(--mut);line-height:1.35}
+.learn{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--a);border-radius:12px;padding:12px 14px;margin:0 0 14px}
+.learn h2{font:700 15px Fraunces,Georgia,serif;margin:0 0 6px}
+.learn ul{margin:0;padding-left:18px;color:var(--mut);font-size:14px}
+.learn li{margin:2px 0}
+.model{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 8px}
+.model h2{font:700 16px Fraunces,Georgia,serif;margin:0 0 10px}
+.I{display:flex;flex-direction:column;align-items:center;gap:0}
+.bar{width:100%;border-radius:10px;padding:10px 14px;text-align:center;color:#fff}
+.bar b{display:block;font:600 14.5px Inter,sans-serif}
+.bar small{display:block;font-size:12.5px;opacity:.92;margin-top:2px}
+.top{background:var(--a)}
+.bot{background:var(--a2)}
+.stem{width:min(420px,86%);background:var(--soft);border-left:3px solid var(--a);border-right:3px solid var(--a);padding:12px 14px;text-align:center}
+.stem b{display:block;font-size:14px}
+.stem p{margin:4px 0 0;font-size:13px;color:var(--mut)}
+.gates,.learnback{width:100%;margin-top:8px;border-radius:10px;padding:8px 12px;text-align:center;font-size:13px}
+.gates{background:var(--golds);border:1px solid #e2d0a8;color:var(--goldt)}
+.learnback{background:var(--gs);border:1px solid #b7dcc8;color:var(--g)}
+nav.tabs{display:flex;gap:2px;margin:12px 0;border-bottom:1px solid var(--line);overflow-x:auto}
+nav.tabs button{flex:none;font:500 13.5px Inter,sans-serif;border:0;background:none;padding:10px 12px;cursor:pointer;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px;min-height:44px}
+nav.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--a);font-weight:600}
+nav.tabs button:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.pane{display:none;padding-bottom:8px}
+.pane.on{display:block}
+.pane h2{font:700 22px Fraunces,Georgia,serif;margin:4px 0 6px}
+.lead{color:var(--mut);margin:0 0 12px;max-width:860px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.phases{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.phases button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 8px;cursor:pointer;text-align:left;font:inherit;color:inherit;min-height:64px}
+.phases button small{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.phases button b{display:block;margin-top:2px}
+.phases button[aria-pressed="true"]{background:var(--soft);border-color:var(--a);box-shadow:0 2px 0 var(--a)}
+.detail{padding:16px 18px}
+.detail h3{font:700 20px Fraunces,Georgia,serif;margin:0 0 8px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.metrics div{background:var(--bg);border-radius:10px;padding:10px 12px}
+.metrics small{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.metrics b{display:block;font:700 22px Fraunces,Georgia,serif;margin-top:2px}
+.sliders{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.sliders label{display:block;font-size:13px;font-weight:600}
+.sliders input[type=range]{width:100%;margin-top:6px}
+.good{margin:12px 0 0;padding:10px 12px;background:var(--gs);border-radius:10px;font-size:14px}
+.good b{color:var(--g)}
+.loops{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.loop{padding:16px 18px}
+.loop h3{font:700 18px Fraunces,Georgia,serif;margin:0 0 6px}
+.loop p,.meet p{margin:0;color:var(--mut)}
+.loop ul,.meet ul{margin:8px 0 0;padding-left:18px}
+.meet{margin-top:12px;padding:16px 18px;background:var(--a2);color:#e8eee9;border:0}
+.meet h3{font:700 18px Fraunces,Georgia,serif;margin:0 0 6px;color:#fff}
+.meet p,.meet li{color:#d5ddd8}
+.meet .tie{margin-top:10px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);background:var(--bg)}
+.tw{overflow-x:auto}
+.choice{display:flex;flex-wrap:wrap;gap:6px}
+.choice label{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:5px 9px;background:#fff;cursor:pointer;font-size:12.5px}
+.choice input{accent-color:var(--a2)}
+.note{font-size:13px;color:var(--mut);margin:10px 0 0}
+.warn{margin-top:10px;padding:10px 12px;background:var(--rs);border-radius:10px;color:var(--r);font-size:13.5px}
+.ok{margin-top:10px;padding:10px 12px;background:var(--gs);border-radius:10px;color:var(--g);font-size:13.5px}
+.weights{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.weights label{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.weights span{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:600}
+.weights input{width:100%;margin-top:8px}
+.buy td input[type=number]{width:58px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;font:inherit}
+.win{font-weight:700;color:var(--g)}
+.tracks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.track{padding:16px 18px}
+.track h3{font:700 18px Fraunces,Georgia,serif;margin:0 0 6px}
+.checks{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.checks button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font:600 13px Inter,sans-serif;min-height:40px}
+.checks button[aria-pressed="true"]{background:var(--a2);color:#fff;border-color:var(--a2)}
+.ckpt{padding:14px 16px}
+.ckpt h3{font:700 17px Fraunces,Georgia,serif;margin:0 0 8px}
+.score{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sc{padding:14px}
+.sc small{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.sc b{display:block;font:700 26px Fraunces,Georgia,serif;margin:4px 0}
+.sc p{margin:0;font-size:13px;color:var(--mut)}
+.sc label{display:block;margin-top:8px;font-size:12.5px;font-weight:600}
+.sc input{width:100%}
+footer{color:var(--mut);font-size:12.5px;margin:22px 0 28px;border-top:1px solid var(--line);padding-top:12px}
+footer a{color:var(--a)}
+@media(max-width:980px){
+  .proof,.phases,.weights,.score{grid-template-columns:1fr 1fr}
+  .loops,.tracks,.metrics,.sliders{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  .proof,.phases,.weights,.score{grid-template-columns:1fr}
+  h1{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main class="w" id="main">
+<header>
+<p class="eyb"><b>Work sample by Sonia Malik</b> · Model “I” for a brownfield PDLC · <span class="ill">ILLUSTRATIVE</span></p>
+<h1>How LPL Can Speed Up Delivery on the Platforms It Already Runs</h1>
+<p class="sub"><b>Model “I”</b> delivers faster shipping and a better customer experience on the systems already in production.</p>
+<div class="proof" aria-label="Recorded results from prior roles">
+  <div><b>350+</b><span>engineers onto governed AI in 13 months at S&amp;P Global</span></div>
+  <div><b>3 days → same day</b><span>regulated sign-off at S&amp;P Global</span></div>
+  <div><b>Weekly → twice weekly</b><span>release cadence at S&amp;P Global</span></div>
+  <div><b>−20%</b><span>production defects in six months at S&amp;P Global</span></div>
+  <div><b>−25% / −20%</b><span>manual effort and test cycles from AI-assisted engineering at DoubleVerify</span></div>
+</div>
+<section class="learn" aria-labelledby="learn-h">
+  <h2 id="learn-h">What I’d learn first</h2>
+  <ul>
+    <li>Where engineers lose the most time today.</li>
+    <li>What Risk and Compliance already require as evidence.</li>
+    <li>Which platforms are hardest to change.</li>
+  </ul>
+</section>
+<section class="model" aria-labelledby="model-h">
+  <h2 id="model-h">Model “I”</h2>
+  <div class="I">
+    <div class="bar top"><b>Customer Centricity</b><small>Journeys: goal, intent, KPI, opportunities</small></div>
+    <div class="stem"><b>Delivery scrum teams</b><p>Creator and judge agents, rubrics, and human validation</p></div>
+    <div class="bar bot"><b>Engineering Excellence</b><small>Reusable frameworks</small></div>
+  </div>
+  <div class="gates">CI/CD quality gates into production. Human approval is made fast and easy by giving approvers objective, evidence-based metrics.</div>
+  <div class="learnback">Incidents, NPS and CSAT feed continuous improvement.</div>
+</section>
+
+<nav class="tabs" role="tablist" aria-label="Work sample sections">
+  <button role="tab" id="tab-pdlc" aria-controls="p-pdlc" aria-selected="true" data-t="pdlc">1 · Brownfield PDLC map</button>
+  <button role="tab" id="tab-loops" aria-controls="p-loops" aria-selected="false" tabindex="-1" data-t="loops">2 · Inner loop / outer loop</button>
+  <button role="tab" id="tab-roles" aria-controls="p-roles" aria-selected="false" tabindex="-1" data-t="roles">3 · Role design matrix</button>
+  <button role="tab" id="tab-buy" aria-controls="p-buy" aria-selected="false" tabindex="-1" data-t="buy">4 · Buy vs build</button>
+  <button role="tab" id="tab-tracks" aria-controls="p-tracks" aria-selected="false" tabindex="-1" data-t="tracks">5 · Two parallel tracks</button>
+  <button role="tab" id="tab-score" aria-controls="p-score" aria-selected="false" tabindex="-1" data-t="score">6 · Scorecard</button>
+</nav>
+
+<section class="pane on" id="p-pdlc" role="tabpanel" aria-labelledby="tab-pdlc">
+  <h2>Brownfield PDLC map</h2>
+  <p class="lead">Optimize the cycle already in place. Click a phase to see what gets automated, one developer measure, one product measure, and an adjustable illustrative baseline to target.</p>
+  <div class="phases" id="phases" role="group" aria-label="PDLC phases"></div>
+  <article class="card detail" id="phase-detail" aria-live="polite"></article>
+</section>
+
+<section class="pane" id="p-loops" role="tabpanel" aria-labelledby="tab-loops" hidden>
+  <h2>Inner loop and outer loop</h2>
+  <p class="lead">Engineering teams move fast in the inner loop. Architects, platform and deployment keep the outer loop connected. The two meet on shared context, gates, and evidence-based approval.</p>
+  <div class="loops">
+    <article class="card loop">
+      <h3>Inner loop · engineering teams</h3>
+      <p>Developer Experience lives here: tooling, frameworks, and the context a team needs to build.</p>
+      <ul>
+        <li>Coding help, local tests, and review in the same workspace.</li>
+        <li>Shared templates so the governed route is the short one.</li>
+        <li>Journey cards and prior incidents attached to each story.</li>
+      </ul>
+    </article>
+    <article class="card loop">
+      <h3>Outer loop · architects and deployment</h3>
+      <p>Enterprise Architecture lives here: platform standards, release paths, and ecosystems that stay connected.</p>
+      <ul>
+        <li>Build and deploy as one ecosystem, using controls already in place.</li>
+        <li>Promotion rules that read the same quality score every team sees.</li>
+        <li>Financial data stays inside the regulated boundary.</li>
+      </ul>
+    </article>
+  </div>
+  <article class="card meet">
+    <h3>Where the loops meet</h3>
+    <p>Shared context, quality gates, and evidence-based approval. Enterprise Architecture sets the bar. Developer Experience makes that bar easy to follow.</p>
+    <ul>
+      <li>One context pack: journey, acceptance criteria, linked incidents, test data.</li>
+      <li>One gate: judge scores plus a named approver.</li>
+      <li>One evidence pack for Risk, Compliance, and the release owner.</li>
+    </ul>
+    <p class="tie">Human approval is made fast and easy by giving approvers objective, evidence-based metrics.</p>
+  </article>
+</section>
+
+<section class="pane" id="p-roles" role="tabpanel" aria-labelledby="tab-roles" hidden>
+  <h2>Role design matrix</h2>
+  <p class="lead">Starting hypotheses only. Choose Combine, Keep, or Keep separate. Author and approver stay split for regulated controls.</p>
+  <div class="card tw">
+    <table>
+      <thead><tr><th>Role</th><th>Starting hypothesis</th><th>Choice</th><th>Rationale</th></tr></thead>
+      <tbody id="roles"></tbody>
+    </table>
+  </div>
+  <p class="note" id="role-sum"></p>
+  <div id="role-flag" class="ok" role="status"></div>
+</section>
+
+<section class="pane" id="p-buy" role="tabpanel" aria-labelledby="tab-buy" hidden>
+  <h2>Buy vs build</h2>
+  <p class="lead">Illustrative scoring only. Adjust weights and scores. Higher is better. The fastest path is the one that fits the regulated ecosystem already in place.</p>
+  <div class="weights" id="weights"></div>
+  <div class="card tw">
+    <table class="buy">
+      <thead>
+        <tr>
+          <th>Capability</th>
+          <th>Path</th>
+          <th>Speed</th>
+          <th>Fit</th>
+          <th>Data control</th>
+          <th>Cost</th>
+          <th>Lock-in</th>
+          <th>Weighted</th>
+        </tr>
+      </thead>
+      <tbody id="buy-rows"></tbody>
+    </table>
+  </div>
+  <p class="note" id="buy-sum"></p>
+</section>
+
+<section class="pane" id="p-tracks" role="tabpanel" aria-labelledby="tab-tracks" hidden>
+  <h2>Two parallel tracks, 90 days</h2>
+  <p class="lead">The first track integrates with what is already in place. The second adds new AI-native capabilities. Both share one scorecard and checkpoints at 30, 60 and 90 days.</p>
+  <div class="tracks">
+    <article class="card track">
+      <h3>Track A · integrate and build on</h3>
+      <p class="lead">Brownfield quick wins on current platforms, pipelines, and controls.</p>
+      <ul>
+        <li>Attach journey context to work already in flight.</li>
+        <li>Turn on judge scores beside existing quality gates.</li>
+        <li>Give approvers the evidence pack they already expect.</li>
+      </ul>
+    </article>
+    <article class="card track">
+      <h3>Track B · new AI-native capabilities</h3>
+      <p class="lead">Creator and judge agents, shared rubrics, and a common evidence trail.</p>
+      <ul>
+        <li>Draft stories and tests from the journey card.</li>
+        <li>Score drafts against a rubric; engineers approve.</li>
+        <li>Feed incidents and CSAT back into the next cycle.</li>
+      </ul>
+    </article>
+  </div>
+  <div class="checks" role="group" aria-label="Checkpoints">
+    <button type="button" data-d="30" aria-pressed="true">Day 30</button>
+    <button type="button" data-d="60" aria-pressed="false">Day 60</button>
+    <button type="button" data-d="90" aria-pressed="false">Day 90</button>
+  </div>
+  <article class="card ckpt" id="ckpt" aria-live="polite"></article>
+</section>
+
+<section class="pane" id="p-score" role="tabpanel" aria-labelledby="tab-score" hidden>
+  <h2>Scorecard</h2>
+  <p class="lead">Illustrative baseline and target values. Move one to see the gap close. These figures are a working sample, not LPL data.</p>
+  <div class="score" id="score"></div>
+</section>
+
+<footer>
+  <p>Work sample by Sonia Malik. Illustrative, built from public information and our conversation; not LPL data, not affiliated with or endorsed by LPL Financial.</p>
+  <p>Sonia Malik · <a href="https://www.linkedin.com/in/sonia-malik-b059705" rel="noopener" data-contact>LinkedIn</a></p>
+</footer>
+</main>
+<script>
+(function(){
+var s=new URLSearchParams(location.search).get('src')||'';
+var base=location.pathname.replace(/\/(index|full)\.html$/,'/').replace(/\/$/,'');
+window.goatcounter={path:function(p){return location.pathname+(s?'?src='+s:'')}};
+function ev(n){if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:base+'/'+n+(s?'?src='+s:''),title:n,event:true});}
+document.addEventListener('click',function(e){
+  var t=e.target.closest&&e.target.closest('[role="tab"],[data-contact]');
+  if(!t||!window.goatcounter||!window.goatcounter.count)return;
+  var n=t.getAttribute('data-t')||(t.hasAttribute('data-contact')?'contact':'');
+  if(n)window.goatcounter.count({path:base+'/tab/'+n+(s?'?src='+s:''),title:'Tab: '+n,event:true});
+},true);
+
+var TABS=['pdlc','loops','roles','buy','tracks','score'];
+function showTab(name,focus){
+  TABS.forEach(function(id){
+    var on=id===name;
+    var btn=document.getElementById('tab-'+id);
+    var pane=document.getElementById('p-'+id);
+    btn.setAttribute('aria-selected',on?'true':'false');
+    btn.tabIndex=on?0:-1;
+    pane.classList.toggle('on',on);
+    pane.hidden=!on;
+  });
+  if(focus)document.getElementById('tab-'+name).focus();
+  history.replaceState(null,'',location.pathname+location.search+'#'+name);
+}
+document.querySelectorAll('nav.tabs button').forEach(function(btn){
+  btn.addEventListener('click',function(){showTab(btn.dataset.t);});
+  btn.addEventListener('keydown',function(e){
+    var i=TABS.indexOf(btn.dataset.t);
+    if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();showTab(TABS[(i+1)%TABS.length],true);}
+    if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();showTab(TABS[(i-1+TABS.length)%TABS.length],true);}
+    if(e.key==='Home'){e.preventDefault();showTab(TABS[0],true);}
+    if(e.key==='End'){e.preventDefault();showTab(TABS[TABS.length-1],true);}
+  });
+});
+var hash=location.hash.replace('#','');
+if(TABS.indexOf(hash)>=0)showTab(hash);
+
+var PHASES=[
+  {id:'discover',n:'Discover',auto:'Creator agents draft journey cards from research, cases and advisor notes. Judge agents score whether goal, intent and KPI are clear. A product owner validates.',dev:'Hours to a journey brief',px:'Share of work tied to a named journey',unitD:'h',unitP:'%',baseD:16,tgtD:6,baseP:35,tgtP:80,good:'Most new work starts from a journey card with a goal, intent and KPI.',minD:2,maxD:40,minP:10,maxP:100,lowerD:true},
+  {id:'define',n:'Define',auto:'Creator agents draft stories and acceptance criteria. Judge agents score them against a rubric. Engineers and the product owner approve.',dev:'Hours from brief to ready story',px:'Stories with a customer outcome attached',unitD:'h',unitP:'%',baseD:20,tgtD:8,baseP:40,tgtP:85,good:'A ready story carries journey, acceptance criteria and linked incidents.',minD:2,maxD:48,minP:10,maxP:100,lowerD:true},
+  {id:'build',n:'Build',auto:'Coding and review agents assist in the inner loop. Judge agents score the change. The engineer owns the merge.',dev:'Hours from first commit to review-ready',px:'Changes that keep the journey KPI in view',unitD:'h',unitP:'%',baseD:18,tgtD:6,baseP:45,tgtP:80,good:'Review-ready work arrives with tests, rubric scores and a named owner.',minD:2,maxD:40,minP:10,maxP:100,lowerD:true},
+  {id:'test',n:'Test',auto:'Creator agents draft cases. Judge agents review coverage. Quality gates block promotion when the score is short.',dev:'Hours to a trusted test result',px:'Escaped issues found by customers',unitD:'h',unitP:'idx',baseD:24,tgtD:8,baseP:100,tgtP:80,good:'A trusted result is ready the same day, with coverage and security checks attached.',minD:2,maxD:72,minP:50,maxP:140,lowerD:true,lowerP:true},
+  {id:'release',n:'Release',auto:'The pipeline builds an evidence pack: scores, tests, scans and the approver. Human approval is made fast and easy by giving approvers objective, evidence-based metrics.',dev:'Hours from ready build to production',px:'Advisor-facing changes shipped on the planned window',unitD:'h',unitP:'%',baseD:36,tgtD:8,baseP:60,tgtP:90,good:'A named approver decides the same day from the evidence pack.',minD:2,maxD:96,minP:20,maxP:100,lowerD:true},
+  {id:'operate',n:'Operate',auto:'Agents group incident patterns and draft the next test. On-call engineers decide the fix. NPS and CSAT return to Discover.',dev:'Hours to restore a customer journey',px:'CSAT after a production incident',unitD:'h',unitP:'pts',baseD:12,tgtD:4,baseP:72,tgtP:82,good:'Restore time falls, and the next cycle starts from the incident theme.',minD:1,maxD:48,minP:50,maxP:95,lowerD:true}
+];
+var phaseState={};
+PHASES.forEach(function(p){phaseState[p.id]={baseD:p.baseD,tgtD:p.tgtD,baseP:p.baseP,tgtP:p.tgtP};});
+var phasesEl=document.getElementById('phases');
+PHASES.forEach(function(p,i){
+  var b=document.createElement('button');
+  b.type='button';
+  b.setAttribute('aria-pressed',i===0?'true':'false');
+  b.dataset.id=p.id;
+  b.innerHTML='<small>Phase '+(i+1)+'</small><b>'+p.n+'</b>';
+  b.addEventListener('click',function(){renderPhase(p.id);});
+  phasesEl.appendChild(b);
+});
+function fmt(v,u){return v+(u==='%'?'%':u==='h'?' h':u==='pts'?'':' '+u);}
+function renderPhase(id){
+  var p=PHASES.filter(function(x){return x.id===id;})[0];
+  var st=phaseState[id];
+  [].forEach.call(phasesEl.children,function(b){b.setAttribute('aria-pressed',b.dataset.id===id?'true':'false');});
+  var gapD=p.lowerD?(st.baseD-st.tgtD):(st.tgtD-st.baseD);
+  var gapP=p.lowerP?(st.baseP-st.tgtP):(st.tgtP-st.baseP);
+  document.getElementById('phase-detail').innerHTML=
+    '<h3>'+p.n+'</h3>'+
+    '<p>'+p.auto+'</p>'+
+    '<div class="metrics">'+
+      '<div><small>Developer productivity · illustrative</small><b>'+fmt(st.baseD,p.unitD)+' → '+fmt(st.tgtD,p.unitD)+'</b><span>'+p.dev+'</span></div>'+
+      '<div><small>Product experience · illustrative</small><b>'+fmt(st.baseP,p.unitP)+' → '+fmt(st.tgtP,p.unitP)+'</b><span>'+p.px+'</span></div>'+
+    '</div>'+
+    '<div class="sliders">'+
+      '<label>Illustrative baseline · '+p.dev+' <input type="range" id="bd" min="'+p.minD+'" max="'+p.maxD+'" value="'+st.baseD+'" aria-valuetext="'+st.baseD+'"><span id="bdv">'+fmt(st.baseD,p.unitD)+'</span></label>'+
+      '<label>Illustrative target · '+p.dev+' <input type="range" id="td" min="'+p.minD+'" max="'+p.maxD+'" value="'+st.tgtD+'" aria-valuetext="'+st.tgtD+'"><span id="tdv">'+fmt(st.tgtD,p.unitD)+'</span></label>'+
+      '<label>Illustrative baseline · '+p.px+' <input type="range" id="bp" min="'+p.minP+'" max="'+p.maxP+'" value="'+st.baseP+'"><span id="bpv">'+fmt(st.baseP,p.unitP)+'</span></label>'+
+      '<label>Illustrative target · '+p.px+' <input type="range" id="tp" min="'+p.minP+'" max="'+p.maxP+'" value="'+st.tgtP+'"><span id="tpv">'+fmt(st.tgtP,p.unitP)+'</span></label>'+
+    '</div>'+
+    '<p class="good"><b>What good looks like.</b> '+p.good+' Illustrative gap now: developer '+gapD+', product '+gapP+'.</p>';
+  function bind(key,el){
+    document.getElementById(el).addEventListener('input',function(){
+      st[key]=+this.value;
+      var active=this.id;
+      renderPhase(id);
+      var next=document.getElementById(active);
+      if(next){next.focus();}
+    });
+  }
+  bind('baseD','bd');bind('tgtD','td');bind('baseP','bp');bind('tgtP','tp');
+}
+renderPhase('discover');
+
+var ROLES=[
+  {n:'Product owner',d:'Keep',why:'Owns the journey outcome and accepts the story.'},
+  {n:'Business analyst',d:'Combine',why:'Journey drafting can sit with the product owner once context is shared.'},
+  {n:'Developer',d:'Keep',why:'Owns the change, the merge, and the inner-loop quality.'},
+  {n:'QE',d:'Keep',why:'Holds the quality bar and reviews judge scores.'},
+  {n:'SDET',d:'Combine',why:'Test automation can sit with QE when frameworks are shared.'},
+  {n:'Architect',d:'Keep',why:'Owns outer-loop standards and platform fit.'},
+  {n:'Release manager',d:'Keep separate',why:'Approver stays distinct from the author of the change.'},
+  {n:'SRE / operations',d:'Keep',why:'Owns restore time, incidents and service health.'},
+  {n:'Risk / compliance partner',d:'Keep separate',why:'Control review stays independent of delivery authors.'}
+];
+var roleChoice={};
+ROLES.forEach(function(r){roleChoice[r.n]=r.d;});
+var rolesBody=document.getElementById('roles');
+ROLES.forEach(function(r){
+  var tr=document.createElement('tr');
+  tr.innerHTML='<td>'+r.n+'</td><td>'+r.d+' · starting hypothesis</td><td><div class="choice" role="radiogroup" aria-label="'+r.n+' design">'+
+    ['Combine','Keep','Keep separate'].map(function(c){
+      return '<label><input type="radio" name="role-'+r.n.replace(/\W/g,'')+'" value="'+c+'"'+(c===r.d?' checked':'')+'> '+c+'</label>';
+    }).join('')+'</div></td><td>'+r.why+'</td>';
+  rolesBody.appendChild(tr);
+  tr.querySelectorAll('input').forEach(function(inp){
+    inp.addEventListener('change',function(){roleChoice[r.n]=inp.value;updateRoles();});
+  });
+});
+function updateRoles(){
+  var counts={Combine:0,Keep:0,'Keep separate':0};
+  ROLES.forEach(function(r){counts[roleChoice[r.n]]++;});
+  document.getElementById('role-sum').textContent='Current mix: '+counts.Combine+' combine, '+counts.Keep+' keep, '+counts['Keep separate']+' keep separate. Defaults are starting hypotheses.';
+  var split=roleChoice['Release manager']==='Keep separate'&&roleChoice['Risk / compliance partner']==='Keep separate';
+  var flag=document.getElementById('role-flag');
+  if(split){flag.className='ok';flag.textContent='Separation of duties holds: author and approver stay distinct for regulated controls.';}
+  else{flag.className='warn';flag.textContent='Starting hypothesis: keep Release manager and Risk / compliance partner separate so author and approver stay distinct.';}
+}
+updateRoles();
+
+var CRIT=[
+  {id:'speed',n:'Speed to value',w:8},
+  {id:'fit',n:'Fit with the regulated ecosystem',w:9},
+  {id:'data',n:'Control of financial data',w:9},
+  {id:'cost',n:'Cost',w:6},
+  {id:'lock',n:'Lock-in risk',w:7}
+];
+var BUY=[
+  {n:'Coding assistants',buy:[5,4,3,3,3],build:[2,3,5,2,5]},
+  {n:'Eval tooling',buy:[4,4,4,3,3],build:[2,3,5,2,5]},
+  {n:'Agent platform',buy:[4,3,3,3,2],build:[2,4,5,2,5]},
+  {n:'Test data',buy:[3,3,3,3,3],build:[3,4,5,3,5]}
+];
+var weightsEl=document.getElementById('weights');
+CRIT.forEach(function(c,i){
+  var lab=document.createElement('label');
+  lab.innerHTML='<span>'+c.n+' <b id="wv'+i+'">'+c.w+'</b></span><input type="range" min="1" max="10" value="'+c.w+'" aria-label="Weight for '+c.n+'">';
+  weightsEl.appendChild(lab);
+  lab.querySelector('input').addEventListener('input',function(){c.w=+this.value;document.getElementById('wv'+i).textContent=c.w;renderBuy();});
+});
+function wscore(arr){
+  var num=0,den=0;
+  CRIT.forEach(function(c,i){num+=arr[i]*c.w;den+=c.w;});
+  return den?num/den:0;
+}
+function renderBuy(){
+  var body=document.getElementById('buy-rows');
+  body.innerHTML='';
+  var notes=[];
+  BUY.forEach(function(row,ri){
+    ['Buy','Build'].forEach(function(path,pi){
+      var scores=pi===0?row.buy:row.build;
+      var tr=document.createElement('tr');
+      var cells=scores.map(function(sc,si){
+        return '<td><input type="number" min="1" max="5" value="'+sc+'" aria-label="'+row.n+' '+path+' '+CRIT[si].n+'" data-r="'+ri+'" data-p="'+pi+'" data-s="'+si+'"></td>';
+      }).join('');
+      var ws=wscore(scores).toFixed(2);
+      tr.innerHTML='<td>'+(pi===0?row.n:'')+'</td><td>'+path+' · illustrative</td>'+cells+'<td class="ws">'+ws+'</td>';
+      body.appendChild(tr);
+    });
+    var wb=wscore(row.buy),wd=wscore(row.build);
+    notes.push(row.n+': '+(wb===wd?'tie':(wb>wd?'Buy':'Build'))+' leads on current weights');
+  });
+  body.querySelectorAll('input').forEach(function(inp){
+    inp.addEventListener('input',function(){
+      var r=+inp.dataset.r,p=+inp.dataset.p,s=+inp.dataset.s;
+      var v=Math.max(1,Math.min(5,+inp.value||1));
+      inp.value=v;
+      if(p===0)BUY[r].buy[s]=v;else BUY[r].build[s]=v;
+      var rows=body.querySelectorAll('tr');
+      BUY.forEach(function(row,ri){
+        rows[ri*2].querySelector('.ws').textContent=wscore(row.buy).toFixed(2);
+        rows[ri*2+1].querySelector('.ws').textContent=wscore(row.build).toFixed(2);
+      });
+      var notes=[];
+      BUY.forEach(function(row){
+        var wb=wscore(row.buy),wd=wscore(row.build);
+        notes.push(row.n+': '+(wb===wd?'tie':(wb>wd?'Buy':'Build'))+' leads on current weights');
+      });
+      document.getElementById('buy-sum').textContent='Illustrative result. '+notes.join('. ')+'.';
+    });
+  });
+  document.getElementById('buy-sum').textContent='Illustrative result. '+notes.join('. ')+'.';
+}
+renderBuy();
+
+var CK={
+  30:{h:'Day 30 · baseline and one journey',a:'Map where engineers lose time. Attach journey context to one live platform. Confirm the evidence Risk already requires.',b:'Stand up creator and judge drafts on that same journey, with engineers approving every output.',s:'Shared scorecard: lead time, defect trend, developer wait time, CSAT. All targets illustrative.'},
+  60:{h:'Day 60 · gates on the live path',a:'Quality scores sit beside the existing promotion gate. Approvers receive the evidence pack.',b:'Rubrics cover stories, tests and review. Approval deltas feed back to the agents.',s:'Shared scorecard reviewed with Enterprise Architecture and Developer Experience.'},
+  90:{h:'Day 90 · decide what to scale',a:'Second platform joins Track A if the evidence holds.',b:'Track B expands only where judge scores and human approvals agree.',s:'Shared scorecard: keep, adjust, or stop. Illustrative targets reset from the new baseline.'}
+};
+function showCk(d){
+  document.querySelectorAll('.checks button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.d===String(d)?'true':'false');});
+  var c=CK[d];
+  document.getElementById('ckpt').innerHTML='<h3>'+c.h+'</h3><p><b>Track A.</b> '+c.a+'</p><p><b>Track B.</b> '+c.b+'</p><p><b>Scorecard.</b> '+c.s+'</p>';
+}
+document.querySelectorAll('.checks button').forEach(function(b){b.addEventListener('click',function(){showCk(b.dataset.d);ev('checkpoint/'+b.dataset.d);});});
+showCk(30);
+
+var SCORE=[
+  {n:'Delivery speed',base:18,tgt:8,unit:' days',hint:'Illustrative lead time, idea to production'},
+  {n:'Quality',base:100,tgt:80,unit:' idx',hint:'Illustrative escaped-defect index'},
+  {n:'Developer experience',base:14,tgt:4,unit:' h',hint:'Illustrative wait for review-ready feedback'},
+  {n:'Customer CSAT / NPS',base:72,tgt:82,unit:'',hint:'Illustrative CSAT after a shipped journey'}
+];
+var scoreEl=document.getElementById('score');
+SCORE.forEach(function(m,i){
+  var d=document.createElement('article');
+  d.className='card sc';
+  d.innerHTML='<small>'+m.n+' · illustrative</small><b id="sv'+i+'">'+m.base+m.unit+' → '+m.tgt+m.unit+'</b><p>'+m.hint+'</p>'+
+    '<label>Baseline <input type="range" min="1" max="120" value="'+m.base+'" data-k="base" data-i="'+i+'"></label>'+
+    '<label>Target <input type="range" min="1" max="120" value="'+m.tgt+'" data-k="tgt" data-i="'+i+'"></label>'+
+    '<p id="sg'+i+'">Gap: '+(m.base-m.tgt)+'</p>';
+  scoreEl.appendChild(d);
+});
+scoreEl.querySelectorAll('input').forEach(function(inp){
+  inp.addEventListener('input',function(){
+    var i=+inp.dataset.i;
+    SCORE[i][inp.dataset.k]=+inp.value;
+    var m=SCORE[i];
+    document.getElementById('sv'+i).textContent=m.base+m.unit+' → '+m.tgt+m.unit;
+    document.getElementById('sg'+i).textContent='Gap: '+(m.base-m.tgt);
+  });
+});
+})();
+</script>
+<script>
+(function(){var s=new URLSearchParams(location.search).get('src')||'';
+window.goatcounter=window.goatcounter||{};
+window.goatcounter.path=function(p){return location.pathname+(s?'?src='+s:'')};})();
+</script>
+</body>
+</html>
