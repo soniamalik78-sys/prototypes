@@ -146,6 +146,39 @@ footer{margin:22px 0 26px;font-size:12.5px;color:var(--mut);border-top:1px solid
 footer a{color:var(--a)}
 @media(max-width:700px){.lad{grid-template-columns:minmax(0,1fr)}td:first-child{white-space:normal}}
 </style>
+<style>
+.per{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pc{padding:14px 16px;font-size:13.8px;display:flex;flex-direction:column;gap:7px}
+.pc h4{margin:0;font:700 18px Fraunces,Georgia,serif;color:var(--a2)}
+.pc .j{font-weight:600;color:var(--a)}
+.pc dl{margin:0;display:grid;grid-template-columns:88px minmax(0,1fr);gap:4px 8px}
+.pc dt{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);padding-top:2px}
+.pc dd{margin:0}
+.pc .pf{margin-top:auto;background:var(--gs);border-radius:8px;padding:7px 10px;font-size:13px}.pc .pf b{color:var(--g)}
+.one{margin-top:10px;background:var(--a2);color:#e3eef2;border-radius:12px;padding:11px 14px;font-size:14px}.one b{color:#fff}
+@media(max-width:900px){.per{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="sec"><h3>One PDLC, three customers: the top of the “I” <span class="ill">ILLUSTRATIVE JOURNEYS</span></h3>
+<div class="per">
+<div class="card pc"><h4>Advisors</h4><span class="j">Journey: prepare for a client review in minutes, not hours</span><dl>
+<dt>Goal · KPI</dt><dd>More time with clients · advisor time saved, adoption, advisor NPS</dd>
+<dt>Agents</dt><dd>Creator agents draft features for the advisor workspace and assistant; judges score them against an advisor-experience and compliance rubric</dd>
+<dt>Gate</dt><dd>Compliance rules for client communications; AI recommends, the advisor decides</dd></dl>
+<div class="pf"><b>Where I have done it:</b> S&amp;P Global’s AI decision support for analysts, where AI recommends and the analyst decides; time to a recommended rating −30% against benchmark in UAT.</div></div>
+<div class="card pc"><h4>Institutions</h4><span class="j">Journey: launch a bank’s or credit union’s wealth program on its own configuration</span><dl>
+<dt>Goal · KPI</dt><dd>Faster, safer program launches · time to onboard an institution, configuration defects, service levels</dd>
+<dt>Agents</dt><dd>Generate test suites for each institution’s configuration; judges check data segregation and branding rules</dd>
+<dt>Gate</dt><dd>Privacy and data isolation per institution; regression across configurations before every release</dd></dl>
+<div class="pf"><b>Where I have done it:</b> one reusable framework across 5 Prudential business units and two S&amp;P Global business units; regression 9 days → daily.</div></div>
+<div class="card pc"><h4>Individual investors</h4><span class="j">Journey: see progress toward my goals and act on it with my advisor</span><dl>
+<dt>Goal · KPI</dt><dd>Clarity and trust · investor CSAT, digital adoption, fewer calls for routine questions</dd>
+<dt>Agents</dt><dd>Draft and test investor-facing features; tag feedback to known issues before duplicates are logged</dd>
+<dt>Gate</dt><dd>Accessibility to current WCAG standards, security and plain-language checks; advice stays with the advisor</dd></dl>
+<div class="pf"><b>Where I have done it:</b> Audible: 550K new users from international launches and $50M+ revenue from the accessibility and non-functional CoE; Prudential’s unified customer dashboard behind the cross-sell program.</div></div>
+</div>
+<div class="one"><b>Same lifecycle, gates tuned to the persona’s risk.</b> One journey template, one set of standards and one scorecard; what changes per persona is the KPI, the controls at each gate and where the human decides.</div>
+</div>
+
 <div class="sec"><h3>Agent autonomy is earned, task by task <span class="ill">PROPOSED STANDARD</span></h3>
 <div class="lad">
 <div class="card"><span class="r" style="color:var(--a)">Level 1 · Assistive</span><b class="t">AI suggests, people act</b>Code completion, drafting, search over standards. Default for new tools and for anything touching client data until evaluated.</div>
