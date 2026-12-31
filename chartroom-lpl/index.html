@@ -35,6 +35,10 @@ button:disabled{cursor:not-allowed;opacity:.5}
 .who{display:flex;gap:8px;align-items:center;font-size:13px;border-radius:10px;padding:2px}
 .who select,.who input{background:#1b3a61;color:#fff;border:1px solid #2f5585;border-radius:8px;padding:6px 8px;min-height:36px;font-size:14px}
 .who input{width:120px}
+.wm{display:flex;gap:6px;align-items:center;font-size:12.5px}.wm select{background:#1b3a61;color:#fff;border:1px solid #2f5585;border-radius:8px;padding:5px 8px;min-height:34px;font-size:13.5px}
+#whoTxt{font-size:13px}#whoTxt b{color:#fff}
+.swu{background:#1b3a61;color:#fff;border:1px solid #2f5585;border-radius:8px;padding:6px 10px;font-size:12.5px;min-height:34px}
+.disc{background:#fbf1dc;color:#6b4a0a;font-size:12.5px;text-align:center;padding:5px 12px;border-bottom:1px solid #eed9a8}.disc a{color:#1d4e89;font-weight:600}
 .help{width:36px;height:36px;border-radius:50%;border:1px solid #2f5585;background:#1b3a61;color:#fff;font-weight:700}
 .shell{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:calc(100vh - 52px)}
 .side{background:#fff;border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:3px}
@@ -53,14 +57,16 @@ main{padding:16px 20px 30px;max-width:1260px;width:100%}
 @media(max-width:900px){.shell{grid-template-columns:minmax(0,1fr)}.side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:6px}.side a{flex:none}.side .sep,.side .foot{display:none}.who input{display:none}}
 </style>
 <div class="top noprint">
-<span class="brand">CHARTROOM<small>journeys → governed MVPs</small></span>
+<span class="brand">CHARTROOM<small>Model “I” · journeys → governed MVPs</small></span>
 <span class="ws" title="Sample workspace with illustrative data">Workspace: <b>LPL · sample</b></span>
 <span class="sp"></span>
-<span class="who" id="whoBox"><label for="role">Acting as</label><select id="role"></select><input id="uname" placeholder="Your name" aria-label="Your name"></span>
+<span class="wm" id="wmBox"><label for="wm">Work management</label><select id="wm"><option>Jira</option><option>Azure DevOps</option></select></span><span class="who" id="whoBox"><span id="whoTxt"></span><button class="swu" id="swu">Switch user</button></span>
 <button class="help" id="helpBtn" title="Take the tour" aria-label="Take the tour">?</button>
 </div>
+<div class="disc noprint">Demo with sample data · Not affiliated with or endorsed by LPL Financial · Judge agent is a rule-based demo · <a href="#" id="rst2">Reset demo</a></div>
 <div class="shell">
 <nav class="side noprint" id="side">
+<a href="#home" data-v="home">Start here</a>
 <a href="#portfolio" data-v="portfolio">Portfolio <span class="n" id="cntJ">0</span></a>
 <a href="#create" data-v="create" id="navNew">New journey</a>
 <a href="#journey" data-v="journey" id="navJ">Current journey</a>
@@ -95,6 +101,40 @@ main{padding:16px 20px 30px;max-width:1260px;width:100%}
 .tw{overflow-x:auto}
 @media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{flex-wrap:wrap}.flow div{flex:1 1 30%}.hidem{display:none}}
 </style>
+<style>
+.hs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:14px}
+.hp{padding:14px 16px}
+.hp h2{font-size:17px;margin-bottom:2px}.hp .sub{font-size:13px;color:var(--mut);margin-bottom:10px}
+.stepn{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--a);color:#fff;font:700 12.5px Inter;align-items:center;justify-content:center;margin-right:6px;vertical-align:2px}
+.psel{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;min-height:46px;background:#fff}
+.pdesc{font-size:13px;color:var(--mut);margin-top:6px}
+.addp{display:none;margin-top:10px;gap:8px;flex-direction:column}
+.addp.on{display:flex}
+.jg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.jcard{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;text-align:left;min-height:96px;display:flex;flex-direction:column;gap:4px}
+.jcard:hover{border-color:var(--a)}.jcard.on{border-color:var(--a);background:var(--soft);box-shadow:0 2px 0 var(--a)}
+.jcard b{font-size:14px}.jcard span{font-size:12px;color:var(--mut)}
+.jcard.add{border-style:dashed;align-items:center;justify-content:center;color:var(--a);font-weight:600}
+.fr{margin-top:14px;padding:14px 16px;display:none}.fr.on{display:block}
+.frg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+.fri{border-radius:10px;padding:9px 11px;font-size:13.5px;background:var(--rs);color:#7a1d14}
+.fri small{display:block;font-size:11px;color:var(--mut);margin-top:3px}
+.fri.u{background:var(--golds);color:#5d420b}
+.fra{display:flex;gap:8px;flex-wrap:wrap}.fra input{flex:1 1 260px}
+.mi{font-size:12.5px;color:var(--mut);margin-bottom:10px}.mi b{color:var(--a2)}
+@media(max-width:900px){.hs{grid-template-columns:minmax(0,1fr)}.frg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-home">
+<div class="vh"><div><h1>Start here</h1><p class="mi">Built on <b>Model “I”</b>: customer centricity on top, engineering excellence underneath, AI-augmented teams in between.</p></div></div>
+<div class="hs">
+<div class="card hp" id="homePers"><h2><span class="stepn">1</span>Who is the customer?</h2><div class="sub">Pick a persona, or add one.</div>
+<label class="l" for="psel">Customer persona</label><select class="psel" id="psel"></select><div class="pdesc" id="pdesc"></div>
+<div class="addp" id="addp"><input type="text" id="np_n" placeholder="Persona name, e.g. Retirement plan sponsor"><input type="text" id="np_d" placeholder="What they want, in one line"><button class="btn p" id="np_s">Add persona</button></div></div>
+<div class="card hp" id="homeJ"><h2><span class="stepn">2</span>Pick a journey</h2><div class="sub" id="jsub">Existing journeys for this customer. Add more anytime.</div><div class="jg" id="jg"></div></div>
+</div>
+<div class="card fr" id="homeFr"></div>
+</section>
+
 <section class="view" id="v-portfolio">
 <div class="vh"><div><h1>Journey portfolio</h1><p>Every customer journey, from idea to outcome.</p></div><a class="btn p" href="#create" id="newBtn" style="text-decoration:none;display:inline-flex;align-items:center">+ New journey</a></div>
 <div class="kpis" id="pk"></div>
@@ -124,12 +164,12 @@ textarea{min-height:64px;resize:vertical}
 <div class="gaps" id="gapBox" style="display:none"></div>
 <form id="jf" onsubmit="return false"><div class="three">
 <fieldset class="f1"><legend>1 · Customer experience</legend>
-<div class="fl"><label class="l" for="f_per">Customer</label><select class="in" id="f_per"><option value="advisor">Advisor</option><option value="institution">Institution</option><option value="investor">Individual investor</option></select></div>
+<div class="fl"><label class="l" for="f_per">Customer</label><select class="in" id="f_per"></select></div>
 <div class="fl"><label class="l" for="f_title">Journey name</label><input type="text" id="f_title"></div>
 <div class="fl"><label class="l" for="f_need">Need, in their words</label><textarea id="f_need" placeholder="I want to… so that…"></textarea></div>
 <div class="fl"><label class="l" for="f_goal">Goal</label><input type="text" id="f_goal"></div>
 <div class="fl"><label class="l" for="f_opp">Opportunity</label><input type="text" id="f_opp"></div>
-<div class="fl"><label class="l" for="f_pains">Pain points</label><input type="text" id="f_pains" placeholder="comma separated"></div>
+<div class="fl"><label class="l" for="f_pains">Friction points</label><input type="text" id="f_pains" placeholder="comma separated"></div>
 <div class="fl"><label class="l" for="f_kpi">KPIs</label><input type="text" id="f_kpi" placeholder="Task success 60→85%; Calls 100→70"><div class="tip">name baseline→target, separated by ;</div></div>
 </fieldset>
 <fieldset class="f2"><legend>2 · Business process</legend>
@@ -214,7 +254,7 @@ summary{font-weight:600;font-size:13.8px;cursor:pointer}
 @media(max-width:800px){.cal{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="view" id="v-evidence">
-<div class="vh"><div><h1>Governance evidence</h1><p>Every score, decision and export, chained so any change is detectable.</p></div><div class="chain noprint"><button class="btn g" id="vchain">Verify chain</button><button class="btn g" id="exJ">Export JSON</button><button class="btn g" id="exC">Export CSV</button><button class="btn g" id="prt">Print evidence pack</button></div></div>
+<div class="vh"><div><h1>Governance evidence</h1><p>Every score, decision and export, hash-chained so edits to recorded entries are detectable.</p></div><div class="chain noprint"><button class="btn g" id="vchain">Verify chain</button><button class="btn g" id="exJ">Export JSON</button><button class="btn g" id="exC">Export CSV</button><button class="btn g" id="prt">Print evidence pack</button></div></div>
 <div class="chain" id="cst"></div>
 <div class="card cal" id="cal"></div>
 <div class="card tw"><table class="tbl" id="etbl"></table></div>
@@ -227,7 +267,7 @@ summary{font-weight:600;font-size:13.8px;cursor:pointer}
 </section>
 
 <style>
-.dl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;position:relative;margin-top:22px}
+.dl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;position:relative;margin-top:34px}
 .dl .lp{position:absolute;top:-20px;height:14px;border:2px solid;border-bottom:0;border-radius:8px 8px 0 0;font:700 10.5px Inter;letter-spacing:.05em;text-transform:uppercase;text-align:center;line-height:0}
 .dl .lp span{background:var(--bg);padding:0 6px;position:relative;top:-1px}
 .dp{padding:10px 11px;font-size:13px}
@@ -274,6 +314,23 @@ summary{font-weight:600;font-size:13.8px;cursor:pointer}
 <div class="printonly" id="printArea"></div>
 </main></div>
 <div class="toast" id="toast"></div>
+<style>
+.si{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#0f2a4a,#1d4e89);display:none;align-items:center;justify-content:center;padding:16px}
+.si.on{display:flex}
+.sic{background:#fff;border-radius:18px;padding:22px 24px;width:min(460px,100%);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.sic .b{font:700 20px Fraunces,Georgia,serif;letter-spacing:.08em;color:var(--a2)}
+.sic p{font-size:13.5px;color:var(--mut);margin:4px 0 14px}
+.sso{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut);margin-bottom:10px}
+.sso span{background:var(--soft);color:var(--a);font-weight:700;border-radius:6px;padding:3px 8px}
+.ul{display:grid;gap:6px}
+.ul button{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;text-align:left;min-height:48px;font-size:14.5px}
+.ul button:hover{border-color:var(--a);background:#f7faff}.ul small{color:var(--mut);font-size:12.5px}
+.sinote{font-size:11.5px;color:var(--mut);margin-top:12px;line-height:1.45}
+</style>
+<div class="si" id="si" role="dialog" aria-modal="true" aria-label="Sign in"><div class="sic"><div class="b">CHARTROOM</div><p>Sign in to the LPL sample workspace.</p>
+<div class="sso"><span>SSO</span>Single sign-on · demo directory</div><div class="ul" id="ul"></div>
+<div class="sinote">Demo identities, one role each. In production this is your identity provider (for example Okta) over SAML or OIDC, with roles from your directory groups. Sample data only; not affiliated with LPL Financial.</div></div></div>
+
 
 <style>
 .tourBg{position:fixed;inset:0;background:rgba(10,20,35,.45);z-index:80;display:none}
@@ -289,7 +346,9 @@ summary{font-weight:600;font-size:13.8px;cursor:pointer}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2600)};
-const PN={advisor:'Advisor',institution:'Institution',investor:'Individual investor'};
+let PN={advisor:'Advisor',institution:'Individual investor'};PN={advisor:'Advisor',institution:'Institution',investor:'Individual investor'};
+const PERS0=[{k:'advisor',n:'Advisor',d:'Independent advisors who own their practice'},{k:'institution',n:'Institution',d:'Banks and credit unions running wealth programs'},{k:'investor',n:'Individual investor',d:'People whose money an advisor manages'}];
+const USERS=[{id:'u1',n:'Alex Chen',r:'Product owner'},{id:'u2',n:'Priya Nair',r:'Enterprise architect'},{id:'u3',n:'Jordan Lee',r:'Compliance partner'},{id:'u4',n:'Sam Rivera',r:'Engineering lead'},{id:'u5',n:'Morgan Blake',r:'Executive'}];
 const ROLES=['Product owner','Enterprise architect','Compliance partner','Engineering lead','Executive'];
 const K=(n,b,t,u='')=>({n,b,t,u});
 const S=(s,o,sys,nw=false)=>({s,o,sys,nw});
@@ -313,23 +372,23 @@ steps:[S('Start transfer','Investor','Investor app'),S('Verify bank','Investor',
 {id:'INV-3',per:'investor',owner:'',title:'Get my tax documents and year-end statements',need:'Every tax season I hunt for forms and call when one is missing.',goal:'Find every form fast',opp:'Notify when each form is ready',pains:['Forms hard to find','Corrected forms confuse'],kpi:[K('Find-a-form success',60,85,'%'),K('Tax-season call index',100,70,'')],nps:2,
 steps:[S('Form ready notice','','Notifications',true),S('Find documents','Investor','Investor app'),S('Download','Investor','Document service'),S('Ask a question','','Contact center')],guard:['Records retention'],data:'',nfr:['Peak load in February'],obs:[],seedStatus:'Draft'}];
 const DEF_RUBRIC={v:1,at:'Seed',by:'System',pass:80,dims:[
-{n:'Customer outcome',d:'Need in their words, goal, 2+ pains, opportunity',w:20},
+{n:'Customer outcome',d:'Need in their words, goal, 2+ friction points, opportunity',w:20},
 {n:'Measurable KPIs',d:'3 KPIs with baseline and target',w:20},
 {n:'Business process',d:'4+ steps, each with an owner',w:15},
 {n:'Controls and compliance',d:'2+ guardrails, data classification, a human decision point',w:20},
 {n:'Brownfield fit',d:'A system for every step, mostly existing',w:15},
 {n:'Run signals',d:'2+ signals and 2+ non-functional needs',w:10}]};
-const KEY='chartroom.v2';
+const KEY='chartroom.v3';
 let ST=null;
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
 function now(){return new Date().toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})}
 async function sha(t){if(!(window.crypto&&crypto.subtle))return'nocrypto'+t.length;const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 const body=r=>JSON.stringify({seq:r.seq,at:r.at,journey:r.journey,ver:r.ver,action:r.action,actor:r.actor,detail:r.detail,rubric:r.rubric,prev:r.prev});
-const actorName=()=>((ST.name||'').trim()||'Reviewer')+' · '+ST.role;
+const actorName=()=>(ST.user?ST.user.n:'Reviewer')+' · '+ST.role;
 async function addEv(j,action,detail,actor){const prev=ST.ev.length?ST.ev[ST.ev.length-1].hash:'GENESIS';const r={seq:ST.ev.length+1,at:now(),journey:j?j.id:'-',ver:j?j.ver:0,action,actor:actor||actorName(),detail,rubric:'R'+ST.rubric.v,prev};r.hash=await sha(body(r));ST.ev.push(r);persist();counts()}
 const nk=k=>k&&typeof k.b==='number'&&typeof k.t==='number'&&!isNaN(k.b)&&!isNaN(k.t);
 const DIMF=[
-j=>{let s=0,g=[];j.need&&j.need.length>20?s+=30:g.push('the need in their words');j.goal?s+=25:g.push('a goal');(j.pains||[]).length>=2?s+=25:g.push('2+ pain points');j.opp?s+=20:g.push('an opportunity');return[s,g]},
+j=>{let s=0,g=[];j.need&&j.need.length>20?s+=30:g.push('the need in their words');j.goal?s+=25:g.push('a goal');(j.pains||[]).length>=2?s+=25:g.push('2+ friction points');j.opp?s+=20:g.push('an opportunity');return[s,g]},
 j=>{const c=(j.kpi||[]).filter(nk).length;return[Math.min(100,c*34),c<3?[`${3-c} more KPI${3-c>1?'s':''} with numbers`]:[]]},
 j=>{const st=j.steps||[],o=st.filter(x=>x.o).length,g=[];if(st.length<4)g.push('4+ steps');if(o<st.length)g.push(`owners for ${st.length-o} step${st.length-o>1?'s':''}`);return[(st.length>=4?40:st.length*10)+(st.length?Math.round(o/st.length*60):0),g]},
 j=>{let s=0,g=[];(j.guard||[]).length>=2?s+=40:g.push('2+ guardrails');j.data?s+=30:g.push('a data classification');(j.guard||[]).some(x=>/decid|human|approv|consent|review/i.test(x))||(j.steps||[]).some(x=>/advisor|supervisor|compliance/i.test(x.o))?s+=30:g.push('a human decision point');return[s,g]},
@@ -339,7 +398,7 @@ function judge(j,R){R=R||ST.rubric;const d=R.dims.map((x,i)=>{const[s,g]=DIMF[i]
 const reqRoles=j=>['Product owner',...((j.steps||[]).some(x=>x.nw)?['Enterprise architect']:[]),...(/PII/i.test(j.data||'')?['Compliance partner']:[])];
 const kv=k=>Math.abs(k.t-k.b)/(Math.max(k.b,k.t)||1)*100;
 function priority(j){const ck=(j.kpi||[]).filter(nk),st=j.steps||[];const val=Math.min(100,Math.round(ck.reduce((a,k)=>a+kv(k),0)/(ck.length||1)+(j.nps||0)*3));const nw=st.filter(x=>x.nw).length;return{val,nw,n:st.length,p:Math.max(0,Math.min(100,Math.round(val*.7+(100-nw/(st.length||1)*100)*.3)))}}
-async function seed(){ST={j:[],ev:[],rubric:JSON.parse(JSON.stringify(DEF_RUBRIC)),rhist:[JSON.parse(JSON.stringify(DEF_RUBRIC))],role:'Product owner',name:'',toured:false,cur:null,jtab:1,editId:null};
+async function seed(){ST={j:[],ev:[],rubric:JSON.parse(JSON.stringify(DEF_RUBRIC)),rhist:[JSON.parse(JSON.stringify(DEF_RUBRIC))],role:'Product owner',name:'',user:null,personas:JSON.parse(JSON.stringify(PERS0)),wm:'Jira',hp:'advisor',toured:false,cur:null,jtab:1,editId:null};
 const order=['Draft','Scored','Approved','MVP','Live'];
 for(const s of SEED){const j=JSON.parse(JSON.stringify(s));delete j.seedStatus;j.ver=1;j.status='Draft';j.versions=[];j.approvals={};j.actual={};ST.j.push(j);const tgt=order.indexOf(s.seedStatus);
 if(tgt>=1){const r=judge(j);j.score=r.t;j.versions.push({v:1,score:r.t,at:'Sample'});j.status='Scored';await addEv(j,'Judge scored',{score:r.t,rec:r.rec},'Judge agent')}
@@ -348,26 +407,53 @@ if(tgt>=3){j.status='MVP';await addEv(j,'MVP created',{features:j.steps.length},
 if(s.seedReject){const[role,c]=s.seedReject;j.approvals['Product owner']={d:'Approved',by:'Sample reviewer · Product owner',c:'Strong value case.'};await addEv(j,'Human decision',{decision:'Approved',judge:j.score,agrees:true},'Sample reviewer · Product owner');j.approvals[role]={d:'Not approved',by:'Sample reviewer · '+role,c};await addEv(j,'Human decision',{decision:'Not approved',judge:j.score,agrees:false,comment:c},'Sample reviewer · '+role);j.status='Revise';await addEv(j,'Sent back for revision',{by:role},'System')}
 if(tgt>=4){j.status='Live';await addEv(j,'Marked live',{},'Sample reviewer · Engineering lead');j.actual={...s.actual};await addEv(j,'Outcome recorded',{...j.actual},'Sample reviewer · Engineering lead')}}
 persist()}
-async function init(){let raw=null;try{raw=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(raw&&raw.j&&raw.ev){ST=raw;return}await seed()}
-const VIEWS=['portfolio','create','journey','evidence','outcomes','delivery','rubric','integrations'];
+async function init(){let raw=null;try{raw=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(raw&&raw.j&&raw.ev){ST=raw;ST.personas=ST.personas||JSON.parse(JSON.stringify(PERS0));ST.wm=ST.wm||'Jira';ST.hp=ST.hp||'advisor';return}await seed()}
+const syncPN=()=>{PN=Object.fromEntries(ST.personas.map(p=>[p.k,p.n]))};
+const VIEWS=['home','portfolio','create','journey','evidence','outcomes','delivery','rubric','integrations'];
 function counts(){$('cntJ').textContent=ST.j.length;$('cntE').textContent=ST.ev.length}
 const cur=()=>ST.j.find(x=>x.id===ST.cur);
-function route(){let v=location.hash.slice(1)||'portfolio';if(!VIEWS.includes(v))v='portfolio';if(v==='journey'&&!cur())v='portfolio';
+function route(){let v=location.hash.slice(1)||'home';if(!VIEWS.includes(v))v='home';if(v==='journey'&&!cur())v='home';
 document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('#side a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
 $('navJ').style.display=cur()?'flex':'none';if(cur())$('navJ').textContent=cur().id+' · current';
-({portfolio:rPort,create:rCreate,journey:rJourney,evidence:rEv,outcomes:rOut,delivery:rDel,rubric:rRub,integrations:rInt})[v]();window.scrollTo(0,0)}
+({home:rHome,portfolio:rPort,create:rCreate,journey:rJourney,evidence:rEv,outcomes:rOut,delivery:rDel,rubric:rRub,integrations:rInt})[v]();window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 function open(id,tab){ST.cur=id;ST.jtab=tab||1;persist();if(location.hash==='#journey')route();else location.hash='journey'}
-$('role').innerHTML=ROLES.map(r=>`<option>${r}</option>`).join('');
-$('role').onchange=e=>{ST.role=e.target.value;persist();toast('Acting as '+ST.role);route()};
-$('uname').oninput=e=>{ST.name=e.target.value;persist()};
-$('rst').onclick=async e=>{e.preventDefault();try{localStorage.removeItem(KEY)}catch(x){}await seed();ST.toured=true;persist();$('role').value=ST.role;counts();location.hash='portfolio';route();toast('Demo data reset')};
+function signIn(u){ST.user=u;ST.role=u.r;ST.name=u.n;persist();$('si').classList.remove('on');who();toast('Signed in as '+u.n+' · '+u.r);route();if(!ST.toured)setTimeout(()=>tour(0),500)}
+function who(){$('whoTxt').innerHTML=ST.user?`<b>${esc(ST.user.n)}</b> · ${esc(ST.user.r)}`:'Not signed in'}
+function showSI(){$('ul').innerHTML=USERS.map(u=>`<button data-u="${u.id}"><span><b>${u.n}</b><br><small>${u.r}</small></span><small>Sign in →</small></button>`).join('');$('si').classList.add('on');setTimeout(()=>$('ul').querySelector('button')?.focus(),50)}
+$('ul').onclick=e=>{const b=e.target.closest('button');if(b)signIn(USERS.find(u=>u.id===b.dataset.u))};
+$('swu').onclick=showSI;
+$('wm').onchange=e=>{ST.wm=e.target.value;persist();toast('Work management: '+ST.wm);route()};
+$('rst2').onclick=e=>{e.preventDefault();$('rst').click()};
+$('rst').onclick=async e=>{e.preventDefault();const u=ST.user;try{localStorage.removeItem(KEY)}catch(x){}await seed();ST.toured=true;ST.user=u;if(u){ST.role=u.r;ST.name=u.n}persist();syncPN();counts();who();location.hash='home';route();toast('Demo data reset')};
 const can=a=>({create:['Product owner'],edit:['Product owner'],score:['Product owner','Enterprise architect','Compliance partner'],mvp:['Product owner'],live:['Engineering lead'],outcome:['Engineering lead','Product owner'],rubric:['Enterprise architect','Compliance partner'],backlog:['Product owner','Engineering lead']}[a]||[]).includes(ST.role);
-const deny=a=>`title="Acting as ${ST.role}: cannot ${a}"`;
+const deny=a=>`title="Signed in as ${ST.role}: cannot ${a}. Use Switch user."`;
 const SC={Draft:'c-m',Scored:'c-a',Revise:'c-r',Approved:'c-g',MVP:'c-b',Live:'c-x'};
 const pill=s=>`<span class="chip ${SC[s]||'c-m'}">${s}</span>`;
 const scol=v=>v>=80?'var(--g)':v>=60?'var(--gold)':'var(--r)';
 let pfil='all';
+
+function frFor(j,role){const st=j.steps||[],nw=st.filter(x=>x.nw),ex=st.filter(x=>!x.nw&&x.sys);
+const F={'Product owner':(j.pains||[]).slice(0,3).map(p=>[p,'Customer friction']),
+'Engineering lead':[[`Context spread across ${ex.length} existing systems`,'Inner loop'],[nw.length?`New build: ${nw.map(x=>x.sys).join(', ')}`:'No new build; integration work only','Inner loop'],['Tests and test data assembled by hand','Inner loop']],
+'Enterprise architect':[[`${ex.length} integrations with existing platforms`,'Outer loop'],[nw.length?`Does ${nw[0].sys} fit the shared platform?`:'Reuse confirmed on existing platforms','Outer loop'],['Release evidence gathered for meetings','Outer loop']],
+'Compliance partner':[[j.data?`Data: ${j.data}`:'No data classification yet','Controls'],[(j.guard||[])[0]?`Control to prove: ${j.guard[0]}`:'No guardrails defined','Controls'],['Evidence assembled manually for audits','Controls']],
+'Executive':[[`Value case: priority ${priority(j).p}/100`,'Portfolio'],['Outcomes not visible after go-live','Portfolio'],['Hard to compare journeys across teams','Portfolio']]};
+return F[role]||F['Product owner']}
+function rHome(){syncPN();const ps=ST.personas;$('psel').innerHTML=ps.map(p=>`<option value="${esc(p.k)}">${esc(p.n)}</option>`).join('')+'<option value="__add">+ Add a customer persona</option>';
+if(!ps.find(p=>p.k===ST.hp))ST.hp=ps[0].k;$('psel').value=ST.hp;const P=ps.find(p=>p.k===ST.hp);$('pdesc').textContent=P?P.d:'';$('addp').classList.remove('on');
+const js=ST.j.filter(j=>j.per===ST.hp);$('jsub').textContent=`${js.length} journey${js.length===1?'':'s'} for ${P?P.n.toLowerCase():'this customer'}. Add more anytime.`;
+$('jg').innerHTML=js.map(j=>`<button class="jcard ${ST.cur===j.id?'on':''}" data-id="${esc(j.id)}"><b>${esc(j.title)}</b><span>${pill(j.status)} ${j.score!=null?'· judge '+j.score:''}</span><span>${esc((j.kpi||[])[0]?(j.kpi[0].n+': '+j.kpi[0].b+'→'+j.kpi[0].t+(j.kpi[0].u||'')):'')}</span></button>`).join('')+`<button class="jcard add" id="addJ">+ Add a journey</button>`;
+const sel=ST.j.find(j=>j.id===ST.cur&&j.per===ST.hp);const fr=$('homeFr');if(!sel){fr.classList.remove('on');return}
+const role=ST.role,mine=(sel.friction||[]);
+fr.classList.add('on');fr.innerHTML=`<h2 style="font-size:17px"><span class="stepn">3</span>Friction points in “${esc(sel.title)}” for you as ${esc(role)}</h2><div class="hint">Based on your sign-in role. Add what you see; it feeds the journey and the judge.</div>
+<div class="frg">${frFor(sel,role).map(f=>`<div class="fri">${esc(f[0])}<small>${esc(f[1])}</small></div>`).join('')}${mine.map(f=>`<div class="fri u">${esc(f.t)}<small>${esc(f.by)} · ${esc(f.at)}</small></div>`).join('')}</div>
+<div class="fra"><input type="text" id="frIn" placeholder="Add a friction point you see in this journey" aria-label="Add a friction point"><button class="btn g" id="frAdd" ${ST.role==='Executive'?'disabled title="Executives view only"':''}>Add</button><button class="btn p" id="goJ">Open the journey →</button></div>`;
+$('frAdd').onclick=async()=>{const t=$('frIn').value.trim();if(t.length<5)return toast('Describe the friction point');sel.friction=sel.friction||[];sel.friction.push({t,by:actorName(),at:now(),role});if(ST.role==='Product owner'){sel.pains=sel.pains||[];if(!sel.pains.includes(t))sel.pains.push(t)}await addEv(sel,'Friction point added',{role,text:t});persist();toast('Friction point added');rHome()};
+$('goJ').onclick=()=>open(sel.id,1)}
+$('psel').onchange=e=>{if(e.target.value==='__add'){$('addp').classList.add('on');$('np_n').focus();e.target.value=ST.hp;return}ST.hp=e.target.value;ST.cur=null;persist();rHome()};
+$('np_s').onclick=()=>{const n=$('np_n').value.trim(),d=$('np_d').value.trim();if(n.length<3)return toast('Name the persona');const k='p'+Date.now().toString(36);ST.personas.push({k,n,d:d||'New customer persona'});ST.hp=k;ST.cur=null;persist();syncPN();$('np_n').value='';$('np_d').value='';toast('Persona added: '+n);rHome()};
+$('jg').onclick=e=>{if(e.target.closest('#addJ')){ST.editId=null;persist();location.hash='create';return}const b=e.target.closest('.jcard');if(b){ST.cur=b.dataset.id;persist();rHome();setTimeout(()=>$('homeFr').scrollIntoView({behavior:'smooth',block:'nearest'}),50)}};
 function rPort(){const J=ST.j,ord=['Draft','Scored','Revise','Approved','MVP','Live'];
 const sc=J.filter(j=>j.score!=null),avg=sc.length?Math.round(sc.reduce((a,j)=>a+j.score,0)/sc.length):null;
 const hd=ST.ev.filter(e=>e.action==='Human decision'),agr=hd.length?Math.round(hd.filter(e=>e.detail.agrees).length/hd.length*100):null;
@@ -384,26 +470,27 @@ $('ptbl').onkeydown=e=>{const r=e.target.closest('tr.rw');if(r&&e.key==='Enter')
 let editing=null;
 const F=['f_per','f_title','f_need','f_goal','f_opp','f_pains','f_kpi','f_steps','f_guard','f_owner','f_sys','f_data','f_nfr','f_obs'];
 function toForm(j){$('f_per').value=j.per;$('f_title').value=j.title;$('f_need').value=j.need;$('f_goal').value=j.goal||'';$('f_opp').value=j.opp||'';$('f_pains').value=(j.pains||[]).join(', ');$('f_kpi').value=(j.kpi||[]).map(k=>`${k.n} ${k.b}→${k.t}${(k.u||'').trim()}`).join('; ');$('f_steps').value=(j.steps||[]).map(s=>`${s.s} / ${s.o||''}`).join('\n');$('f_guard').value=(j.guard||[]).join(', ');$('f_owner').value=j.owner||'';$('f_sys').value=(j.steps||[]).map(s=>s.sys+(s.nw?'*':'')).join(', ');$('f_data').value=j.data||'';$('f_nfr').value=(j.nfr||[]).join(', ');$('f_obs').value=(j.obs||[]).join(', ')}
-function rCreate(){editing=ST.editId?ST.j.find(x=>x.id===ST.editId):null;
+function rCreate(){editing=ST.editId?ST.j.find(x=>x.id===ST.editId):null;$('f_per').innerHTML=ST.personas.map(p=>`<option value="${esc(p.k)}">${esc(p.n)}</option>`).join('');if(!editing)setTimeout(()=>{$('f_per').value=ST.hp||'advisor'},0);
 $('cTitle').textContent=editing?`Revise ${editing.id} → v${editing.ver+1}`:'New journey';$('cSub').textContent=editing?'Fix the gaps the judge found, then save to rescore.':'Three parts. Saves to the workspace store.';
 F.forEach(f=>$(f).classList.remove('bad'));
-if(editing){toForm(editing);const r=judge(editing),gp=r.d.filter(d=>d.g.length);$('gapBox').style.display=gp.length?'block':'none';$('gapBox').innerHTML=`<b>Judge found ${gp.length} gap${gp.length>1?'s':''} in v${editing.ver}:</b> `+gp.map(d=>`${d.n}: add ${esc(d.g.join(', '))}`).join(' · ');
+if(editing){toForm(editing);if(['Approved','MVP','Live'].includes(editing.status)||editing.released){$('gapBox').style.display='block'}const r=judge(editing),gp=r.d.filter(d=>d.g.length);$('gapBox').style.display=gp.length?'block':'none';$('gapBox').innerHTML=`<b>Judge found ${gp.length} gap${gp.length>1?'s':''} in v${editing.ver}:</b> `+gp.map(d=>`${d.n}: add ${esc(d.g.join(', '))}`).join(' · ');
+if(['Approved','MVP','Live'].includes(editing.status))$('gapBox').innerHTML=`<b>v${editing.ver} is ${editing.status.toLowerCase()}.</b> Saving creates v${editing.ver+1} in review; v${editing.ver} stays ${editing.status.toLowerCase()} until v${editing.ver+1} is approved.`+(gp.length?'<br>':'')+(gp.length?$('gapBox').innerHTML:'');
 const map={'Customer outcome':['f_need','f_goal','f_pains','f_opp'],'Measurable KPIs':['f_kpi'],'Business process':['f_steps'],'Controls and compliance':['f_guard','f_data'],'Brownfield fit':['f_sys'],'Run signals':['f_obs','f_nfr']};gp.forEach(d=>(map[d.n]||[]).forEach(f=>$(f).classList.add('bad')))}
 else{$('jf').reset();$('gapBox').style.display='none'}
-$('saveJ').disabled=!can('create');$('saveJ').title=can('create')?'':'Switch “Acting as” to Product owner to create or revise journeys'}
+$('saveJ').disabled=!can('create');$('saveJ').title=can('create')?'':'Use Switch user to sign in as the Product owner to create or revise journeys'}
 $('eg').onclick=()=>toForm({per:'investor',title:'Update a beneficiary',need:'After a life event I want to update my beneficiaries online and know it is done, without paperwork back and forth.',goal:'Beneficiary updated in one visit',opp:'Confirm instantly and notify the advisor',pains:['Paper forms','No confirmation','Calls to check'],kpi:[K('Online completion',40,85,'%'),K('Days to confirm',10,1,''),K('Call index',100,70,'')],steps:[S('Start update','Investor','Investor app'),S('Verify identity','Operations','Identity verification'),S('Review and e-sign','Investor','E-signature'),S('Record change','Operations','Records archive',true),S('Notify advisor','Advisor','CRM')],guard:['Identity verification','E-sign consent','Records retention'],owner:'Investor digital PO',data:'Client PII, masked before any model',nfr:['Accessible','Real-time confirmation'],obs:['Completion rate','Time to confirm']});
 function fromForm(){const v=id=>$(id).value.trim(),L=s=>s.split(',').map(x=>x.trim()).filter(Boolean);const sys=L(v('f_sys'));
 const steps=v('f_steps').split('\n').map(l=>l.trim()).filter(Boolean).map((l,i)=>{const[a,b]=l.split('/').map(x=>(x||'').trim());const sy=sys[i]||'';return S(a,b||'',sy.replace('*','').trim(),sy.includes('*'))});
-const kpi=v('f_kpi').split(';').map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^(.*?)\s*([\d.]+)\s*(?:→|->)\s*([\d.]+)\s*(\S*)$/);return m?K(m[1].trim(),+m[2],+m[3],m[4]?(m[4]==='%'?'%':' '+m[4]):''):K(x,NaN,NaN)});
+const kpi=v('f_kpi').split(';').map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^(.*?)\s*\$?\s*([\d][\d,]*\.?\d*)\s*(?:→|->|to)\s*\$?\s*([\d][\d,]*\.?\d*)\s*(\S*)$/);const nm=v=>+String(v).replace(/,/g,'');const dol=/\$/.test(x);return m?K(m[1].trim()+(dol?' ($)':''),nm(m[2]),nm(m[3]),m[4]?(m[4]==='%'?'%':' '+m[4]):''):K(x,NaN,NaN)});
 return{per:v('f_per'),title:v('f_title'),need:v('f_need'),goal:v('f_goal'),opp:v('f_opp'),pains:L(v('f_pains')),kpi,steps,guard:L(v('f_guard')),owner:v('f_owner'),data:v('f_data'),nfr:L(v('f_nfr')),obs:L(v('f_obs'))}}
 $('saveJ').onclick=async()=>{if(!can('create'))return toast('Switch to Product owner to save');const d=fromForm();if(!d.title||!d.need){toast('Add a journey name and the need');$('f_title').classList.add('bad');return}
-if(editing){Object.assign(editing,d);editing.ver++;editing.status='Draft';editing.approvals={};editing.score=null;await addEv(editing,'Journey revised',{to:'v'+editing.ver});ST.editId=null;persist();toast(`Saved v${editing.ver}. Score it again.`);open(editing.id,2)}
+if(editing){const keys=['per','title','need','goal','opp','pains','kpi','steps','guard','owner','data','nfr','obs'];if(keys.every(k=>JSON.stringify(editing[k]??'')===JSON.stringify(d[k]??'')))return toast('No changes to save');if(['Approved','MVP','Live'].includes(editing.status)&&!editing.released)editing.released={ver:editing.ver,status:editing.status,score:editing.score,actual:{...(editing.actual||{})}};Object.assign(editing,d);editing.ver++;editing.status='Draft';editing.approvals={};editing.goLive=null;editing.score=null;await addEv(editing,'Journey revised',{to:'v'+editing.ver});ST.editId=null;persist();toast(`Saved v${editing.ver}. Score it again.`);open(editing.id,2)}
 else{const j={id:'NEW-'+Date.now().toString(36).slice(-4).toUpperCase(),...d,nps:3,ver:1,status:'Draft',versions:[],approvals:{},actual:{}};ST.j.push(j);await addEv(j,'Journey created',{});persist();toast('Journey saved to the workspace');open(j.id,1)}};
 $('newBtn').onclick=()=>{ST.editId=null;persist()};$('navNew').onclick=()=>{ST.editId=null;persist()};
 const JT=['Right product?','Judge agent','Approvals','MVP & backlog','Outcomes'];
-function avail(j,i){return i<=2?true:i===3?['Scored','Revise','Approved','MVP','Live'].includes(j.status):i===4?['Approved','MVP','Live'].includes(j.status):['MVP','Live'].includes(j.status)}
+function avail(j,i){return i<=2?true:i===3?['Scored','Revise','Approved','MVP','Live'].includes(j.status):i===4?['Approved','MVP','Live'].includes(j.status):(['MVP','Live'].includes(j.status)||(j.released&&j.released.status==='Live'))}
 function rJourney(){const j=cur();if(!j)return;let t=ST.jtab||1;if(!avail(j,t))t=1;
-$('jh').innerHTML=`<div><span class="chip c-x">${PN[j.per]}</span> ${pill(j.status)} <span class="mini">${esc(j.id)} · v${j.ver}</span><h1 style="margin-top:4px">${esc(j.title)}</h1><q>${esc(j.need)}</q></div><div class="jact"><button class="btn g" id="revBtn" ${can('edit')?'':deny('revise journeys')}>Revise</button></div>`;
+$('jh').innerHTML=`<div><span class="chip c-x">${PN[j.per]}</span> ${pill(j.status)} <span class="mini">${esc(j.id)} · v${j.ver}</span>${j.released?` <span class="chip c-x">v${j.released.ver} ${j.released.status.toLowerCase()}</span>`:''}<h1 style="margin-top:4px">${esc(j.title)}</h1><q>${esc(j.need)}</q></div><div class="jact"><button class="btn g" id="revBtn" ${can('edit')?'':deny('revise journeys')}>Revise</button></div>`;
 $('revBtn').onclick=()=>{if(!can('edit'))return toast('Switch to Product owner to revise');ST.editId=j.id;persist();location.hash='create'};
 const doneIdx=j.status==='Live'?5:j.status==='MVP'?4:j.status==='Approved'?3:['Scored','Revise'].includes(j.status)?2:1;
 $('jtabs').innerHTML=JT.map((n,i)=>{const k=i+1,dn=k<=doneIdx&&k!==t&&!(k===2&&j.status==='Revise');return`<button class="jt ${k===t?'on':''} ${dn?'done':''}" data-t="${k}" ${avail(j,k)?'':'disabled'}><i>${dn?'✓':k}</i><b>${n}</b></button>`}).join('');
@@ -423,19 +510,19 @@ $('j1').innerHTML=`<div class="card lanes"><div class="lane l1" style="--n:${st.
 <div class="card rp">${gauge(pr.p,scol(pr.p))}<div><h3>Are we building the right product? Priority ${pr.p}/100</h3><p>Value ${pr.val} from KPI lift and NPS · ${pr.nw} of ${pr.n} steps need new build. Team and outer-loop figures are sample targets.</p></div><button class="btn p" id="toJ">Score with the judge →</button></div>`;
 $('toJ').onclick=()=>{ST.jtab=2;persist();rJourney()}}
 function j2(j){const r=judge(j),c=r.rec==='Proceed';
-$('j2').innerHTML=`<div class="s3"><div class="card" style="padding:14px 16px"><h3 style="font-size:16.5px">Rubric R${ST.rubric.v}</h3><div class="hint">Scores come from what this journey contains. <a href="#rubric">Change the rubric</a></div>
+$('j2').innerHTML=`<div class="s3"><div class="card" style="padding:14px 16px"><h3 style="font-size:16.5px">Rubric R${ST.rubric.v} · rule-based demo judge</h3><div class="hint">Scores come from what this journey contains. <a href="#rubric">Change the rubric</a></div>
 ${r.d.map(d=>`<div class="rrow"><span><b>${d.n}</b><small>weight ${d.w}</small></span><span><div class="sbar"><i style="width:${d.s}%;background:${scol(d.s)}"></i></div><small style="color:${d.g.length?'var(--r)':'var(--g)'}">${d.g.length?'Add '+esc(d.g.join(', ')):'Complete'}</small></span><b style="text-align:right;color:${scol(d.s)}">${d.s}</b></div>`).join('')}</div>
-<div class="card vd"><div class="hint">Judge agent</div>${gauge(r.t,c?'var(--g)':'var(--r)',140)}<div><span class="rec" style="background:${c?'var(--gs)':'var(--rs)'};color:${c?'var(--g)':'var(--r)'}">Recommends: ${r.rec}</span></div><div class="hint">Pass mark ${r.pass}</div>
-<div style="margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn p" id="doScore" ${can('score')?'':deny('score journeys')}>Record score</button>${!c?`<button class="btn g" id="fix" ${can('edit')?'':deny('revise')}>Fix the gaps</button>`:''}</div>
+<div class="card vd"><div class="hint">Judge agent · rule-based demo</div>${gauge(r.t,c?'var(--g)':'var(--r)',140)}<div><span class="rec" style="background:${c?'var(--gs)':'var(--rs)'};color:${c?'var(--g)':'var(--r)'}">Recommends: ${r.rec}</span></div><div class="hint">Pass mark ${r.pass}</div>
+<div style="margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${['Approved','MVP','Live'].includes(j.status)?`<span class="hint">Locked: v${j.ver} is ${j.status.toLowerCase()}. Use Revise to change it.</span>`:`<button class="btn p" id="doScore" ${can('score')?'':deny('score journeys')}>Record score</button>`}${!c?`<button class="btn g" id="fix" ${can('edit')?'':deny('revise')}>Fix the gaps</button>`:''}</div>
 <div class="ver"><b style="font-size:12px">Version history</b>${(j.versions||[]).slice().reverse().map(v=>`<div><span>v${v.v} · ${esc(v.at)}</span><b style="color:${scol(v.score)}">${v.score}</b></div>`).join('')||'<div><span class="hint">Not scored yet</span></div>'}</div></div></div>`;
-$('doScore').onclick=async()=>{if(!can('score'))return toast('Your role cannot score');j.score=r.t;j.versions=(j.versions||[]).filter(v=>v.v!==j.ver);j.versions.push({v:j.ver,score:r.t,at:now()});j.approvals={};j.status=c?'Scored':'Revise';await addEv(j,'Judge scored',{score:r.t,rec:r.rec,gaps:r.d.filter(d=>d.g.length).map(d=>d.n).join('/')},'Judge agent');persist();toast(c?'Score recorded. Ready for approvals.':'Score recorded. The judge recommends revising.');ST.jtab=c?3:2;rJourney()};
+if($('doScore'))$('doScore').onclick=async()=>{if(!can('score'))return toast('Your role cannot score');j.score=r.t;j.versions=(j.versions||[]).filter(v=>v.v!==j.ver);j.versions.push({v:j.ver,score:r.t,at:now()});j.approvals={};j.status=c?'Scored':'Revise';await addEv(j,'Judge scored',{score:r.t,rec:r.rec,gaps:r.d.filter(d=>d.g.length).map(d=>d.n).join('/')},'Judge agent');persist();toast(c?'Score recorded. Ready for approvals.':'Score recorded. The judge recommends revising.');ST.jtab=c?3:2;rJourney()};
 if($('fix'))$('fix').onclick=()=>{if(!can('edit'))return toast('Switch to Product owner to revise');ST.editId=j.id;persist();location.hash='create'}}
 function j3(j){const req=reqRoles(j),r=judge(j);
-$('j3').innerHTML=`<div class="hint" style="margin-bottom:8px">Required approvers: <b>${req.join(', ')}</b>. Judge score ${j.score??'—'} · ${r.rec}. Switch “Acting as” in the top bar to decide as each role.</div><div class="ap">${req.map((role,ri)=>{const a=j.approvals[role],mine=ST.role===role;return`<div class="card apc"><h3>${role}</h3><div class="why">${role==='Product owner'?'Right product, right KPIs':role==='Enterprise architect'?'New capability fits the platform':'Client data and controls are safe'}</div>
-${a?`<div class="st" style="color:${a.d==='Approved'?'var(--g)':'var(--r)'}">${a.d==='Approved'?'✓':'✕'} ${a.d}</div><div class="hint">${esc(a.by)}<br>“${esc(a.c)}”</div>`:mine?`<label class="l" for="cm${ri}">Comment</label><textarea id="cm${ri}" placeholder="Why?"></textarea><div class="row"><button class="btn ok" data-d="Approved" data-r="${ri}">✓ Approve</button><button class="btn no" data-d="Not approved" data-r="${ri}">✕ Not approved</button></div>`:`<div class="hint">Waiting for ${role}.</div>`}</div>`}).join('')}</div>`;
+$('j3').innerHTML=`<div class="hint" style="margin-bottom:8px">Required approvers: <b>${req.join(', ')}</b>. Judge score ${j.score??'—'} · ${r.rec}. Each role decides separately: use <b>Switch user</b> to sign in as that role.</div><div class="ap">${req.map((role,ri)=>{const a=j.approvals[role],mine=ST.role===role;return`<div class="card apc"><h3>${role}</h3><div class="why">${role==='Product owner'?'Right product, right KPIs':role==='Enterprise architect'?'New capability fits the platform':'Client data and controls are safe'}</div>
+${a?`<div class="st" style="color:${a.d==='Approved'?'var(--g)':'var(--r)'}">${a.d==='Approved'?'✓':'✕'} ${a.d}</div><div class="hint">${esc(a.by)}<br>“${esc(a.c)}”</div>`:mine?`<label class="l" for="cm${ri}">Comment</label><textarea id="cm${ri}" placeholder="Why?"></textarea><div class="row"><button class="btn ok" data-d="Approved" data-r="${ri}">✓ Approve</button><button class="btn no" data-d="Not approved" data-r="${ri}">✕ Not approved</button></div>`:`<div class="hint">Waiting for ${role}. Switch user to decide.</div>`}</div>`}).join('')}</div>`;
 document.querySelectorAll('#j3 [data-d]').forEach(b=>b.onclick=async()=>{const ri=+b.dataset.r,role=req[ri],d=b.dataset.d,cm=($('cm'+ri).value||'').trim();
-if(d==='Approved'&&r.rec==='Revise'&&cm.length<15)return toast('Approving against the judge needs a reason (15+ characters)');
-j.approvals[role]={d,by:actorName(),c:cm||'—'};await addEv(j,'Human decision',{decision:d,judge:j.score,agrees:(d==='Approved')===(r.rec==='Proceed'),comment:cm||'—'});
+if(d==='Approved'&&r.rec==='Revise'&&cm.length<15)return toast('Approving against the judge needs a reason (15+ characters)');if(d==='Not approved'&&cm.length<10)return toast('Please say why it is not approved (10+ characters)');if(Object.entries(j.approvals).some(([rl,a])=>rl!==role&&a.uid&&ST.user&&a.uid===ST.user.id))return toast('Separation of duties: you already decided on this journey in another role');
+j.approvals[role]={d,by:actorName(),c:cm||'—',uid:ST.user?ST.user.id:null};await addEv(j,'Human decision',{decision:d,judge:j.score,agrees:(d==='Approved')===(r.rec==='Proceed'),comment:cm||'—'});
 if(d==='Not approved'){j.status='Revise';await addEv(j,'Sent back for revision',{by:role},'System');toast('Sent back for revision')}
 else if(req.every(x=>j.approvals[x]&&j.approvals[x].d==='Approved')){j.status='Approved';await addEv(j,'Journey approved',{roles:req.join('/')},'System');toast('All approvals in. Ready for the MVP.');ST.jtab=4}
 else toast('Approval recorded. Next: '+req.filter(x=>!j.approvals[x]).join(', '));persist();rJourney()})}
@@ -448,8 +535,8 @@ function j4(j){const m=mvp(j),isM=['MVP','Live'].includes(j.status);
 $('j4').innerHTML=`<div class="s5"><div class="card mv"><h3>MVP: ${esc(j.title)}</h3><div class="stmt">${m.stmt}${j.opp?`<br><span style="font-size:13px;color:#b9cbe3">Opportunity: ${esc(j.opp)}</span>`:''}</div>
 <div class="sec">Features</div><div class="fe">${m.st.map(x=>`<span class="${x.nw?'nw':''}">${esc(x.s)}</span>`).join('')}</div>
 <div class="sec">Acceptance criteria</div><div class="ac">${m.k.map(x=>`<div><span>${esc(x.n)}</span><b style="color:var(--g)">${x.b}→${x.t}${esc(x.u)}</b></div>`).join('')}</div>
-<div class="sec">Release gates</div><div class="fe">${(j.guard||[]).map(g=>`<span style="background:var(--bs);color:var(--b)">${esc(g)}</span>`).join('')}<span style="background:var(--gs);color:var(--g)">Human go-live approval</span></div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${isM?`<span class="chip c-b" style="align-self:center">MVP created</span>`:`<button class="btn p" id="mkM" ${can('mvp')?'':deny('create the MVP')}>Create MVP</button>`}<button class="btn g" id="bJira" ${can('backlog')?'':deny('export to backlog')}>Export to Jira (CSV)</button><button class="btn g" id="bAdo" ${can('backlog')?'':deny('export to backlog')}>Export to Azure DevOps (JSON)</button>${j.status==='MVP'?`<button class="btn g" id="goLive" ${can('live')?'':deny('mark live')}>Mark live</button>`:''}</div></div>
+<div class="hint" style="margin-top:8px">Work management: <b>${ST.wm}</b> · demo export file; live sync is set up in a pilot. <a href="#integrations">Integrations</a></div><div class="sec">Release gates</div><div class="fe">${(j.guard||[]).map(g=>`<span style="background:var(--bs);color:var(--b)">${esc(g)}</span>`).join('')}<span style="background:var(--gs);color:var(--g)">Human go-live approval</span></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${isM?`<span class="chip c-b" style="align-self:center">MVP created</span>`:`<button class="btn p" id="mkM" ${can('mvp')?'':deny('create the MVP')}>Create MVP</button>`}<button class="btn ${ST.wm==='Jira'?'p':'g'}" id="bJira" ${can('backlog')?'':deny('export to backlog')}>Push to Jira (CSV)</button><button class="btn ${ST.wm==='Azure DevOps'?'p':'g'}" id="bAdo" ${can('backlog')?'':deny('export to backlog')}>Push to Azure DevOps (JSON)</button>${j.status==='MVP'&&!j.goLive?`<button class="btn g" id="glA" ${ST.role==='Product owner'?'':deny('approve go-live')}>Approve go-live</button>`:''}${j.status==='MVP'?`<button class="btn g" id="goLive" ${can('live')&&j.goLive?'':(j.goLive?deny('mark live'):'title="Needs go-live approval from the Product owner first"')}>Mark live</button>`:''}</div></div>
 <div class="card mv"><h3>BDD scenarios</h3><div class="hint">Drafted from the journey; engineers refine them.</div>${m.bdd.map((b,i)=>`<details ${i===0?'open':''}><summary>${b[0]}</summary><div class="gk">${esc(b[1]).replace(/^(Given|When|Then|And)/gm,'<b>$1</b>')}</div></details>`).join('')}
 <div class="sec">Delivery plan</div><div class="fe"><span>Sprint 1: ${esc(m.nwS.s||'core flow')}</span><span>Sprint 2: integrations and tests</span><span>Sprint 3: gates and pilot</span></div><a href="#delivery" class="hint">See the delivery view →</a></div></div>`;
 if($('mkM'))$('mkM').onclick=async()=>{if(!can('mvp'))return toast('Switch to Product owner');j.status='MVP';await addEv(j,'MVP created',{features:m.st.length});persist();toast('MVP created');rJourney()};
@@ -457,9 +544,10 @@ $('bJira').onclick=async()=>{if(!can('backlog'))return toast('Your role cannot e
 dl(`${j.id}_jira_import.csv`,rows.map(r=>r.map(q).join(',')).join('\n'),'text/csv');await addEv(j,'Exported to backlog',{target:'Jira CSV',items:rows.length-1})};
 $('bAdo').onclick=async()=>{if(!can('backlog'))return toast('Your role cannot export');const o={epic:{title:j.title,description:m.stmt.replace(/<[^>]+>/g,''),tags:['chartroom',j.id]},userStories:m.st.map(s=>({title:s.s,owner:s.o,system:s.sys,newCapability:s.nw})),scenarios:m.bdd.map(b=>({title:b[0],gherkin:b[1]})),acceptance:m.k};
 dl(`${j.id}_azure_devops.json`,JSON.stringify(o,null,2),'application/json');await addEv(j,'Exported to backlog',{target:'Azure DevOps JSON',items:m.st.length+3})};
-if($('goLive'))$('goLive').onclick=async()=>{if(!can('live'))return toast('Switch to Engineering lead to mark live');j.status='Live';await addEv(j,'Marked live',{});persist();toast('Marked live. Record outcomes next.');ST.jtab=5;rJourney()}}
+if($('glA'))$('glA').onclick=async()=>{if(ST.role!=='Product owner')return toast('Only the Product owner approves go-live');j.goLive={by:actorName(),at:now()};await addEv(j,'Go-live approved',{gate:'Human go-live approval'});persist();toast('Go-live approved. Engineering lead can mark it live.');rJourney()};
+if($('goLive'))$('goLive').onclick=async()=>{if(!j.goLive)return toast('Needs go-live approval from the Product owner first');if(!can('live'))return toast('Switch user to Engineering lead to mark live');j.released=null;j.status='Live';await addEv(j,'Marked live',{});persist();toast('Marked live. Record outcomes next.');ST.jtab=5;rJourney()}}
 function health(k,a){if(a==null||a===''||isNaN(a))return['No data','c-m'];const need=k.t-k.b,got=a-k.b,p=need?got/need:1;return p>=.8?['On track','c-g']:p>=.5?['At risk','c-o']:['Off track','c-r']}
-function j5(j){const k=(j.kpi||[]).filter(nk),ok=j.status==='Live'&&can('outcome');
+function j5(j){const k=(j.kpi||[]).filter(nk),ok=j.status==='Live'&&can('outcome');if(j.released&&j.released.status==='Live'&&j.status!=='Live'){$('j5').innerHTML=`<div class="card oc"><h3 style="font-size:16.5px">v${j.released.ver} is live</h3><div class="hint">v${j.ver} is in review. Outcomes below are from the live version.</div>${k.map(x=>{const a=j.released.actual?.[x.n],h=health(x,a);return`<div class="orow"><span>${esc(x.n)}</span><span>${x.b}${esc(x.u)}</span><span>${x.t}${esc(x.u)}</span><span><b>${a??'—'}</b></span><span class="hm"><span class="chip ${h[1]}">${h[0]}</span></span></div>`}).join('')}</div>`;return}
 $('j5').innerHTML=`<div class="card oc"><h3 style="font-size:16.5px">Target vs actual</h3><div class="hint" style="margin-bottom:6px">${j.status==='Live'?(ok?'Enter the latest actuals from product analytics.':'Switch to Engineering lead or Product owner to record actuals.'):'Available once the journey is live.'}</div>
 <div class="orow hd"><span>KPI</span><span>Baseline</span><span>Target</span><span>Actual</span><span class="hm">Health</span></div>
 ${k.map((x,i)=>{const a=j.actual?.[x.n],h=health(x,a);return`<div class="orow"><span>${esc(x.n)}</span><span>${x.b}${esc(x.u)}</span><span>${x.t}${esc(x.u)}</span><span><input type="text" inputmode="decimal" id="ac${i}" value="${a??''}" ${ok?'':'disabled'} aria-label="Actual ${esc(x.n)}"></span><span class="hm"><span class="chip ${h[1]}">${h[0]}</span></span></div>`}).join('')}
@@ -474,17 +562,17 @@ const passY=H-pad-ST.rubric.pass/100*(H-2*pad),agr=hd.length?Math.round(hd.filte
 $('cal').innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Judge calibration chart"><line x1="${pad}" x2="${W-pad}" y1="${passY}" y2="${passY}" stroke="#9a6b12" stroke-dasharray="5 4"/><text x="${W-pad}" y="${passY-4}" text-anchor="end" font-size="11" fill="#9a6b12">pass mark ${ST.rubric.pass}</text>${agl.length>1?`<polyline points="${agl.map(p=>p.x+','+p.y).join(' ')}" fill="none" stroke="#1d4e89" stroke-width="2"/>`:''}${pts.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="6" fill="${p.ok?'#1f7a4d':'#b42318'}" stroke="#fff" stroke-width="2"/>`).join('')}</svg>
 <div><h3 style="font-size:15.5px">Judge calibration</h3><div class="hint">Dots: judge score at each human decision (green approved, red not). Blue line: running agreement.</div><div style="font:700 28px Fraunces,Georgia,serif;margin-top:6px">${agr!=null?agr+'%':'—'}</div><div class="hint">agreement over ${hd.length} decision${hd.length===1?'':'s'}</div></div>`;
 $('etbl').innerHTML=`<tr><th>#</th><th>When</th><th>Journey</th><th>Action</th><th class="hidem">By</th><th class="hidem">Detail</th><th class="hidem">Hash</th></tr>`+ST.ev.slice().reverse().map(e=>`<tr><td>${e.seq}</td><td>${esc(e.at)}</td><td>${esc(e.journey)}${e.ver?' v'+e.ver:''}</td><td><b>${esc(e.action)}</b></td><td class="hidem">${esc(e.actor)}</td><td class="hidem" style="font-size:12.5px">${esc(Object.entries(e.detail||{}).map(([k,v])=>k+': '+v).join(' · ').slice(0,90))}</td><td class="hidem hash">${esc((e.hash||'').slice(0,10))}…</td></tr>`).join('')}
-$('vchain').onclick=async()=>{let prev='GENESIS',bad=0;for(const e of ST.ev){if(e.prev!==prev||await sha(body(e))!==e.hash){bad=e.seq;break}prev=e.hash}$('vres').innerHTML=bad?`<span class="chip c-r">Chain broken at record ${bad}</span>`:`<span class="chip c-g">✓ Chain intact · ${ST.ev.length} records verified</span>`};
+$('vchain').onclick=async()=>{let prev='GENESIS',bad=0;for(const e of ST.ev){if(e.prev!==prev||await sha(body(e))!==e.hash){bad=e.seq;break}prev=e.hash}$('vres').innerHTML=bad?`<span class="chip c-r">Chain broken at record ${bad}</span>`:`<span class="chip c-g">✓ No edits to recorded entries · ${ST.ev.length} verified</span> <span class="hint">Production anchors the chain in write-once storage so deletions are caught too.</span>`};
 $('exJ').onclick=()=>dl('chartroom_evidence.json',JSON.stringify(ST.ev,null,2),'application/json');
 $('exC').onclick=()=>{const q=s=>`"${String(s??'').replace(/"/g,'""')}"`;const rows=[['seq','at','journey','version','action','actor','rubric','detail','prev_hash','hash']].concat(ST.ev.map(e=>[e.seq,e.at,e.journey,e.ver,e.action,e.actor,e.rubric,JSON.stringify(e.detail),e.prev,e.hash]));dl('chartroom_evidence.csv',rows.map(r=>r.map(q).join(',')).join('\n'),'text/csv')};
 $('prt').onclick=()=>{$('printArea').innerHTML=`<h1>CHARTROOM evidence pack</h1><p>Generated ${esc(now())} · rubric R${ST.rubric.v} · ${ST.ev.length} records · sample data</p><table class="tbl"><tr><th>#</th><th>When</th><th>Journey</th><th>Action</th><th>By</th><th>Hash</th></tr>${ST.ev.map(e=>`<tr><td>${e.seq}</td><td>${esc(e.at)}</td><td>${esc(e.journey)}</td><td>${esc(e.action)}</td><td>${esc(e.actor)}</td><td class="hash">${esc(e.hash.slice(0,16))}</td></tr>`).join('')}</table>`;try{window.print()}catch(e){toast('Printing is blocked here; use Export instead')}};
-function rOut(){const L=ST.j.filter(j=>j.status==='Live');let on=0,risk=0,off=0;const rows=[];L.forEach(j=>(j.kpi||[]).filter(nk).forEach(k=>{const h=health(k,j.actual?.[k.n]);if(h[0]==='On track')on++;else if(h[0]==='At risk')risk++;else if(h[0]==='Off track')off++;rows.push([j,k,h])}));
+function rOut(){const L=ST.j.filter(j=>j.status==='Live'||(j.released&&j.released.status==='Live'));let on=0,risk=0,off=0;const rows=[];L.forEach(j=>(j.kpi||[]).filter(nk).forEach(k=>{const act=j.status==='Live'?j.actual:(j.released?.actual||{});const h=health(k,act?.[k.n]);if(h[0]==='On track')on++;else if(h[0]==='At risk')risk++;else if(h[0]==='Off track')off++;rows.push([j,k,h])}));
 $('ok').innerHTML=[['Live journeys',L.length],['KPIs on track',on],['At risk',risk],['Off track',off]].map(k=>`<div class="card kp"><div class="m">${k[0]}</div><div class="v">${k[1]}</div></div>`).join('');
-$('otbl').innerHTML=`<tr><th>Journey</th><th>KPI</th><th>Baseline</th><th>Target</th><th>Actual</th><th>Health</th></tr>`+(rows.map(([j,k,h])=>`<tr class="rw" data-id="${esc(j.id)}"><td>${esc(j.title)}</td><td>${esc(k.n)}</td><td>${k.b}${esc(k.u)}</td><td>${k.t}${esc(k.u)}</td><td><b>${j.actual?.[k.n]??'—'}${j.actual?.[k.n]!=null?esc(k.u):''}</b></td><td><span class="chip ${h[1]}">${h[0]}</span></td></tr>`).join('')||`<tr><td colspan="6" class="hint">No live journeys yet. Take one through to “Mark live”.</td></tr>`)}
+$('otbl').innerHTML=`<tr><th>Journey</th><th>KPI</th><th>Baseline</th><th>Target</th><th>Actual</th><th>Health</th></tr>`+(rows.map(([j,k,h])=>`<tr class="rw" data-id="${esc(j.id)}"><td>${esc(j.title)}</td><td>${esc(k.n)}</td><td>${k.b}${esc(k.u)}</td><td>${k.t}${esc(k.u)}</td><td><b>${(j.status==='Live'?j.actual:j.released?.actual||{})?.[k.n]??'—'}</b></td><td><span class="chip ${h[1]}">${h[0]}</span></td></tr>`).join('')||`<tr><td colspan="6" class="hint">No live journeys yet. Take one through to “Mark live”.</td></tr>`)}
 $('otbl').onclick=e=>{const r=e.target.closest('tr.rw');if(r)open(r.dataset.id,5)};
-function rDel(){const P=[['Discover','o','Journey and KPI agreed',['Time to a ready journey','2 wks','2 d']],['Context','i','Story arrives with design, tests, past incidents',['Time finding context','5 h','1.5 h']],['Code','i','Coding agent drafts; engineer owns every line',['PR cycle time','30 h','15 h']],['Test','i','Tests generated; regression in the pipeline',['Regression','9 d','daily']],['Release','o','Release score, controls as code, human go',['Sign-off','3 d','same day']],['Operate','o','SLOs, incidents and feedback flow back',['MTTR','6 h','2 h']]];
-$('dl').innerHTML=`<div class="lp" style="left:0;width:calc(16.66% - 4px);border-color:var(--a);color:var(--a)"><span>outer</span></div><div class="lp" style="left:16.66%;width:calc(50% - 4px);border-color:var(--b);color:var(--b)"><span>inner loop · engineering teams</span></div><div class="lp" style="left:66.66%;width:33.33%;border-color:var(--a);color:var(--a)"><span>outer loop · architects, deployment</span></div>`+P.map(p=>`<div class="card dp" style="border-top:3px solid ${p[1]==='i'?'var(--b)':'var(--a)'}"><b>${p[0]}</b><span class="hint" style="font-size:12.5px">${p[2]}</span><div class="m"><span>${p[3][0]}</span><span>${p[3][1]} → <em>${p[3][2]}</em></span></div></div>`).join('');
-$('dg').innerHTML=`<div class="card dc"><h3>Roles</h3><ul><li><b>Combine:</b> developer and tester into a quality-minded engineer</li><li><b>Keep:</b> architects, product owners, on-call SRE</li><li><b>New:</b> AI evaluation lead, context engineer</li><li><b>Stays with people:</b> client-facing and regulated approvals</li></ul></div>
+function rDel(){const P=[['Discover','o','Journey and KPI agreed',['Dev · time to a ready journey','2 wks','2 d'],['Product · work tied to a journey','35%','80%']],['Context','i','Story arrives with design, tests, past incidents',['Dev · time finding context','5 h','1.5 h'],['Product · stories ready first time','50%','85%']],['Code','i','Coding agent drafts; engineer owns every line',['Dev · PR cycle time','30 h','15 h'],['Product · features per PI','index 100','130']],['Test','i','Tests generated; regression in the pipeline',['Dev · regression*','9 d','daily'],['Product · defects reaching customers','index 100','80']],['Release','o','Release score, controls as code, human go',['Dev · sign-off*','3 d','same day'],['Product · release cadence','weekly','2× weekly']],['Operate','o','SLOs, incidents and feedback flow back',['Dev · MTTR','6 h','2 h'],['Product · CSAT and NPS','base','+5 NPS']]];
+$('dl').innerHTML=`<div class="lp" style="left:0;width:calc(16.66% - 4px);border-color:var(--a);color:var(--a)"><span>outer</span></div><div class="lp" style="left:16.66%;width:calc(50% - 4px);border-color:var(--b);color:var(--b)"><span>inner loop · engineering teams</span></div><div class="lp" style="left:66.66%;width:33.33%;border-color:var(--a);color:var(--a)"><span>outer loop · architects, deployment</span></div>`+P.map(p=>`<div class="card dp" style="border-top:3px solid ${p[1]==='i'?'var(--b)':'var(--a)'}"><b>${p[0]}</b><span class="hint" style="font-size:12.5px">${p[2]}</span><div class="m"><span>${p[3][0]}</span><span>${p[3][1]} → <em>${p[3][2]}</em></span></div><div class="m"><span>${p[4][0]}</span><span>${p[4][1]} → <em>${p[4][2]}</em></span></div></div>`).join('');
+$('dg').innerHTML=`<div class="card dc" style="grid-column:1/-1"><h3>Financial view (sample, team of 40 engineers)</h3><div class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr));margin:6px 0 0"><div class="card kp"><div class="m">Capacity freed</div><div class="v">20%</div><div class="hint">≈ 14,400 hours a year</div></div><div class="card kp"><div class="m">Value of that capacity</div><div class="v">$1.44M</div><div class="hint">at a sample $100 per hour</div></div><div class="card kp"><div class="m">AI model and tool cost</div><div class="v">$29K</div><div class="hint">40 × $60 a month, shown not hidden</div></div><div class="card kp"><div class="m">Net value</div><div class="v">$1.41M</div><div class="hint">before platform build cost</div></div></div><p class="hint" style="margin:8px 0 0">* Sonia Malik’s results at S&amp;P Global: regression 9 days → daily, regulated sign-off 3 days → same day, release cadence doubled, NPS +5. All other figures are sample targets.</p></div><div class="card dc"><h3>Roles</h3><ul><li><b>Combine:</b> developer and tester into a quality-minded engineer</li><li><b>Keep:</b> architects, product owners, on-call SRE</li><li><b>New:</b> AI evaluation lead, context engineer</li><li><b>Stays with people:</b> client-facing and regulated approvals</li></ul></div>
 <div class="card dc"><h3>Build, buy or integrate</h3><ul><li><b>Buy:</b> AI coding assistant</li><li><b>Integrate:</b> agent orchestration, test automation, observability</li><li><b>Build:</b> judge rubrics, release score, context layer</li></ul></div>
 <div class="card dc"><h3>Two parallel tracks</h3><ul><li><b>Track 1:</b> optimize today’s cycle on existing tools, value in weeks</li><li><b>Track 2:</b> build the unified AI-native flow, journey by journey</li><li>Teams cross when their metrics say they are ready</li></ul></div>`}
 let draftR=null;
@@ -492,19 +580,19 @@ function rRub(){draftR=JSON.parse(JSON.stringify(ST.rubric));const ok=can('rubri
 const draw=()=>{const tw=draftR.dims.reduce((a,d)=>a+d.w,0)||1;$('rbody').innerHTML=draftR.dims.map((d,i)=>`<div class="rbr"><span><b>${d.n}</b></span><span class="dsc hint">${esc(d.d)}</span><span style="display:flex;gap:8px;align-items:center"><input type="range" min="0" max="40" step="5" value="${d.w}" data-i="${i}" ${ok?'':'disabled'} aria-label="Weight ${d.n}"><b class="w">${Math.round(d.w/tw*100)}%</b></span></div>`).join('');
 document.querySelectorAll('#rbody input').forEach(x=>x.oninput=()=>{draftR.dims[+x.dataset.i].w=+x.value;draw()})};draw();
 $('rpass').value=draftR.pass;$('rpv').textContent=draftR.pass;$('rpass').disabled=!ok;$('rpass').oninput=e=>{draftR.pass=+e.target.value;$('rpv').textContent=draftR.pass};
-$('rsave').disabled=!ok;$('rnote').textContent=ok?'':'Switch “Acting as” to Enterprise architect or Compliance partner to change the rubric.';
+$('rsave').disabled=!ok;$('rnote').textContent=ok?'':'Use Switch user to sign in as the Enterprise architect or Compliance partner to change the rubric.';
 $('rver').innerHTML=ST.rhist.slice().reverse().map(r=>`<div style="display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:6px 0;flex-wrap:wrap"><span><b>R${r.v}</b> · ${esc(r.at)} · ${esc(r.by)}</span><span class="hint">pass ${r.pass} · weights ${r.dims.map(d=>d.w).join('/')}</span></div>`).join('')}
 $('rsave').onclick=async()=>{if(!can('rubric'))return;draftR.v=ST.rhist.length+1;draftR.at=now();draftR.by=actorName();ST.rubric=JSON.parse(JSON.stringify(draftR));ST.rhist.push(JSON.parse(JSON.stringify(draftR)));await addEv(null,'Rubric changed',{version:'R'+draftR.v,pass:draftR.pass,weights:draftR.dims.map(d=>d.w).join('/')});persist();toast('Saved rubric R'+draftR.v+'. New scores use it.');rRub()};
-function rInt(){const I=[['Jira','Work tracking',[['Journey','Epic'],['Step','Story'],['BDD scenario','Story or sub-task'],['Judge score','Custom field']]],['Azure DevOps','Work tracking and pipelines',[['Journey','Epic'],['Step','User story'],['Release score','Pipeline gate'],['Evidence','Work item link']]],['GitHub','Source control',[['Story','Pull request'],['Review agent','PR comment'],['Release score','Status check']]],['ServiceNow','Change and incidents',[['Approval evidence','Change record'],['Incidents','Run signal'],['Outcome','Post-change review']]],['Databricks','Data platform',[['Journeys','lpl_pdlc.journeys'],['Evidence','lpl_pdlc.evidence'],['Outcomes','lpl_pdlc.outcomes']]],['Microsoft Teams','Collaboration',[['Approval due','Adaptive card'],['Sent back','Notification'],['Live outcome','Channel post']]]];
-$('ig').innerHTML=I.map(x=>`<div class="card it"><h3>${x[0]}</h3><div class="ty">${x[1]}</div><table>${x[2].map(m=>`<tr><td>${m[0]}</td><td>→ ${m[1]}</td></tr>`).join('')}</table><div class="ft"><span class="chip c-o">Configuration preview</span><button class="btn g" disabled title="Connected during a pilot">Connect</button></div></div>`).join('')}
-const TOUR=[['#whoBox','Pick your role','Approvals depend on who you are. Start as Product owner, then switch to Architect or Compliance to approve.'],['#ptbl','Your journey portfolio','Every journey with its status and judge score. Click one to open it.'],['#newBtn','Create a journey','Write a new one in three parts: experience, business process, system process.'],['#side','Governance built in','Evidence, outcomes, rubric and integrations are one click away.']];
+function rInt(){const I=[['Jira','Work tracking',[['Journey','Epic'],['Step','Story'],['BDD scenario','Story or sub-task'],['Judge score','Custom field']]],['Azure DevOps','Work tracking and pipelines',[['Journey','Epic'],['Step','User story'],['Release score','Pipeline gate'],['Evidence','Work item link']]],['GitHub','Source control',[['Story','Pull request'],['Review agent','PR comment'],['Release score','Status check']]],['ServiceNow','Change and incidents',[['Approval evidence','Change record'],['Incidents','Run signal'],['Outcome','Post-change review']]],['Databricks','Data platform',[['Journeys','pdlc.journeys'],['Evidence','pdlc.evidence'],['Outcomes','pdlc.outcomes']]],['Microsoft Teams','Collaboration',[['Approval due','Adaptive card'],['Sent back','Notification'],['Live outcome','Channel post']]]];
+$('ig').innerHTML=I.map(x=>`<div class="card it"><h3>${x[0]}</h3><div class="ty">${x[1]}</div><table>${x[2].map(m=>`<tr><td>${m[0]}</td><td>→ ${m[1]}</td></tr>`).join('')}</table><div class="ft"><span class="chip ${x[0]===ST.wm?'c-g':'c-o'}">${x[0]===ST.wm?'Selected · preview':'Configuration preview'}</span><button class="btn g" disabled title="Connected during a pilot">Connect</button></div></div>`).join('')}
+const TOUR=[['#homePers','1 · Pick the customer','Advisor, institution or investor, or add your own persona.'],['#homeJ','2 · Pick a journey','Existing journeys for that customer. Add more anytime.'],['#whoBox','Your role matters','You are signed in with one role. Friction points and approvals follow your role. Use Switch user to act as another role.'],['#wmBox','Work management','Approved MVPs go to Jira or Azure DevOps.'],['#side','Governance built in','Portfolio, evidence, outcomes, rubric and integrations.']];
 function tour(i){document.querySelectorAll('.tourHi').forEach(x=>x.classList.remove('tourHi'));if(i>=TOUR.length){$('tbg').style.display='none';$('ttip').style.display='none';ST.toured=true;persist();return}
-if(i===0&&location.hash!=='#portfolio'){location.hash='portfolio'}const[sel,t,d]=TOUR[i],el=document.querySelector(sel);$('tbg').style.display='block';if(!el)return tour(i+1);
+if(i===0&&location.hash!=='#home'&&location.hash!==''){location.hash='home'}const[sel,t,d]=TOUR[i],el=document.querySelector(sel);$('tbg').style.display='block';if(!el)return tour(i+1);
 el.classList.add('tourHi');const r=el.getBoundingClientRect(),tp=$('ttip');tp.style.display='block';tp.innerHTML=`<b>${t}</b>${d}<div class="tb"><span class="hint">${i+1} of ${TOUR.length}</span><span><button class="btn g" id="tsk" style="min-height:34px;padding:6px 12px">Skip</button> <button class="btn p" id="tnx" style="min-height:34px;padding:6px 14px">${i===TOUR.length-1?'Start':'Next'}</button></span></div>`;
 let top=r.bottom+10,left=Math.min(Math.max(10,r.left),innerWidth-320);if(top+190>innerHeight)top=Math.max(10,r.top-200);if(sel==='#side'&&innerWidth>900){top=Math.min(r.top+80,innerHeight-220);left=r.right+12}tp.style.top=top+'px';tp.style.left=left+'px';$('tnx').onclick=()=>tour(i+1);$('tsk').onclick=()=>tour(99);$('tnx').focus()}
 $('helpBtn').onclick=()=>tour(0);$('tbg').onclick=()=>tour(99);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ttip').style.display==='block')tour(99)});
-function boot(){$('role').value=ST.role;$('uname').value=ST.name||'';counts();route();if(!ST.toured)setTimeout(()=>tour(0),700)}
+function boot(){syncPN();$('wm').value=ST.wm||'Jira';who();counts();route();if(!ST.user)showSI();else if(!ST.toured)setTimeout(()=>tour(0),700)}
 init().then(boot);
 }
 </script>
