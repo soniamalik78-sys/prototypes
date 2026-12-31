@@ -335,6 +335,24 @@ summary{font-weight:600;font-size:13.8px;cursor:pointer}
 </section>
 
 <style>
+.lctop{display:flex;gap:8px;align-items:stretch;margin-bottom:8px}.lctop .btn{white-space:nowrap}
+.srail6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;flex:1}
+.substep{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 10px;margin-bottom:12px;font-size:13px}
+.substep span{display:inline-flex;gap:5px;align-items:center;color:var(--mut)}.substep span i{font-style:normal;width:20px;height:20px;border-radius:50%;background:#eef1f5;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.substep span.dn{color:var(--g)}.substep span.dn i{background:var(--g);color:#fff}.substep span.cu{color:var(--a2);font-weight:700}.substep span.cu i{background:var(--a);color:#fff}.substep em{color:var(--mut);font-style:normal}
+.dlb{border:1px solid var(--line);background:#f8fafc;border-radius:7px;padding:4px 8px;font-size:12px;color:var(--a);font-weight:600;min-height:30px}.dlb:hover{border-color:var(--a)}
+.codev{background:#0f1b2d;color:#dbe7f7;border-radius:10px;padding:10px 12px;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:420px;overflow:auto;white-space:pre}.codev .ln{display:inline-block;width:30px;color:#5d7393;user-select:none}
+.tres{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:6px;font-size:12.8px;padding:4px 0;border-top:1px solid var(--line);align-items:start}.tres i{font-style:normal;font-weight:700}.tres.ok i{color:var(--g)}.tres.no i{color:var(--r)}.tres.no span{color:var(--r);font-weight:600}.tres small{display:block;color:var(--mut);font-weight:400;font-size:11.5px}.tres em{font-style:normal;color:var(--mut);font-size:11px}
+.demo{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfdff}.dmh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.dstep{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:7px 0;border-top:1px solid var(--line);align-items:center}.dsn small{display:block;color:var(--mut);font-size:11.5px}
+.dres{grid-column:1/-1;font-size:12.8px;color:var(--mut)}.dstep.ok .dres{color:#14532d}.dstep.no .dres{color:var(--r)}
+.dbreak{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.dbreak select{border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-height:38px;font-size:13.5px;background:#fff;flex:1 1 260px}
+.dneg{margin-top:6px;border-radius:8px;padding:7px 10px;font-size:13px}.dneg.good{background:var(--gs);color:#14532d}.dneg.bad{background:var(--rs);color:var(--r)}
+.pboard{margin-top:12px;padding:12px 14px}.pboard h3{font-size:16px}
+.ptiers{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:8px}.ptier{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:6px}.pth{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);font-weight:700;margin-bottom:4px}
+.pg{display:grid;grid-template-columns:22px minmax(0,1fr);gap:5px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px;margin-bottom:5px;font-size:12px}.pg i{font-style:normal;width:20px;height:20px;border-radius:50%;background:#eef1f5;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700}.pg small{display:block;color:var(--mut);font-size:10.5px;line-height:1.3;word-break:break-word}
+.pg.ok{border-color:#b8dfc8}.pg.ok i{background:var(--g);color:#fff}.pg.no{border-color:var(--r);background:var(--rs)}.pg.no i{background:var(--r);color:#fff}.pg.cur{border:2px solid var(--a)}
+@media(max-width:1000px){.srail6{grid-template-columns:repeat(6,96px);overflow-x:auto}.lctop{flex-direction:column}.ptiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .srail{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin-bottom:12px}
 .sr{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 6px;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:64px;font-size:12.5px}
 .sr i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#eef1f5;color:var(--mut);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11.5px}
@@ -397,11 +415,11 @@ summary{font-weight:600;font-size:13.8px;cursor:pointer}
 <div class="vh"><div><h1>Security framework</h1><p>Four stages of security testing, built into the lifecycle. Aligned to OWASP Top 10, OWASP Top 10 for LLM Applications and NIST SSDF practices.</p></div></div>
 <div class="s4">
 <div class="card s4c"><span class="chip c-a">Stage 1 · Code</span><h3>Static analysis (SAST)</h3><p>Every pull request. Code flaws, secrets and risky dependencies.</p><div class="g">Gate: no high or critical findings</div></div>
-<div class="card s4c" style="border-top-color:var(--b)"><span class="chip c-b">Stage 2 · Testing</span><h3>Runtime testing (DAST)</h3><p>Positive and negative tests on the running app: bad input, error handling, injection.</p><div class="g">Gate: nothing exposed under bad input</div></div>
-<div class="card s4c" style="border-top-color:var(--x)"><span class="chip c-x">Stage 3 · Deploy</span><h3>Network pen testing</h3><p>Moved from quarterly to impact analysis on every major release.</p><div class="g">Gate: retest changed surface, or CISO re-certification</div></div>
+<div class="card s4c" style="border-top-color:var(--b)"><span class="chip c-b">Stage 2 · QA</span><h3>Runtime testing (DAST)</h3><p>Positive and negative tests on the running app: bad input, error handling, injection.</p><div class="g">Gate: nothing exposed under bad input</div></div>
+<div class="card s4c" style="border-top-color:var(--x)"><span class="chip c-x">Stage 3 · CI/CD</span><h3>Network pen testing</h3><p>Moved from quarterly to impact analysis on every major release.</p><div class="g">Gate: retest changed surface, or CISO re-certification</div></div>
 <div class="card s4c" style="border-top-color:var(--s)"><span class="chip c-s">Stage 4 · Release</span><h3>Ethical hacking</h3><p>Security change agents attack like an adversary: chained and business-logic abuse.</p><div class="g">Gate: no critical findings before major releases</div></div>
 </div>
-<div class="card lesson"><b>Why stage 2 includes negative tests.</b> A lesson from Sonia’s experience: a release approved on static scans alone exposed a server directory path in an error message when given bad input. Negative runtime tests caught it before go-live. Open journey ADV-2, Testing stage, to see the same check block a release here.</div>
+<div class="card lesson"><b>Why stage 2 includes negative tests.</b> A lesson from Sonia’s experience: a release approved on static scans alone exposed a server directory path in an error message when given bad input. Negative runtime tests caught it before go-live. Open journey ADV-2, QA stage, to see the same check fail on real code and block the release.</div>
 <div class="card s4c" style="margin-bottom:12px;border-top-color:var(--gold)"><span class="chip c-o">AI features</span><h3>OWASP Top 10 for LLM Applications</h3><p>Prompt injection, jailbreak, sensitive data leakage and excessive agency: threat-modeled in Tech design, tested in Testing.</p></div>
 <div class="card tw"><table class="tbl" id="sm"></table></div>
 </section>
@@ -500,7 +518,7 @@ const DEF_RUBRIC={v:1,at:'Seed',by:'System',pass:80,dims:[
 {n:'Controls and compliance',d:'2+ guardrails, data classification, a human decision point',w:20},
 {n:'Brownfield fit',d:'A system for every step, mostly existing',w:15},
 {n:'Run signals',d:'2+ signals and 2+ non-functional needs',w:10}]};
-const KEY='chartroom.v5';
+const KEY='chartroom.v6';
 let ST=null;
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
 let SEEDT=null;function now(){const d=SEEDT?(SEEDT=new Date(SEEDT.getTime()+(83+(SEEDT.getMinutes()*7)%71)*60000)):new Date();return d.toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})}
@@ -528,7 +546,7 @@ if(tgt>=2){for(const role of reqRoles(j)){j.approvals[role]={d:'Approved',by:'Sa
 if(tgt>=3){j.status='MVP';await addEv(j,'MVP created',{features:j.steps.length},'Sample reviewer · Product owner')}
 if(s.seedReject){const[role,c]=s.seedReject;j.approvals['Product owner']={d:'Approved',by:'Sample reviewer · Product owner',c:'Strong value case.'};await addEv(j,'Human decision',{decision:'Approved',judge:j.score,agrees:true},'Sample reviewer · Product owner');j.approvals[role]={d:'Not approved',by:'Sample reviewer · '+role,c};await addEv(j,'Human decision',{decision:'Not approved',judge:j.score,agrees:false,comment:c},'Sample reviewer · '+role);j.status='Revise';await addEv(j,'Sent back for revision',{by:role},'System')}
 if(tgt>=4){j.status='Live';await addEv(j,'Marked live',{},'Sample reviewer · Engineering lead');j.actual={...s.actual};await addEv(j,'Outcome recorded',{...j.actual},'Sample reviewer · Engineering lead')}}
-for(const[id,u,n] of [['ADV-1',8,0],['ADV-2',5,1],['INS-1',0,0]]){const j=ST.j.find(x=>x.id===id);if(j)await seedPL(j,u,n)}
+for(const[id,u,n] of [['ADV-1',6,0],['ADV-2',3,1],['INS-1',0,0]]){const j=ST.j.find(x=>x.id===id);if(j)await seedPL(j,u,n)}
 SEEDT=null;persist()}
 async function init(){let raw=null;try{raw=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(raw&&raw.j&&raw.ev){ST=raw;ST.personas=ST.personas||JSON.parse(JSON.stringify(PERS0));ST.wm=ST.wm||'Jira';ST.hp=ST.hp||'advisor';ST.srub=ST.srub||defSR();ST.srh=ST.srh||Object.fromEntries(SDEF.map(x=>[x.k,[ST.srub[x.k]]]));ST.std=ST.std||JSON.parse(JSON.stringify(STD0));ST.agent=ST.agent||{};return}await seed()}
 const syncPN=()=>{PN=Object.fromEntries(ST.personas.map(p=>[p.k,p.n]))};
@@ -651,7 +669,7 @@ document.querySelectorAll('#j3 [data-d]').forEach(b=>b.onclick=async()=>{const r
 if(d==='Approved'&&r.rec==='Revise'&&cm.length<15)return toast('Approving against the judge needs a reason (15+ characters)');if(d==='Not approved'&&cm.length<10)return toast('Please say why it is not approved (10+ characters)');if(Object.entries(j.approvals).some(([rl,a])=>rl!==role&&a.uid&&ST.user&&a.uid===ST.user.id))return toast('Separation of duties: you already decided on this journey in another role');
 j.approvals[role]={d,by:actorName(),c:cm||'—',uid:ST.user?ST.user.id:null};await addEv(j,'Human decision',{decision:d,judge:j.score,agrees:(d==='Approved')===(r.rec==='Proceed'),comment:cm||'—'});
 if(d==='Not approved'){j.status='Revise';await addEv(j,'Sent back for revision',{by:role},'System');toast('Sent back for revision')}
-else if(req.every(x=>j.approvals[x]&&j.approvals[x].d==='Approved')){j.status=(j.pl&&j.pl.mvp&&j.pl.mvp.done)?((j.pl.deploy&&j.pl.deploy.done)?'Live':'MVP'):'Approved';await addEv(j,'Journey approved',{roles:req.join('/')},'System');toast('All approvals in. The build lifecycle is open.');ST.jtab=4;j.cs=Math.max(0,SDEF.findIndex(x=>!((j.pl||{})[x.k]||{}).done))}
+else if(req.every(x=>j.approvals[x]&&j.approvals[x].d==='Approved')){j.status=(j.pl&&j.pl.mvp&&j.pl.mvp.done)?((j.pl.cicd&&j.pl.cicd.done)?'Live':'MVP'):'Approved';await addEv(j,'Journey approved',{roles:req.join('/')},'System');toast('All approvals in. The build lifecycle is open.');ST.jtab=4;j.cs=Math.max(0,SDEF.findIndex(x=>!((j.pl||{})[x.k]||{}).done))}
 else toast('Approval recorded. Next: '+req.filter(x=>!j.approvals[x]).join(', '));persist();rJourney()})}
 function mvp(j){const st=j.steps||[],k=(j.kpi||[]).filter(nk),art=/^[aeiou]/i.test(PN[j.per])?'an':'a',ls=((j.need||'').split(/(?<=\.)\s+/).filter(Boolean).pop()||'').replace(/\.$/,'');const nwS=st.find(x=>x.nw)||st[1]||{},s0=st[0]||{},sn=st[st.length-1]||{};
 return{stmt:`For <b>${PN[j.per].toLowerCase()}s</b> who say “${esc(ls)}”, the MVP delivers <b>${esc((j.goal||'').toLowerCase())}</b>.`,st,k,nwS,
@@ -700,132 +718,520 @@ $('rver').innerHTML=(isJ?ST.rhist:ST.srh[rubSel]).slice().reverse().map(r=>`<div
 $('rsave').onclick=async()=>{if(!canRub(rubSel))return;if(!draftR.dims.some(d=>d.w>0))return toast('At least one weight must be above zero');const isJ=rubSel==='journey',H=isJ?ST.rhist:ST.srh[rubSel];draftR.v=H.length+1;draftR.at=now();draftR.by=actorName();if(isJ)ST.rubric=JSON.parse(JSON.stringify(draftR));else ST.srub[rubSel]=JSON.parse(JSON.stringify(draftR));H.push(JSON.parse(JSON.stringify(draftR)));await addEv(null,'Rubric changed',{rubric:isJ?'Journey':SDEF[sIdx(rubSel)].n,version:'R'+draftR.v,pass:draftR.pass,weights:draftR.dims.map(d=>d.w).join('/')});persist();counts();toast('Saved rubric R'+draftR.v+'. New scores use it.');rRub()};
 function rInt(){const I=[['Jira','Work tracking',[['Journey','Epic'],['Step','Story'],['BDD scenario','Story or sub-task'],['Judge score','Custom field']]],['Azure DevOps','Work tracking and pipelines',[['Journey','Epic'],['Step','User story'],['Release score','Pipeline gate'],['Evidence','Work item link']]],['GitHub','Source control',[['Story','Pull request'],['Review agent','PR comment'],['Release score','Status check']]],['ServiceNow','Change and incidents',[['Approval evidence','Change record'],['Incidents','Run signal'],['Outcome','Post-change review']]],['Databricks','Data platform',[['Journeys','pdlc.journeys'],['Evidence','pdlc.evidence'],['Outcomes','pdlc.outcomes']]],['Microsoft Teams','Collaboration',[['Approval due','Adaptive card'],['Sent back','Notification'],['Live outcome','Channel post']]]];
 $('ig').innerHTML=I.map(x=>`<div class="card it"><h3>${x[0]}</h3><div class="ty">${x[1]}</div><table>${x[2].map(m=>`<tr><td>${m[0]}</td><td>→ ${m[1]}</td></tr>`).join('')}</table><div class="ft"><span class="chip ${x[0]===ST.wm?'c-g':'c-o'}">${x[0]===ST.wm?'Selected · preview':'Configuration preview'}</span><button class="btn g" disabled title="Connected during a pilot">Connect</button></div></div>`).join('')}
-/* ===== LIFECYCLE ENGINE (v4) ===== */
-const PEN={blocker:70,major:45,minor:15};
+/* ===== CODE GENERATOR: real, runnable service + tests per journey ===== */
+const AIRX=/AI|Summary|Explainer|Assistant/i,jq=v=>JSON.stringify(v);
+const isAIstep=s=>!!s.nw&&AIRX.test((s.o||'')+' '+(s.sys||''));
+function stepKind(s){const n=(s.s+' '+(s.sys||'')).toLowerCase();if(s.nw&&/summar|draft/.test(n))return'summary';if(s.nw&&/pre-?fill|form/.test(n))return'prefill';if(s.nw&&/test|config/.test(n))return'configcheck';if(s.nw&&/explain/.test(n))return'explain';if(s.nw&&/map/.test(n))return'mapping';if(s.nw&&/exception/.test(n))return'exceptions';if(s.nw)return'newservice';if(/kyc|suitab|verify|background|licens/.test(n))return'verify';if(/sign|consent/.test(n))return'consent';if(/access|entitle|separate/.test(n))return'access';if(/go live|release|launch/.test(n))return'release';if(/transfer/.test(n))return'transfer';if(/profile|capture|register/.test(n))return'profile';return'task'}
+function guardDef(g){const t=g.toLowerCase(),N=jq(g);
+if(/decides|human|approv|review/.test(t))return{neg:'human',src:`{ name: ${N}, when: 'before', check: (c) => (c.prevAI && !(c.input.by && c.input.approve === true)) ? 'A person must review and approve the AI draft' : true }`};
+if(/communication/.test(t))return{neg:null,src:`{ name: ${N}, when: 'after', check: (c) => /guarantee|risk-free|will outperform/i.test(JSON.stringify(c.output || '')) ? 'Promissory wording is not allowed' : true }`};
+if(/advice/.test(t))return{neg:null,src:`{ name: ${N}, when: 'after', check: (c) => (c.step.ai && /\\b(buy|sell|you should)\\b/i.test(JSON.stringify(c.output || ''))) ? 'AI output may explain, never advise' : true }`};
+if(/record|archive|retention|books/.test(t))return{neg:null,src:`{ name: ${N}, when: 'after', check: () => true, note: 'Enforced by the hash-chained audit trail' }`};
+if(/kyc|aml/.test(t))return{neg:'kyc',src:`{ name: ${N}, when: 'before', check: (c) => c.step.kind !== 'verify' ? true : (!c.input.client || !c.input.client.name || !/^\\d{3}-\\d{2}-\\d{4}$/.test(c.input.client.ssn || '')) ? 'Identity details missing or invalid' : SANCTIONS.includes(c.input.client.name) ? 'Name matches a sanctions list entry' : true }`};
+if(/suitab|reg bi/.test(t))return{neg:'suit',src:`{ name: ${N}, when: 'before', check: (c) => c.step.kind !== 'verify' ? true : (!c.input.client || !['conservative', 'moderate', 'growth'].includes(c.input.client.riskProfile) || !c.input.client.objective) ? 'Risk profile and objective are required' : true }`};
+if(/consent|e-sign/.test(t))return{neg:'consent',src:`{ name: ${N}, when: 'before', check: (c) => (c.step.kind === 'consent' && c.input.consent !== true) ? 'Client consent is required' : true }`};
+if(/separate|isolat|tenant/.test(t))return{neg:'tenant',src:`{ name: ${N}, when: 'before', check: (c) => (c.input.tenantId && c.input.tenantId !== c.tenantId) ? 'Cross-institution access blocked' : true }`};
+if(/entitle|least-privilege|access/.test(t))return{neg:'entitle',src:`{ name: ${N}, when: 'before', check: (c) => (c.step.kind === 'access' && !c.input.approvedBy) ? 'Access needs a named approver' : true }`};
+if(/release gate/.test(t))return{neg:'gate',src:`{ name: ${N}, when: 'before', check: (c) => (c.step.kind === 'release' && c.input.gatePassed !== true) ? 'Release gate not passed' : true }`};
+if(/licens|background/.test(t))return{neg:'checks',src:`{ name: ${N}, when: 'before', check: (c) => (c.step.kind === 'verify' && c.input.checksPassed !== true) ? 'Required checks are not complete' : true }`};
+if(/transfer|accuracy/.test(t))return{neg:'accts',src:`{ name: ${N}, when: 'before', check: (c) => ((c.step.kind === 'mapping' || c.step.kind === 'transfer') && !(Array.isArray(c.input.accounts) && c.input.accounts.length && c.input.accounts.every((a) => /^[A-Z]{2}\\d{6}$/.test(a)))) ? 'Account numbers missing or invalid' : true }`};
+return{neg:null,src:`{ name: ${N}, when: 'after', check: () => true, note: 'Policy check logged' }`}}
+const HSRC={summary:`(input, c) => {
+      const f = FIXTURE;
+      const drift = f.allocation.equities - f.target.equities;
+      const text = f.household + ' · $' + (f.aum / 1e6).toFixed(2) + 'M. Equities ' + f.allocation.equities + '% vs ' + f.target.equities + '% target (' + (drift > 0 ? '+' : '') + drift + ' pts). Open items: ' + f.openItems.join('; ') + '. Topics to raise: ' + f.notes.join('; ') + '. Contact: ' + f.email + '.';
+      return { draft: mask(text), status: 'Draft for advisor review', sources: ['Portfolio data', 'CRM notes'] };
+    }`,prefill:`(input, c) => {
+      const p = (c.state.data.s1 && c.state.data.s1.profile) || FIXTURE.profile;
+      const fields = ['name', 'dob', 'address', 'employment', 'income', 'objective'];
+      const missing = fields.filter((k) => !p[k]);
+      return { forms: ['Brokerage account', 'Traditional IRA'], prefilledFields: (fields.length - missing.length) * 2, missing, status: missing.length ? 'Ask the client for: ' + missing.join(', ') : 'In good order' };
+    }`,configcheck:`() => {
+      const checks = ['Brand assets', 'Product shelf', 'Fee schedule', 'Entitlements', 'Statements', 'Disclosures'];
+      return { checks: checks.length, passed: checks.length, report: checks.map((x) => x + ': pass') };
+    }`,explain:`() => {
+      const g = FIXTURE.goal;
+      const pct = Math.round((g.saved / g.target) * 100);
+      return { explanation: 'You are ' + pct + '% of the way to ' + g.name + '. At your current saving rate you reach it in about ' + g.years + ' years. Talk to your advisor about options.', status: 'Shown with advisor contact' };
+    }`,mapping:`(input) => ({ mapped: input.accounts.map((a) => ({ from: a, to: 'NEW-' + a.slice(2) })), status: 'Draft for transition team review' })`,
+exceptions:`() => ({ open: 3, resolved: 2, nextAction: 'Client told when each exception is fixed' })`,newservice:`(input, c) => ({ completed: true, service: c.step.system })`,
+verify:`(input) => ({ verified: true, riskProfile: input.client ? input.client.riskProfile : 'n/a' })`,consent:`() => ({ consentRecorded: true })`,access:`(input) => ({ granted: true, approvedBy: input.approvedBy })`,
+release:`() => ({ live: true })`,transfer:`(input) => ({ transferred: (input.accounts || []).length })`,profile:`(input) => ({ recorded: true, profile: input.profile || null })`,task:`(input, c) => ({ done: true, by: input.by || c.step.owner })`};
+const FIX={advisor:`{ household: 'Rivera household', aum: 1240000, allocation: { equities: 62, bonds: 30, cash: 8 }, target: { equities: 55 }, openItems: ['Beneficiary update pending', 'RMD due Dec 31'], notes: ['College savings for the twins'], email: 'm.rivera@example.com', profile: { name: 'Maria Rivera', dob: '1979-04-12', address: 'Edison, NJ', employment: 'Engineer', income: '150-250K' } }`,
+institution:`{ bank: 'Harbor Community Bank', products: 14, advisors: 38 }`,investor:`{ goal: { name: 'retirement at 62', saved: 410000, target: 900000, years: 14 } }`};
+function sampleIn(s,prevAI){const k=stepKind(s),b={by:s.o};if(k==='verify')return{...b,client:{name:'Maria Rivera',dob:'1979-04-12',ssn:'123-45-6789',riskProfile:'moderate',objective:'growth'},checksPassed:true,...(prevAI?{approve:true}:{})};if(k==='consent')return{...b,consent:true,...(prevAI?{approve:true}:{})};if(k==='access')return{...b,approvedBy:'Security lead',...(prevAI?{approve:true}:{})};if(k==='release')return{...b,gatePassed:true,...(prevAI?{approve:true}:{})};if(k==='mapping'||k==='transfer')return{...b,accounts:['AB123456','CD654321'],...(prevAI?{approve:true}:{})};if(k==='profile')return{...b,profile:{name:'Maria Rivera',dob:'1979-04-12',address:'Edison, NJ',employment:'Engineer',income:'150-250K'}};return prevAI?{...b,approve:true}:b}
+function negIn(kind,st){const S=st.map((s,i)=>({s,i,k:stepKind(s),prevAI:i>0&&isAIstep(st[i-1])}));const f=p=>S.find(p);let t,inp,label;
+if(kind==='human'){t=f(x=>x.prevAI);if(t){inp={by:'',approve:false};label='an AI draft that nobody reviewed'}}
+if(kind==='kyc'){t=f(x=>x.k==='verify');if(t){inp={...sampleIn(t.s,t.prevAI),client:{name:'Maria Rivera',ssn:'12345',riskProfile:'moderate',objective:'growth'}};label='an invalid SSN'}}
+if(kind==='suit'){t=f(x=>x.k==='verify');if(t){inp={...sampleIn(t.s,t.prevAI),client:{name:'Maria Rivera',ssn:'123-45-6789',riskProfile:'yolo'}};label='a missing risk profile'}}
+if(kind==='consent'){t=f(x=>x.k==='consent');if(t){inp={...sampleIn(t.s,t.prevAI),consent:false};label='no client consent'}}
+if(kind==='tenant'){t=S[Math.min(1,S.length-1)];inp={...sampleIn(t.s,t.prevAI),tenantId:'other-bank'};label='another institution’s data'}
+if(kind==='entitle'){t=f(x=>x.k==='access');if(t){inp={by:t.s.o};label='access with no approver'}}
+if(kind==='gate'){t=f(x=>x.k==='release');if(t){inp={by:t.s.o,gatePassed:false};label='a failed release gate'}}
+if(kind==='checks'){t=f(x=>x.k==='verify');if(t){inp={...sampleIn(t.s,t.prevAI),checksPassed:false};label='incomplete checks'}}
+if(kind==='accts'){t=f(x=>x.k==='mapping'||x.k==='transfer');if(t){inp={...sampleIn(t.s,t.prevAI),accounts:['bad-1']};label='invalid account numbers'}}
+return t?{id:'s'+(t.i+1),inp,label}:null}
+const codeFx=j=>[...(((j.pl||{}).code||{}).fx||[]),...(((j.pl||{}).qa||{}).fx||[])];
+const codeVer=j=>{const f=codeFx(j);return 1+(f.some(x=>/^c-/.test(x))?1:0)+(f.includes('q-leak')?1:0)};
+function genCode(j){const fx=codeFx(j),F=id=>fx.includes(id),st=j.steps||[],G=(j.guard||[]).map(guardDef),slug=j.id.toLowerCase(),v=codeVer(j);
+const steps=st.map((s,i)=>`    { id: 's${i+1}', name: ${jq(s.s)}, owner: ${jq(s.o||'')}, system: ${jq(s.sys||'')}, isNew: ${!!s.nw}, ai: ${isAIstep(s)}, kind: '${stepKind(s)}' }`).join(',\n');
+return `/**
+ * ${j.title}: journey service
+ * Generated by the CHARTROOM creator agent for ${j.id} v${j.ver}, code v${v}.
+ * Work sample by Sonia Malik with sample data. Not LPL code.
+ * Every step runs in order, passes its guardrails, and is written to a hash-chained audit trail.
+ */
+const JourneyService = (() => {
+  'use strict';
+
+  const JOURNEY = ${F('c-freeze')?'deepFreeze(':''}{
+  id: ${jq(j.id)},
+  title: ${jq(j.title)},
+  persona: ${jq(PN[j.per]||'Customer')},
+  steps: [
+${steps}
+  ],
+  kpis: ${jq((j.kpi||[]).filter(nk).map(k=>({name:k.n,baseline:k.b,target:k.t,unit:(k.u||'').trim()})))}
+}${F('c-freeze')?')':''};
+
+  // Sample data for the demo. Production reads from the systems listed on each step.
+  const FIXTURE = ${FIX[j.per]||FIX.advisor};
+  const SANCTIONS = ['Blocked Person'];
+  const SERVER_PATH = '/srv/app/services/${slug}/handler.js';
+
+${F('c-freeze')?`  // Configuration cannot change at runtime.
+  function deepFreeze(o) {
+    Object.values(o).forEach((v) => { if (v && typeof v === 'object') deepFreeze(v); });
+    return Object.freeze(o);
+  }
+
+`:''}  // Audit trail: FNV-1a hash chain for the demo. Production uses SHA-256 in write-once storage.
+  function hash(s) {
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return (h >>> 0).toString(16).padStart(8, '0');
+  }
+  function createAudit() {
+    const log = [];
+    return {
+      add(evt) {
+        const prev = log.length ? log[log.length - 1].hash : 'genesis';
+        const rec = { ...evt, seq: log.length + 1, prev };
+        rec.hash = hash(prev + JSON.stringify(evt));
+        log.push(Object.freeze(rec));
+        return rec;
+      },
+      entries: () => log.slice(),
+      verify: () => log.every((r, i) => r.prev === (i ? log[i - 1].hash : 'genesis') && r.hash === hash(r.prev + JSON.stringify((({ seq, prev, hash: hh, ...e }) => e)(r))))
+    };
+  }
+
+  // Data protection: mask PII before any model or log sees it.
+  const PII = [/\\b\\d{3}-\\d{2}-\\d{4}\\b/g, /\\b\\d{9,12}\\b/g, /[\\w.+-]+@[\\w-]+\\.[\\w.]+/g];
+  function mask(text) { return PII.reduce((t, re) => t.replace(re, '[masked]'), String(text)); }
+
+  // Guardrails: one check per guardrail on the journey.
+  const GUARDS = [
+${G.map(g=>'    '+g.src).join(',\n')}
+  ];
+
+  // Step handlers.
+  const HANDLERS = {
+${st.map((s,i)=>`    s${i+1}: ${HSRC[stepKind(s)]}`).join(',\n')}
+  };
+
+  function GuardError(guard, reason) { const e = new Error(reason); e.guard = guard; return e; }
+
+  // Errors never expose internals to the caller.
+  function safeError(err, ref) {
+    if (err.guard) return { ok: false, guard: err.guard, error: 'Blocked by guardrail: ' + err.guard + '. ' + err.message, ref };
+${F('q-leak')?`    return { ok: false, guard: null, error: 'We could not complete this step. Reference ' + ref + '.', ref };`:`    return { ok: false, guard: null, error: 'Step failed: ' + err.message + ' at ' + SERVER_PATH, ref };`}
+  }
+
+  function create({ tenantId = 'harbor-bank', now = () => new Date().toISOString() } = {}) {
+    const audit = createAudit();
+    const state = { step: 0, data: {}, done: false };
+    function run(stepId, input = {}) {
+      const ref = 'C-' + hash(String(stepId) + ':' + audit.entries().length + ':' + now()).slice(0, 6);
+      try {
+${F('c-input')?`        if (JSON.stringify(input).length > 10000) throw new Error('Input too large');
+`:''}        const i = JOURNEY.steps.findIndex((s) => s.id === stepId);
+        if (i < 0) throw new Error('Unknown step ' + stepId);
+        if (i !== state.step) throw new Error('Step out of order: expected ' + JOURNEY.steps[state.step].id);
+        const step = JOURNEY.steps[i];
+        const c = { step, state, input, tenantId, prevAI: i > 0 && JOURNEY.steps[i - 1].ai };
+        for (const g of GUARDS) if (g.when === 'before') { const r = g.check(c); if (r !== true) throw GuardError(g.name, r); }
+        c.output = HANDLERS[stepId](input, c);
+        for (const g of GUARDS) if (g.when === 'after') { const r = g.check(c); if (r !== true) throw GuardError(g.name, r); }
+        state.data[stepId] = c.output;
+        state.step++;
+        state.done = state.step === JOURNEY.steps.length;
+        audit.add({ type: 'step', step: step.name, by: input.by || step.owner, at: now() });
+        return { ok: true, step: step.name, output: c.output, next: state.done ? null : JOURNEY.steps[state.step].name };
+      } catch (err) {
+        audit.add({ type: 'blocked', step: String(stepId).slice(0, 40), guard: err.guard || null, ref, at: now() });
+        return safeError(err, ref);
+      }
+    }
+    return { run, status: () => ({ next: state.done ? null : JOURNEY.steps[state.step].id, done: state.done }), audit: () => audit.entries(), verifyAudit: () => audit.verify() };
+  }
+
+  return { JOURNEY, GUARDS: GUARDS.map((g) => g.name), create, mask };
+})();
+
+if (typeof module !== 'undefined') module.exports = JourneyService;
+`}
+function genTests(j){const st=j.steps||[],G=(j.guard||[]),samp=Object.fromEntries(st.map((s,i)=>['s'+(i+1),sampleIn(s,i>0&&isAIstep(st[i-1]))]));const aiI=st.findIndex(isAIstep);
+const seen=new Set(),negs=G.map(g=>{const d=guardDef(g);if(!d.neg||seen.has(d.neg))return null;seen.add(d.neg);return{g,n:negIn(d.neg,st)}}).filter(x=>x&&x.n);
+return `/**
+ * Tests for ${j.id} ${j.title} (Jest syntax).
+ * Generated by the CHARTROOM creator agent from the BDD scenarios and guardrails.
+ * Run: npx jest   ·   The same tests run live in CHARTROOM.
+ */
+const JourneyService = require('./journey-service');
+
+const SAMPLE = ${JSON.stringify(samp,null,2)};
+
+function runTo(svc, stepId) {
+  for (const s of JourneyService.JOURNEY.steps) {
+    if (s.id === stepId) return;
+    const r = svc.run(s.id, SAMPLE[s.id]);
+    if (!r.ok) throw new Error('Setup failed at ' + s.id + ': ' + r.error);
+  }
+}
+
+describe(${jq(j.id+' '+j.title)}, () => {
+  test('[unit] completes every step in order', () => {
+    const svc = JourneyService.create();
+    for (const s of JourneyService.JOURNEY.steps) expect(svc.run(s.id, SAMPLE[s.id]).ok).toBe(true);
+    expect(svc.status().done).toBe(true);
+  });
+
+  test('[unit] rejects a step run out of order', () => {
+    const svc = JourneyService.create();
+    const last = JourneyService.JOURNEY.steps[JourneyService.JOURNEY.steps.length - 1];
+    expect(svc.run(last.id, SAMPLE[last.id]).ok).toBe(false);
+  });
+
+  test('[unit] masks PII before any model sees it', () => {
+    const out = JourneyService.mask('SSN 123-45-6789, email m.rivera@example.com');
+    expect(out).not.toContain('123-45-6789');
+    expect(out).not.toContain('m.rivera@example.com');
+  });
+
+  test('[unit] audit trail records every step and verifies', () => {
+    const svc = JourneyService.create();
+    for (const s of JourneyService.JOURNEY.steps) svc.run(s.id, SAMPLE[s.id]);
+    expect(svc.audit().length).toBe(JourneyService.JOURNEY.steps.length);
+    expect(svc.verifyAudit()).toBe(true);
+  });
+
+  test('[unit] journey configuration cannot change at runtime', () => {
+    expect(Object.isFrozen(JourneyService.JOURNEY)).toBe(true);
+  });
+${negs.map(x=>`
+  test(${jq('[qa] guardrail: '+x.g+' blocks '+x.n.label)}, () => {
+    const svc = JourneyService.create();
+    runTo(svc, '${x.n.id}');
+    const r = svc.run('${x.n.id}', ${jq(x.n.inp)});
+    expect(r.ok).toBe(false);
+    expect(r.guard).toBe(${jq(x.g)});
+  });
+`).join('')}${aiI>=0?`
+  test('[qa] AI draft explains and never advises', () => {
+    const svc = JourneyService.create();
+    runTo(svc, 's${aiI+1}');
+    const r = svc.run('s${aiI+1}', SAMPLE['s${aiI+1}']);
+    expect(r.ok).toBe(true);
+    expect(JSON.stringify(r.output)).not.toMatch(/\\b(buy|sell|you should)\\b/i);
+  });
+`:''}
+  test('[qa] security (DAST negative): bad input does not expose server paths', () => {
+    const r = JourneyService.create().run('../../etc/passwd', {});
+    expect(r.ok).toBe(false);
+    expect(r.error).not.toMatch(/\\/srv\\/|\\.js\\b/);
+  });
+
+  test('[qa] security (DAST negative): oversized input is rejected', () => {
+    const r = JourneyService.create().run('s1', { by: 'x'.repeat(20000) });
+    expect(r.ok).toBe(false);
+  });
+
+  test('[qa] performance: 200 full journeys in under 1 second', () => {
+    const t0 = Date.now();
+    for (let n = 0; n < 200; n++) { const svc = JourneyService.create(); for (const s of JourneyService.JOURNEY.steps) svc.run(s.id, SAMPLE[s.id]); }
+    expect(Date.now() - t0).toBeLessThan(1000);
+  });
+});
+`}
+function buildSvc(code){return new Function(code+'\n;return JourneyService;')()}
+function execTests(code,tests,filter){let mod;try{mod=buildSvc(code)}catch(e){return[{name:'[build] compiles',ok:false,err:e.message,ms:0}]}const T=[];const describe=(n,f)=>f(),test=(n,f)=>T.push([n,f]);
+const expect=v=>{const m=(c,msg)=>{if(!c)throw new Error(msg)},api={toBe:x=>m(v===x,`expected ${jq(v)} to be ${jq(x)}`),toEqual:x=>m(jq(v)===jq(x),'values differ'),toContain:x=>m(Array.isArray(v)?v.includes(x):String(v).includes(x),`expected to contain ${x}`),toMatch:re=>m(re.test(String(v)),`expected to match ${re}`),toBeLessThan:x=>m(v<x,`expected ${v} < ${x}`),toBeGreaterThan:x=>m(v>x,`expected ${v} > ${x}`)};api.not={toContain:x=>m(!String(v).includes(x),`expected not to contain ${x}`),toMatch:re=>m(!re.test(String(v)),`got "${String(v).slice(0,90)}"`),toBe:x=>m(v!==x,'expected a different value')};return api};
+try{new Function('require','describe','test','expect',tests)(()=>mod,describe,test,expect)}catch(e){return[{name:'[build] test file loads',ok:false,err:e.message,ms:0}]}
+const R=[];for(const[n,f]of T){if(filter&&!filter(n))continue;const t0=performance.now();try{f();R.push({name:n,ok:true,ms:+(performance.now()-t0).toFixed(1)})}catch(e){R.push({name:n,ok:false,err:e.message,ms:+(performance.now()-t0).toFixed(1)})}}return R}
+const SAST=[[/\beval\s*\(/,'Use of eval'],[/new Function\s*\(/,'Dynamic code execution'],[/innerHTML/,'Unsafe HTML sink'],[/(api[_-]?key|password|secret|token)\s*[:=]\s*['"][^'"]{6,}/i,'Hardcoded secret'],[/http:\/\//,'Plain HTTP call'],[/Math\.random\(\)/,'Weak randomness'],[/console\.log\([^)]*(ssn|email)/i,'PII written to logs']];
+const sastScan=code=>SAST.filter(r=>r[0].test(code)).map(r=>r[1]);
+function codeMetrics(code){const L=code.split('\n'),loc=L.filter(l=>l.trim()).length,com=L.filter(l=>/^\s*(\/\/|\*|\/\*\*)/.test(l)).length,fn=(code.match(/=>|function\b/g)||[]).length||1,dec=(code.match(/\bif\b|\?|&&|\|\||\bfor\b|\bwhile\b|\bcase\b/g)||[]).length,cx=+(dec/fn).toFixed(1),mt=Math.max(0,100-(loc>400?20:0)-(cx>4?15:0)-(com/loc<.08?10:0));return{loc,com,fn,cx,mt,cr:Math.round(com/loc*100)}}
+
+/* ===== LIFECYCLE ENGINE (v6): MVP → Design → Code → QA → CI/CD → Production ===== */
 const SDEF=[
-{k:'mvp',n:'MVP',own:'Product owner',appr:()=>['Product owner'],cr:'MVP statement, scope in and out, success KPIs, release gates',dims:[['Value statement','Customer, need and outcome in one line'],['Scope discipline','In scope and out of scope both stated'],['KPI linkage','Every KPI has a baseline and target'],['Release gates','Each guardrail becomes a release gate']]},
-{k:'feat',n:'Features',own:'Product owner',appr:()=>['Product owner'],cr:'Features traced to journey steps and KPIs, WSJF priority, size, non-functional tags',dims:[['Traceability','Every feature maps to a journey step and KPI'],['Prioritized','WSJF score on every feature'],['Right-sized','Each fits in one sprint'],['Non-functionals tagged','Each carries its non-functional tags']]},
-{k:'bdd',n:'BDD',own:'Product owner',appr:()=>['Product owner','Engineering lead'],cr:'Given/When/Then scenarios: happy paths, failures, guardrails, accessibility',dims:[['Happy paths','One per feature'],['Negative and edge cases','Failures and limits covered'],['Guardrails as tests','Every control has a scenario'],['Accessibility','Current WCAG standards as scenarios']]},
-{k:'design',n:'Tech design',own:'Enterprise architect',appr:j=>['Enterprise architect',...(/PII/i.test(j.data||'')?['Compliance partner']:[])],cr:'Design doc: components, ADRs, non-functionals built in, STRIDE and AI threat model, operability',dims:[['Brownfield reuse','Existing platforms first; new parts justified in ADRs'],['Non-functionals built in','Performance, availability, security, privacy, accessibility, resilience, cost'],['Threat model','STRIDE threats and AI risks with mitigations'],['Operability','Observability, rollback and runbook']]},
-{k:'code',n:'Code',own:'Engineering lead',appr:()=>['Engineering lead'],cr:'Pull requests per feature with tests, SAST results and code review agent findings',dims:[['Small pull requests','Each under 400 changed lines'],['Unit tests','Coverage at 80% or more'],['Security stage 1 · SAST','No high or critical findings'],['Code review agent','Findings resolved; engineer owns every line']]},
-{k:'test',n:'Testing',own:'Engineering lead',appr:()=>['Engineering lead','Compliance partner'],cr:'Every test phase: unit to UAT, performance, accessibility, AI evaluation and security stages 2 to 4',dims:[['Functional','BDD scenarios automated and passing'],['Non-functional','Performance and accessibility within targets'],['Security stages 2–4','DAST positive and negative, pen-test impact, ethical hacking'],['Test health','Regression time and flaky tests']]},
-{k:'deploy',n:'Deploy',own:'Engineering lead',appr:()=>['Product owner','Engineering lead'],cr:'Release plan: quality gates per tier, feature flag, canary, rollback, change record, SBOM',dims:[['Quality gates','Every tier passes its quality score'],['Progressive delivery','Feature flag and canary plan'],['Rollback','Rollback rehearsed in pre-prod'],['Change and supply chain','Change record and signed SBOM']]},
-{k:'prod',n:'Prod check',own:'Engineering lead',appr:()=>['Product owner'],cr:'Production health: service levels, incidents, KPIs, CSAT and NPS, learnings for the journey',dims:[['Service levels','Availability and latency within SLO'],['Incidents','No Sev1 or Sev2 since release'],['Customer outcome','KPIs trending to target; CSAT and NPS'],['Learning loop','Findings fed back to the journey']]}];
+{k:'mvp',n:'MVP',own:'Product owner',appr:()=>['Product owner'],cr:'MVP statement, scope, features, requirements and BDD scenarios',rv:'Product review agent',dims:[['Value statement','Customer, need and outcome in one line'],['Scope discipline','In scope and out of scope both stated'],['Features traced','Every feature maps to a journey step and KPI'],['BDD coverage','Happy paths, failures, guardrails, accessibility']]},
+{k:'design',n:'Design',own:'Enterprise architect',appr:j=>['Enterprise architect',...(/PII/i.test(j.data||'')?['Compliance partner']:[])],cr:'Technical design doc: components, decisions, non-functionals built in, threat model, operability',rv:'Architecture review agent',dims:[['Brownfield reuse','Existing platforms first; new parts justified'],['Non-functionals built in','Performance, availability, security, privacy, accessibility, resilience, cost'],['Threat model','STRIDE and AI risks with mitigations'],['Operability','Observability, rollback and runbook']]},
+{k:'code',n:'Code',own:'Engineering lead',appr:()=>['Engineering lead'],cr:'Working service code with unit tests, written to the approved design',rv:'Code review agent',dims:[['Correctness','Unit tests pass'],['Maintainability','Size, complexity and comments'],['Security','Static analysis and secrets scan'],['Review','Review comments resolved']]},
+{k:'qa',n:'QA',own:'Engineering lead',appr:()=>['Engineering lead','Compliance partner'],cr:'Test cases from the BDD scenarios, automated tests and an end-to-end script, run against the code',rv:'QA run',dims:[['Functional coverage','Every scenario and guardrail automated'],['Pass rate','Automated tests passing'],['Security (DAST)','Negative runtime tests pass'],['Non-functional','Performance and accessibility']]},
+{k:'cicd',n:'CI/CD',own:'Engineering lead',appr:()=>['Engineering lead'],cr:'Pipeline definition with a gate at every step from commit to production',rv:'Pipeline review agent',dims:[['Gates complete','Every standard has a gate'],['Automation','Only approvals are manual'],['Progressive delivery','Canary and rollback'],['Supply chain','Signed build and SBOM']]},
+{k:'prod',n:'Production',own:'Engineering lead',appr:()=>['Product owner'],cr:'The feature running in production, with service levels, KPIs and learnings',rv:'Production review',dims:[['Service levels','Availability and latency within SLO'],['Incidents','No Sev1 or Sev2 since release'],['Customer outcome','KPIs trending to target'],['Learning loop','Findings fed back to the journey']]}];
+const PEN={blocker:70,major:45,minor:15};
 const defSR=()=>Object.fromEntries(SDEF.map(s=>[s.k,{v:1,at:'Seed',by:'System',pass:80,dims:s.dims.map(d=>({n:d[0],d:d[1],w:25}))}]));
 const sIdx=k=>SDEF.findIndex(s=>s.k===k);
 const inLC=j=>['Approved','MVP','Live'].includes(j.status);
-const isAI=j=>(j.steps||[]).some(s=>s.nw&&/AI|Summary|Explainer|Assistant/i.test((s.o||'')+' '+(s.sys||'')));
+const isAI=j=>(j.steps||[]).some(isAIstep);
 const lowP=j=>(PN[j.per]||'customer').toLowerCase();
-function gen(k,j,fx){const F=id=>fx.includes(id),st=j.steps||[],kp=(j.kpi||[]).filter(nk),nw=st.filter(s=>s.nw),ex=st.filter(s=>!s.nw),nwS=nw[0]||st[st.length-1]||{},nwI=Math.max(0,st.indexOf(nwS)),p=lowP(j),art=/^[aeiou]/i.test(p)?'an':'a',ai=isAI(j);
-if(k==='mvp'){const m=mvp(j);return{secs:[{h:'MVP statement',t:'stmt',html:m.stmt},{h:'In scope',t:'list',items:st.map(s=>s.s+(s.nw?' (new)':''))},{h:'Out of scope for the MVP',t:'list',items:['Automated decisions without a human','A new platform where an existing one fits','Channels beyond the first pilot group']},{h:'Success KPIs',t:'table',cols:['KPI','Baseline','Target'],rows:kp.map(x=>[x.n,x.b+x.u,x.t+x.u])},{h:'Release gates',t:'list',items:[...(j.guard||[]),'Human go-live approval']}],
-iss:[...(kp.length<(j.kpi||[]).length||kp.length<2?[{id:'m-kpi',dim:2,sev:'major',t:'Some KPIs lack a baseline or target',fix:'Baselines and targets added'}]:[]),...((j.guard||[]).length<2?[{id:'m-gate',dim:3,sev:'minor',t:'Fewer than 2 guardrails as gates',fix:'Added a second gate'}]:[])]}}
-if(k==='feat'){const tag=(s,i)=>s.nw?'Performance, Security':i===0?'Accessibility':i===st.length-1?(F('f-nfr')?'Observability':'Not tagged'):'Reliability';
-return{secs:[{h:'Features',t:'table',cols:['Feature','Journey step','KPI','WSJF','Size','Non-functional tags'],rows:st.map((s,i)=>[`F${i+1} · ${s.s}`,s.o||'—',(kp[i%Math.max(1,kp.length)]||{}).n||'—',String(s.nw?21-i:13-i),s.nw?'M (5 pts)':'S (3 pts)',tag(s,i)])},{h:'Requirements (EARS format)',t:'list',items:st.map((s,i)=>`F${i+1}: When ${i?`the ${p} completes “${st[i-1].s}”`:`the ${p} starts the journey`}, ${s.sys||'the system'} shall support “${s.s}” and record the result.`)},{h:'Definition of ready',t:'list',items:['Traced to a journey step and KPI','BDD scenarios drafted','Non-functionals tagged','Sized to fit one sprint']}],
-iss:[{id:'f-nfr',dim:3,sev:'minor',t:`F${st.length} has no non-functional tag`,fix:'Tagged with observability'}]}}
-if(k==='bdd'){const sc=st.map((s,i)=>[`F${i+1} · happy path`,`Given ${art} ${p} reaches "${s.s}"\nWhen ${s.o||'the system'} completes it in ${s.sys||'the system'}\nThen the journey moves on without rework${i===st.length-1?'\nAnd '+(j.goal||'the goal is met').toLowerCase():''}`]);
-(j.guard||[]).forEach(g=>sc.push([`Guardrail · ${g}`,`Given ${g.toLowerCase()} applies\nWhen a step would break it\nThen the journey stops with a clear message\nAnd the event is logged as evidence`]));
-if(F('b-neg')){sc.push([`Failure · ${nwS.sys||'new service'} unavailable`,`Given "${nwS.sys}" does not respond within 2 seconds\nWhen "${nwS.s}" runs\nThen the ${p} sees a clear fallback and can continue\nAnd an alert reaches the on-call engineer`]);if(ai)sc.push(['Edge · AI output is uncertain',`Given the model's confidence is below the threshold\nWhen "${nwS.s}" produces a draft\nThen it is marked for human review, not shown as final`])}
+const PIPE=[['commit','Commit','Source','Signed commit'],['build','Build','Build','Compiles'],['unit','Unit tests','Build','All pass'],['sast','Static analysis (SAST)','Build','No findings'],['secrets','Secrets scan','Build','None found'],['sbom','Dependencies and SBOM','Build','SBOM signed'],['quality','Code quality gate','Build','Score ≥ pass'],['dev','Deploy to Dev + smoke test','Dev','Smoke passes'],['dast','DAST negative tests','QA','No exposure'],['regr','Deploy to QA + regression','QA','All pass'],['perf','Performance','QA','p95 under 50 ms'],['a11y','Accessibility scan','QA','Labels on every control'],['uat','UAT sign-off','UAT','Product owner','Product owner'],['pen','Pen-test impact + change approval','Pre-prod','Engineering lead','Engineering lead'],['golive','Go-live approval','Prod','Product owner','Product owner'],['canary','Canary 5% → 25% → 100%','Prod','Error budget holds'],['verify','Production verification','Prod','Smoke passes']];
+function gen(k,j,fx){const F=id=>fx.includes(id),st=j.steps||[],kp=(j.kpi||[]).filter(nk),nw=st.filter(s=>s.nw),ex=st.filter(s=>!s.nw),nwS=nw[0]||st[st.length-1]||{},p=lowP(j),art=/^[aeiou]/i.test(p)?'an':'a',ai=isAI(j);
+if(k==='mvp'){const m=mvp(j);const sc=st.map((s,i)=>[`F${i+1} · happy path`,`Given ${art} ${p} reaches "${s.s}"\nWhen ${s.o||'the system'} completes it in ${s.sys||'the system'}\nThen the journey moves on without rework`]);(j.guard||[]).forEach(g=>sc.push([`Guardrail · ${g}`,`Given ${g.toLowerCase()} applies\nWhen a step would break it\nThen the journey stops with a clear message\nAnd the event is logged as evidence`]));
+if(F('b-neg'))sc.push([`Failure · ${nwS.sys||'new service'} unavailable`,`Given "${nwS.sys}" does not respond within 2 seconds\nWhen "${nwS.s}" runs\nThen the ${p} sees a clear fallback and can continue\nAnd an alert reaches the on-call engineer`]);
 if(F('b-a11y'))sc.push(['Accessibility · keyboard and screen reader',`Given ${art} ${p} uses only a keyboard and a screen reader\nWhen they complete "${j.title}"\nThen every step is reachable and announced\nAnd the flow meets current WCAG standards`]);
-return{secs:[{h:`${sc.length} scenarios`,t:'gk',items:sc}],iss:[{id:'b-neg',dim:1,sev:'major',t:`No failure scenario for the new capability “${nwS.sys}”`,fix:'Added failure and edge scenarios'},{id:'b-a11y',dim:3,sev:'major',t:'No accessibility scenario',fix:'Added a keyboard and screen-reader scenario'}]}}
-if(k==='design'){const thr=[['Spoofing','Single sign-on with MFA; service identities'],['Tampering','Signed builds; hash-chained evidence'],['Repudiation','Audit trail on every decision'],['Information disclosure','Sanitized errors; data masked outside production'],['Denial of service','Rate limits and autoscaling'],['Elevation of privilege','Least-privilege roles per step']];if(ai&&F('d-llm'))thr.push(['AI · prompt injection, data leakage','Input filtering, output checks, minimum client data in prompts (OWASP LLM Top 10)']);
-return{secs:[{h:'Context',t:'list',items:[`${PN[j.per]} journey: ${j.title}`,`${ex.length} existing systems reused, ${nw.length} new: ${nw.map(s=>s.sys).join(', ')||'none'}`]},{h:'Components',t:'table',cols:['Step','System','Type'],rows:st.map(s=>[s.s,s.sys||'—',s.nw?'New':'Existing'])},
-{h:'Architecture decisions',t:'list',items:[`ADR-1 Build “${nwS.sys}” as a small service on the shared platform; no new data store`,'ADR-2 Integrate through existing APIs and events; no point-to-point links',ai?'ADR-3 Call an approved model through the governed AI gateway; prompts and outputs logged':'ADR-3 Reuse the shared identity and entitlements service']},
-{h:'Non-functionals built in',t:'table',cols:['Area','Target','Verified in'],rows:[['Performance','p95 under 2 s at 3× peak','Testing'],['Availability','99.9% monthly SLO','Prod check'],['Security','OWASP Top 10 controls; 4-stage testing','Code and Testing'],['Privacy',j.data||'Data classified','Design review'],['Accessibility','Current WCAG standards','Testing'],['Resilience','Graceful fallback if a dependency fails','Testing'],['Cost','AI and cloud cost per journey tracked','Prod check']]},
-{h:'Threat model (STRIDE)',t:'table',cols:['Threat','Mitigation'],rows:thr},
-{h:'Operability',t:'list',items:[`Signals: ${(j.obs||[]).join(', ')||'latency, errors'}`,'Runbook linked in the service catalog',F('d-rb')?`Rollback: feature flag off in seconds; “${nwS.sys}” version pinned`:'Rollback: not defined']}],
+return{secs:[{h:'MVP statement',t:'stmt',html:m.stmt},{h:'Scope',t:'table',cols:['In scope','Out of scope'],rows:st.map((s,i)=>[s.s+(s.nw?' (new)':''),['Automated decisions without a human','A new platform where one exists','Channels beyond the pilot group'][i]||''])},{h:'Features',t:'table',cols:['Feature','Owner','KPI','WSJF','Size'],rows:st.map((s,i)=>[`F${i+1} · ${s.s}`,s.o||'—',(kp[i%Math.max(1,kp.length)]||{}).n||'—',String(s.nw?21-i:13-i),s.nw?'M':'S'])},{h:'Requirements (EARS format)',t:'list',items:st.map((s,i)=>`F${i+1}: When ${i?`the ${p} completes “${st[i-1].s}”`:`the ${p} starts the journey`}, ${s.sys||'the system'} shall support “${s.s}” and record the result.`)},{h:`BDD scenarios (${sc.length})`,t:'gk',items:sc}],sc,
+iss:[{id:'b-neg',dim:3,sev:'major',t:`No failure scenario for the new capability “${nwS.sys}”`,fix:'Added failure and edge scenarios'},{id:'b-a11y',dim:3,sev:'major',t:'No accessibility scenario',fix:'Added a keyboard and screen-reader scenario'}]}}
+if(k==='design'){const thr=[['Spoofing','Single sign-on with MFA; service identities'],['Tampering','Signed builds; hash-chained audit trail'],['Repudiation','Audit record for every step'],['Information disclosure','Errors never expose internals; PII masked'],['Denial of service','Input size limits; rate limits'],['Elevation of privilege','Least-privilege roles per step']];if(ai&&F('d-llm'))thr.push(['AI · prompt injection, data leakage','PII masked before the model; output checked against guardrails (OWASP LLM Top 10)']);
+return{secs:[{h:'1 · Context',t:'list',items:[`${PN[j.per]} journey: ${j.title}`,`Goal: ${j.goal||'—'}`,`${ex.length} existing systems reused, ${nw.length} new: ${nw.map(s=>s.sys).join(', ')||'none'}`]},{h:'2 · Components',t:'table',cols:['Step','System','Type','Interface'],rows:st.map((s,i)=>[s.s,s.sys||'—',s.nw?'New':'Existing',`run('s${i+1}', input)`])},
+{h:'3 · Decisions (ADRs)',t:'list',items:[`ADR-1 Build “${nwS.sys}” as one small journey service on the shared platform; no new data store`,'ADR-2 Steps run in order through one run() interface; guardrails checked before and after each step','ADR-3 Every step written to a hash-chained audit trail (books and records)',ai?'ADR-4 Approved model only, through the governed AI gateway; PII masked first':'ADR-4 Reuse the shared identity and entitlements service']},
+{h:'4 · Non-functionals built in',t:'table',cols:['Area','Target','Verified by'],rows:[['Performance','p95 under 50 ms per journey in service','QA performance test'],['Availability','99.9% monthly SLO','Production check'],['Security','OWASP Top 10; 4-stage security testing','SAST, DAST, pen-test impact'],['Privacy',j.data||'Data classified','PII masking test'],['Accessibility','Current WCAG standards','Accessibility scan'],['Resilience','Safe errors; graceful fallback','DAST negative tests'],['Cost','AI and cloud cost per journey tracked','Production check']]},
+{h:'5 · Threat model (STRIDE)',t:'table',cols:['Threat','Mitigation'],rows:thr},{h:'6 · Operability',t:'list',items:[`Signals: ${(j.obs||[]).join(', ')||'latency, errors'}`,'Runbook linked in the service catalog',F('d-rb')?`Rollback: feature flag off in seconds; “${nwS.sys}” version pinned`:'Rollback: not defined']}],
 iss:[{id:'d-rb',dim:3,sev:'major',t:`No rollback plan for “${nwS.sys}”`,fix:'Added flag-based rollback and version pinning'},...(ai?[{id:'d-llm',dim:2,sev:'minor',t:'AI risks (OWASP LLM Top 10) missing from the threat model',fix:'Added prompt-injection and data-leakage threats'}]:[])]}}
-if(k==='code'){const rows=[];st.forEach((s,i)=>{const r=(id,l)=>[id,`F${i+1} · ${s.s}`,String(l),`${40+(i*13)%35}%`,`${82+(i*3)%10}%`,'Clean',i===1?'2 resolved':'Resolved'];if(i===nwI&&!F('c-split'))rows.push(r(`PR-${i+1}`,640));else if(i===nwI){rows.push(r(`PR-${i+1}a`,330));rows.push(r(`PR-${i+1}b`,310))}else rows.push(r(`PR-${i+1}`,120+i*45))});
-return{secs:[{h:'Pull requests',t:'table',cols:['PR','Feature','Lines','AI-assisted','Unit coverage','SAST','Review agent'],rows},{h:'Inner-loop guardrails',t:'list',items:['Coding agent drafts; the engineer owns and reviews every line','Context pack per story: design, BDD scenarios, past incidents in this area','Warned up front about coding patterns behind past production issues','Secrets scanning and dependency checks on every commit']}],
-iss:[{id:'c-split',dim:0,sev:'major',t:`PR-${nwI+1} changes 640 lines (limit 400)`,fix:`Split into PR-${nwI+1}a and PR-${nwI+1}b`}]}}
-if(k==='test'){const nb=gen('bdd',j,['b-neg','b-a11y']).secs[0].items.length;const rows=[['Unit','All pull requests','Pass','Coverage 84%'],['Contract and API','Every integration','Pass',`${ex.length} contracts`],['Functional (BDD)',`${nb} scenarios`,'Pass','100% automated'],['Regression','Full suite in pipeline','Pass','Daily, under 2 h'],['Performance and load','3× peak','Pass','p95 1.4 s'],['Accessibility','Current WCAG standards','Pass','2 minor, fixed'],['Resilience','Dependency failure','Pass','Fallback works']];if(ai)rows.push(['AI evaluation','Prompt injection, jailbreak, leakage','Pass','198 of 200 attacks blocked; 2 fixed']);rows.push(['UAT','Pilot users','Pass','Signed off same day']);
-return{secs:[{h:'Test phases',t:'table',cols:['Phase','Scope','Result','Measure'],rows},{h:'Security testing · 4 stages',t:'table',cols:['Stage','When','Result'],rows:[['1 · SAST','Every pull request','Pass · no high findings'],['2 · DAST, positive and negative','Every build to QA',F('t-dast')?'Pass · negative tests added':'Fail · error response exposes server directory path'],['3 · Network pen test','Impact analysis for this release','Changed endpoints retested · Pass'],['4 · Ethical hacking','Major releases','Pass · 1 medium, fixed']]},{h:'Test health',t:'list',items:[F('t-flaky')?'Flaky tests stabilized':'Flaky tests: 2 quarantined','Defects found before production: 14 · escaped: 1 minor']}],
-iss:[{id:'t-dast',dim:2,sev:'blocker',t:'DAST negative test: an error response exposes the server directory path',fix:'Error handler sanitized; negative runtime tests added to regression'},{id:'t-flaky',dim:3,sev:'minor',t:'2 flaky tests quarantined',fix:'Test data stabilized; tests back in the suite'}]}}
-if(k==='deploy'){const s=(j.pl||{}).deploy||{};return{secs:[{h:'Quality gates by tier',t:'pipe',tiers:[['Dev',92,75],['SIT',90,80],['QA',91,85],['UAT',93,85],['Pre-prod',94,90],['Production',95,90]],up:s.done?6:s.run?5:0},{h:'Release plan',t:'list',items:['Feature flag: on for 5% of pilot users first','Canary 5% → 25% → 100%; automatic rollback if the error budget burns','Rollback rehearsed in pre-prod: 3 minutes',`Change record linked to evidence (${ST.wm} and ServiceNow)`,F('p-sbom')?'SBOM signed and attached':'SBOM generated, not signed','Network pen-test impact analysis: changed endpoints retested; no CISO re-certification needed']}],
-iss:[{id:'p-sbom',dim:3,sev:'minor',t:'SBOM not signed',fix:'SBOM signed and attached to the change record'}]}}
-if(k==='prod'){const a=j.actual||{};return{secs:[{h:'Service levels',t:'table',cols:['Signal','Objective','Actual'],rows:[['Availability','99.9%','99.96%'],['Latency p95','2 s','1.3 s'],['Error rate','under 0.5%','0.2%'],['Error budget left','—','78%']]},{h:'Incidents since release',t:'list',items:['Sev1: 0 · Sev2: 0','Sev3: 1, fixed in 2 h']},{h:'Customer outcome',t:'table',cols:['KPI','Target','Actual'],rows:[...kp.map(x=>[x.n,x.t+x.u,a[x.n]!=null?a[x.n]+x.u:'collecting']),['CSAT','4.3/5','4.4/5'],['NPS','+5','+5']]},{h:'Learnings',t:'list',items:[`Pilot ${p}s want a shortcut to the next step`,'One help question repeated 12 times: add guidance text',F('l-loop')?'Fed back to the journey as friction points':'Not yet fed back to the journey']}],
-iss:[{id:'l-loop',dim:3,sev:'minor',t:'Production learnings not yet fed back to the journey',fix:'Learnings added to the journey as friction points'}]}}
+if(k==='code'){const code=genCode(j),cm=codeMetrics(code);return{secs:[{h:'Files',t:'table',cols:['File','What','Lines'],rows:[['journey-service.js','Service: steps, guardrails, audit trail, safe errors',String(cm.loc)],['journey-service.test.js','Unit and QA tests (Jest)',String(genTests(j).split('\n').length)],['README.md','How to run',  '20']]},{h:`journey-service.js · code v${codeVer(j)}`,t:'code',code}],
+iss:[{id:'c-freeze',dim:3,sev:'major',t:'Journey configuration can be changed at runtime (unit test fails); freeze it',fix:'Configuration deep-frozen'},{id:'c-input',dim:2,sev:'minor',t:'No input size limit on run()',fix:'Input over 10 KB rejected'}]}}
+if(k==='qa'){const sc=gen('mvp',j,((j.pl||{}).mvp||{}).fx||[]).sc,tests=genTests(j),names=[...tests.matchAll(/test\((['"])(.*?)\1/g)].map(m=>m[2]);return{secs:[{h:'Test cases',t:'table',cols:['ID','Scenario','Type','Automated by'],rows:[...sc.map((x,i)=>[`TC-${String(i+1).padStart(2,'0')}`,x[0],/Guardrail/.test(x[0])?'Negative':/Failure/.test(x[0])?'Resilience':/Accessib/.test(x[0])?'Accessibility':'Functional',/Accessib/.test(x[0])?'e2e.spec.js':'journey-service.test.js']),['TC-S1','Bad input does not expose server paths','Security (DAST)','journey-service.test.js'],['TC-S2','Oversized input rejected','Security (DAST)','journey-service.test.js'],['TC-P1','200 journeys under 1 second','Performance','journey-service.test.js']]},{h:'Automation',t:'list',items:[`journey-service.test.js · ${names.length} automated tests`,'e2e.spec.js · Playwright end-to-end script for the feature screen','test-cases.csv · the catalogue above']}],iss:[]}}
+if(k==='cicd'){return{secs:[{h:'Gates',t:'table',cols:['#','Gate','Tier','Pass rule'],rows:PIPE.map((g,i)=>[String(i+1),g[1],g[2],g[3]])},{h:'pipeline.yml',t:'code',code:genPipe(j,fx)}],iss:[{id:'p-sbom',dim:3,sev:'minor',t:'SBOM is generated but not signed',fix:'SBOM signed in the build job'}]}}
+if(k==='prod'){const a=j.actual||{};return{secs:[{h:'Service levels',t:'table',cols:['Signal','Objective','Actual'],rows:[['Availability','99.9%','99.96%'],['Latency p95','50 ms','4 ms'],['Error rate','under 0.5%','0.2%'],['Error budget left','—','78%']]},{h:'Customer outcome',t:'table',cols:['KPI','Target','Actual'],rows:kp.map(x=>[x.n,x.t+x.u,a[x.n]!=null?a[x.n]+x.u:'collecting'])},{h:'Learnings',t:'list',items:[`Pilot ${p}s want a shortcut to the next step`,'One help question repeated 12 times: add guidance text',F('l-loop')?'Fed back to the journey as friction points':'Not yet fed back to the journey']}],iss:[{id:'l-loop',dim:3,sev:'minor',t:'Production learnings not yet fed back to the journey',fix:'Learnings added to the journey as friction points'}]}}
 return{secs:[],iss:[]}}
-function sJudge(j,k){const R=ST.srub[k],s=(j.pl||{})[k]||{},fx=s.fx||[],g=gen(k,j,fx),open=g.iss.filter(x=>!fx.includes(x.id));
-const d=R.dims.map((x,i)=>{const is=open.filter(o=>o.dim===i);return{n:x.n,d:x.d,w:x.w,s:Math.max(0,100-is.reduce((a,o)=>a+PEN[o.sev],0)),g:is}});
-const tw=d.reduce((a,x)=>a+x.w,0)||1,t=Math.round(d.reduce((a,x)=>a+x.s*x.w,0)/tw),bl=open.some(o=>o.sev==='blocker');return{d,t,pass:R.pass,open,bl,rec:t>=R.pass&&!bl?'Proceed':'Fix first',g}}
+function genPipe(j,fx){const sb=(fx||[]).includes('p-sbom');return `# CI/CD pipeline for ${j.id} ${j.title} (GitHub Actions syntax)
+# Generated by the CHARTROOM creator agent. Every gate must pass to promote.
+name: ${j.id.toLowerCase()}-journey-service
+on: { push: { branches: [main] } }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm ci
+      - name: Unit tests
+        run: npx jest -t "\\[unit\\]"
+      - name: Static analysis (SAST)
+        run: npx semgrep --config p/owasp-top-ten --error
+      - name: Secrets scan
+        run: npx gitleaks detect --no-banner
+      - name: SBOM
+        run: npx @cyclonedx/cyclonedx-npm --output-file sbom.json${sb?`
+      - name: Sign SBOM
+        run: cosign sign-blob --yes sbom.json > sbom.sig`:''}
+      - name: Code quality gate
+        run: node scripts/quality-gate.js --min ${ST.srub.code.pass}
+  deploy-dev:
+    needs: build
+    environment: dev
+    steps: [ { run: ./deploy.sh dev && npx jest -t "completes every step" } ]
+  qa:
+    needs: deploy-dev
+    environment: qa
+    steps:
+      - run: ./deploy.sh qa
+      - name: DAST negative tests
+        run: npx jest -t "DAST"
+      - name: Regression
+        run: npx jest
+      - name: End-to-end and accessibility
+        run: npx playwright test e2e.spec.js
+  uat:
+    needs: qa
+    environment: uat        # required reviewer: Product owner
+    steps: [ { run: ./deploy.sh uat } ]
+  preprod:
+    needs: uat
+    environment: preprod    # required reviewer: Engineering lead (change approval)
+    steps: [ { run: ./deploy.sh preprod && ./pen-test-impact.sh } ]
+  production:
+    needs: preprod
+    environment: production # required reviewer: Product owner (go-live)
+    steps:
+      - run: ./deploy.sh prod --canary 5 && ./slo-check.sh
+      - run: ./deploy.sh prod --canary 25 && ./slo-check.sh
+      - run: ./deploy.sh prod --canary 100 && npx jest -t "completes every step"
+`}
+function genE2E(j){const st=j.steps||[];return `// Playwright end-to-end script for ${j.id} ${j.title}.
+// Generated by the CHARTROOM creator agent. Targets the feature screen (data-testid hooks).
+const { test, expect } = require('@playwright/test');
+
+test('${j.id}: complete the journey', async ({ page }) => {
+  await page.goto(process.env.APP_URL || 'http://localhost:3000');
+${st.map((s,i)=>`  await page.getByTestId('run-s${i+1}').click();
+  await expect(page.getByTestId('result-s${i+1}')).toContainText('Done');`).join('\n')}
+  await expect(page.getByTestId('audit-verify')).toBeEnabled();
+});
+
+test('${j.id}: every control has an accessible name', async ({ page }) => {
+  await page.goto(process.env.APP_URL || 'http://localhost:3000');
+  for (const el of await page.locator('button, select, input').all()) {
+    expect((await el.getAttribute('aria-label')) || (await el.innerText())).toBeTruthy();
+  }
+});
+`}
+function genCSV(j){const rows=gen('qa',j,[]).secs[0].rows;return [['ID','Scenario','Type','Automated by'],...rows].map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n')}
+function mdDoc(title,secs){return `# ${title}\n\n`+secs.map(s=>`## ${s.h}\n\n`+(s.t==='stmt'?s.html.replace(/<[^>]+>/g,''):s.t==='list'?s.items.map(x=>'- '+x).join('\n'):s.t==='table'?`| ${s.cols.join(' | ')} |\n|${s.cols.map(()=>'---').join('|')}|\n`+s.rows.map(r=>`| ${r.join(' | ')} |`).join('\n'):s.t==='gk'?s.items.map(b=>`Scenario: ${b[0]}\n${b[1].split('\n').map(l=>'  '+l).join('\n')}`).join('\n\n'):s.t==='code'?'```\n'+s.code+'\n```':'')).join('\n\n')+'\n\n---\nWork sample by Sonia Malik. Sample data, not LPL data.\n'}
+function files(j,k){const s=(j.pl||{})[k]||{},g=gen(k,j,s.fx||[]),id=j.id;
+if(k==='mvp')return[[`MVP-${id}.md`,mdDoc(`MVP · ${j.title} (${id})`,g.secs)],[`${id}.feature`,`Feature: ${j.title}\n\n`+g.sc.map(b=>`  Scenario: ${b[0]}\n${b[1].split('\n').map(l=>'    '+l).join('\n')}`).join('\n\n')+'\n']];
+if(k==='design')return[[`DESIGN-${id}.md`,mdDoc(`Technical design · ${j.title} (${id})`,g.secs)]];
+if(k==='code')return[['journey-service.js',genCode(j)],['journey-service.test.js',genTests(j)],['README.md',`# ${id} journey service\n\nGenerated by CHARTROOM. Code v${codeVer(j)}.\n\n    npm install --save-dev jest\n    npx jest\n\nThe service exposes create().run(stepId, input). Steps: ${(j.steps||[]).map((x,i)=>'s'+(i+1)+' '+x.s).join(', ')}.\n`],['package.json',JSON.stringify({name:id.toLowerCase()+'-journey-service',version:'0.'+codeVer(j)+'.0',private:true,main:'journey-service.js',scripts:{test:'jest'},jest:{testMatch:['**/*.test.js']},devDependencies:{jest:'^29.7.0','@playwright/test':'^1.47.0'}},null,2)]];
+if(k==='qa')return[['test-cases.csv',genCSV(j)],['journey-service.test.js',genTests(j)],['e2e.spec.js',genE2E(j)],...(s.results?[['test-report.json',JSON.stringify({journey:id,codeVersion:codeVer(j),run:s.ranAt||'',results:s.results},null,2)]]:[])];
+if(k==='cicd')return[['pipeline.yml',genPipe(j,s.fx||[])],...(s.pipe&&s.pipe.res.length?[['pipeline-run.json',JSON.stringify(s.pipe.res,null,2)]]:[])];
+if(k==='prod')return[[`RELEASE-NOTES-${id}.md`,`# Release notes · ${j.title}\n\nCode v${codeVer(j)} released through ${PIPE.length} gates.\n\n${(j.steps||[]).map((x,i)=>`- s${i+1} ${x.s}${x.nw?' (new)':''}`).join('\n')}\n`],[`evidence-${id}.json`,JSON.stringify(ST.ev.filter(e=>e.jid===id),null,2)]];return[]}
+function crc32(u){let c,r=-1;for(let i=0;i<u.length;i++){c=(r^u[i])&255;for(let k=0;k<8;k++)c=c&1?(c>>>1)^0xEDB88320:c>>>1;r=(r>>>8)^c}return(r^-1)>>>0}
+function makeZip(fl){const en=new TextEncoder(),P=[],C=[];let off=0;for(const[name,content]of fl){const n=en.encode(name),d=en.encode(content),cr=crc32(d),l=new DataView(new ArrayBuffer(30));l.setUint32(0,0x04034b50,true);l.setUint16(4,20,true);l.setUint16(6,0x0800,true);l.setUint16(12,0x5821,true);l.setUint32(14,cr,true);l.setUint32(18,d.length,true);l.setUint32(22,d.length,true);l.setUint16(26,n.length,true);P.push(new Uint8Array(l.buffer),n,d);const h=new DataView(new ArrayBuffer(46));h.setUint32(0,0x02014b50,true);h.setUint16(4,20,true);h.setUint16(6,20,true);h.setUint16(8,0x0800,true);h.setUint16(14,0x5821,true);h.setUint32(16,cr,true);h.setUint32(20,d.length,true);h.setUint32(24,d.length,true);h.setUint16(28,n.length,true);h.setUint32(42,off,true);C.push(new Uint8Array(h.buffer),n);off+=30+n.length+d.length}const cs=C.reduce((a,x)=>a+x.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,fl.length,true);e.setUint16(10,fl.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);return new Blob([...P,...C,new Uint8Array(e.buffer)],{type:'application/zip'})}
+async function zipAll(j){const fl=[];SDEF.forEach((s,i)=>{const x=(j.pl||{})[s.k];if(x&&x.run)files(j,s.k).forEach(([n,c])=>fl.push([`${j.id}/${i+1}-${s.k}/${n}`,c]))});if(!fl.length)return toast('No deliverables yet: run the first stage');const a=document.createElement('a');a.href=URL.createObjectURL(makeZip(fl));a.download=`${j.id}_deliverables.zip`;document.body.appendChild(a);a.click();a.remove();await addEv(j,'Deliverables downloaded',{format:'zip',files:fl.length});persist();toast(`${fl.length} files downloaded as a zip`)}
+/* judge */
+function qaRun(j){const code=genCode(j),tests=genTests(j);return execTests(code,tests)}
+function sJudge(j,k){const R=ST.srub[k],s=(j.pl||{})[k]||{},fx=s.fx||[],g=gen(k,j,fx);let iss=g.iss;
+if(k==='qa'){const res=s.results||[];iss=res.filter(r=>!r.ok).map(r=>({id:/server paths/.test(r.name)?'q-leak':/oversized/.test(r.name)?'c-input':/configuration/.test(r.name)?'c-freeze':'q-other',dim:/DAST/.test(r.name)?2:/performance/.test(r.name)?3:1,sev:/DAST/.test(r.name)?'blocker':'major',t:`Test failed: ${r.name.replace(/^\[\w+\]\s*/,'')}`,fix:/server paths/.test(r.name)?'safeError() no longer returns internal details':'Code fixed to pass the test'}))}
+const open=s.reviewed||k==='qa'?iss.filter(x=>!fx.includes(x.id)||k==='qa'):[];
+const d=R.dims.map((x,i)=>{const is=open.filter(o=>o.dim===i);let base=100;if(k==='code'){const cm=codeMetrics(genCode(j)),u=execTests(genCode(j),genTests(j),n=>n.startsWith('[unit]'));if(i===0)base=Math.round(u.filter(r=>r.ok).length/Math.max(1,u.length)*100);if(i===1)base=cm.mt;if(i===2)base=Math.max(0,100-sastScan(genCode(j)).length*35);return{n:x.n,d:x.d,w:x.w,s:i===3?Math.max(0,100-is.reduce((a,o)=>a+PEN[o.sev],0)):(i===2?Math.max(0,base-is.reduce((a,o)=>a+PEN[o.sev],0)):base),g:i===0&&base<100?[{sev:'major',t:'A unit test is failing'}]:is}}
+if(k==='qa'){const res=s.results||[];if(i===1)base=res.length?Math.round(res.filter(r=>r.ok).length/res.length*100):0;return{n:x.n,d:x.d,w:x.w,s:i===1?base:Math.max(0,100-is.reduce((a,o)=>a+PEN[o.sev],0)),g:is}}
+return{n:x.n,d:x.d,w:x.w,s:Math.max(0,100-is.reduce((a,o)=>a+PEN[o.sev],0)),g:is}});
+const tw=d.reduce((a,x)=>a+x.w,0)||1,t=Math.round(d.reduce((a,x)=>a+x.s*x.w,0)/tw),bl=open.some(o=>o.sev==='blocker');return{d,t,pass:R.pass,open,bl,rec:t>=R.pass&&!bl?'Proceed':'Fix first',g:{...g,iss}}}
 const sAvail=(j,i)=>inLC(j)&&(i===0||!!((j.pl||{})[SDEF[i-1].k]||{}).done);
 const sStat=(j,i)=>{const s=(j.pl||{})[SDEF[i].k]||{};return s.stale?'Re-check':s.done?'Approved':s.run?'In review':sAvail(j,i)?'Ready':'Locked'};
-function qs(j){const sc=SDEF.map(s=>(j.pl||{})[s.k]).filter(s=>s&&s.run).map(s=>s.score);if(j.score!=null)sc.unshift(j.score);return sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length):null}
-const curStage=j=>{if(!inLC(j))return null;const i=SDEF.findIndex((s,i)=>!((j.pl||{})[s.k]||{}).done);return i<0?'Verified':SDEF[i].n};
+function qs(j){const sc=SDEF.map(s=>(j.pl||{})[s.k]).filter(s=>s&&s.scored).map(s=>s.score);if(j.score!=null)sc.unshift(j.score);return sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length):null}
+const curStage=j=>{if(!inLC(j))return null;const i=SDEF.findIndex(s=>!((j.pl||{})[s.k]||{}).done);return i<0?'Verified':SDEF[i].n};
 const lcTag=j=>{const c=curStage(j);return c?` <span class="mini">${c==='Verified'?'✓ verified in prod':'Now: '+c}</span>`:''};
 const canRun=k=>ST.role===SDEF[sIdx(k)].own;
-async function runCreator(j,k,sys){j.pl=j.pl||{};j.pl[k]={run:true,rev:1,fx:[],appr:{},done:false,ftr:true};const r=sJudge(j,k);j.pl[k].score=r.t;j.pl[k].rv=ST.srub[k].v;j.pl[k].agent=agentOf(k);j.pl[k].hist=[{rev:1,score:r.t}];
-await addEv(j,'Creator agent drafted',{stage:SDEF[sIdx(k)].n,rev:1,agent:agentOf(k)},'Creator agent');await addEv(j,'Judge scored',{stage:SDEF[sIdx(k)].n,score:r.t,rec:r.rec,open:r.open.length},'Judge agent');await routeFix(j,k,r);return r}
-async function applyFix(j,k){const s=j.pl[k],r0=sJudge(j,k);s.fx=[...new Set([...(s.fx||[]),...r0.g.iss.map(x=>x.id)])];s.rev++;s.ftr=false;s.appr={};const r=sJudge(j,k);s.score=r.t;s.rv=ST.srub[k].v;s.hist.push({rev:s.rev,score:r.t});(s.tasks||[]).forEach(t=>t.st='Done');
+const SN=k=>SDEF[sIdx(k)].n;
+async function runCreator(j,k){j.pl=j.pl||{};const keep=(j.pl[k]||{}).fx||[];j.pl[k]={run:true,rev:1,fx:k==='qa'||k==='code'?keep:[],appr:{},done:false,ftr:true,reviewed:false,scored:false,agent:agentOf(k),rv:ST.srub[k].v,hist:[]};await addEv(j,'Creator agent drafted',{stage:SN(k),rev:1,agent:agentOf(k)},'Creator agent');return j.pl[k]}
+async function runReview(j,k){const s=j.pl[k];if(k==='qa'){s.results=qaRun(j);s.ranAt=now()}s.reviewed=true;const r=sJudge(j,k);await addEv(j,k==='qa'?'Tests run':'Review completed',{stage:SN(k),...(k==='qa'?{passed:s.results.filter(x=>x.ok).length,total:s.results.length}:{}),comments:r.open.length},SDEF[sIdx(k)].rv);if(r.open.length)await routeFix(j,k,r);return r}
+async function runScore(j,k){const s=j.pl[k],r=sJudge(j,k);s.scored=true;s.score=r.t;s.rv=ST.srub[k].v;s.hist.push({rev:s.rev,score:r.t});await addEv(j,'Judge scored',{stage:SN(k),score:r.t,rec:r.rec,open:r.open.length},'Judge agent');return r}
+async function applyFix(j,k){const s=j.pl[k],r0=sJudge(j,k);s.fx=[...new Set([...(s.fx||[]),...r0.open.map(x=>x.id)])];s.rev++;s.ftr=false;s.appr={};s.scored=false;(s.tasks||[]).forEach(t=>t.st='Done');
 if(k==='prod'&&r0.open.some(o=>o.id==='l-loop')){j.friction=j.friction||[];['Pilot users want a shortcut to the next step','Repeated help question: add guidance text'].forEach(t=>j.friction.push({t,by:'Production learning loop',at:now(),role:'Product owner'}))}
-await addEv(j,'Creator agent revised',{stage:SDEF[sIdx(k)].n,rev:s.rev,fixed:r0.open.map(o=>o.fix).join('; ')},'Creator agent');await addEv(j,'Judge scored',{stage:SDEF[sIdx(k)].n,score:r.t,rec:r.rec,open:r.open.length},'Judge agent');return r}
-async function stageDone(j,k,sys){const s=j.pl[k];s.done=true;await addEv(j,'Stage approved',{stage:SDEF[sIdx(k)].n,score:s.score,firstTimeRight:s.ftr},'System');
-if(k==='mvp'&&j.status==='Approved')j.status='MVP';
-if(k==='deploy'){j.status='Live';j.released=null;await addEv(j,'Released to production',{tiers:'Dev → SIT → QA → UAT → Pre-prod → Production',canary:'5% → 25% → 100%'},'Pipeline')}
-if(k==='prod'){j.verified=true;await addEv(j,'Verified in production',{},'System')}
-const i=sIdx(k);j.cs=Math.min(i+1,SDEF.length-1)}
-const SM={mvp:j=>[['Time to an agreed MVP','2 wks','2 d'],['Features in scope',String((j.steps||[]).length)],['KPIs linked',`${(j.kpi||[]).filter(nk).length} of ${(j.kpi||[]).length}`]],
-feat:()=>[['Features per PI','index 100','130','*'],['Traced to a journey step','—','100%'],['Stories ready first time','50%','85%']],
-bdd:j=>[['Scenarios',String(gen('bdd',j,(j.pl.bdd||{}).fx||[]).secs[0].items.length)],['Drafted by the creator agent','0%','80%'],['Rework after review','35%','10%']],
+await addEv(j,'Creator agent revised',{stage:SN(k),rev:s.rev,fixed:r0.open.map(o=>o.fix).join('; '),...(k==='qa'?{codeVersion:codeVer(j)}:{})},'Creator agent');const r=await runReview(j,k);return r}
+async function stageDone(j,k){const s=j.pl[k];s.done=true;await addEv(j,'Stage approved',{stage:SN(k),score:s.score,firstTimeRight:s.ftr},'System');
+if(k==='mvp'&&j.status==='Approved')j.status='MVP';if(k==='prod'){j.verified=true;await addEv(j,'Verified in production',{},'System')}j.cs=Math.min(sIdx(k)+1,SDEF.length-1)}
+/* pipeline */
+function gateRun(j,id){const code=genCode(j),tests=genTests(j);const T=f=>execTests(code,tests,f),ok=(c,d)=>({ok:!!c,d});
+switch(id){case'commit':return ok(1,`code v${codeVer(j)} · ${(function(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return(h>>>0).toString(16)})(code)}`);
+case'build':try{buildSvc(code);return ok(1,'compiled')}catch(e){return ok(0,e.message)}
+case'unit':{const r=T(n=>n.startsWith('[unit]'));return ok(r.every(x=>x.ok),`${r.filter(x=>x.ok).length}/${r.length} pass`)}
+case'sast':{const f=sastScan(code);return ok(!f.length,f.length?f.join(', '):`${SAST.length} rules, no findings`)}
+case'secrets':return ok(!/(api[_-]?key|password|secret|token)\s*[:=]\s*['"][^'"]{6,}/i.test(code),'no secrets in code')
+case'sbom':{const sg=(((j.pl||{}).cicd||{}).fx||[]).includes('p-sbom');return ok(sg,sg?'no third-party runtime packages · SBOM signed':'SBOM not signed')}
+case'quality':{const r=sJudge(j,'code');return ok(r.t>=ST.srub.code.pass,`score ${r.t} (pass ${ST.srub.code.pass})`)}
+case'dev':{const r=T(n=>/completes every step/.test(n));return ok(r.every(x=>x.ok),'smoke: journey completes')}
+case'dast':{const r=T(n=>/DAST/.test(n));return ok(r.every(x=>x.ok),r.filter(x=>!x.ok).map(x=>x.err).join('; ')||`${r.length} negative tests pass`)}
+case'regr':{const r=T();return ok(r.every(x=>x.ok),`${r.filter(x=>x.ok).length}/${r.length} pass`)}
+case'perf':{const svc=buildSvc(code),st=svc.JOURNEY.steps,S=new Function('return '+tests.match(/const SAMPLE = ([\s\S]*?);\n/)[1])();const t=[];for(let n=0;n<200;n++){const a=performance.now(),x=svc.create();st.forEach(s=>x.run(s.id,S[s.id]));t.push(performance.now()-a)}t.sort((a,b)=>a-b);const p95=t[Math.floor(t.length*.95)];return ok(p95<50,`p95 ${p95.toFixed(2)} ms over 200 runs`)}
+case'a11y':{const h=demoMarkup(j,{});const ctl=(h.match(/<(button|select|input)\b[^>]*>/g)||[]),bad=ctl.filter(c=>!/aria-label=|>[^<]/.test(c)&&!/aria-label/.test(c));return ok(!bad.length,`${ctl.length} controls, all labeled`)}
+case'canary':return ok(1,'5% → 25% → 100% · error budget 78% left')
+case'verify':{const r=T(n=>/completes every step/.test(n));return ok(r.every(x=>x.ok),'production smoke passes')}}return ok(1,'')}
+async function pipeDone(j){const s=j.pl.cicd;if(s.done)return;s.done=true;j.status='Live';j.released=null;await addEv(j,'Released to production',{gates:PIPE.length,canary:'5% → 25% → 100%',codeVersion:codeVer(j)},'Pipeline');await addEv(j,'Stage approved',{stage:'CI/CD',score:s.score,firstTimeRight:s.ftr},'System');j.cs=sIdx('prod')}
+async function pipeNext(j){const s=j.pl.cicd;s.pipe=s.pipe||{i:0,res:[]};if(s.pipe.i>=PIPE.length)return'done';const g=PIPE[s.pipe.i];if(g[4])return'human';const r=gateRun(j,g[0]);s.pipe.res[s.pipe.i]={gate:g[1],tier:g[2],ok:r.ok,detail:r.d,at:now()};if(!r.ok){await addEv(j,'Pipeline gate failed',{gate:g[1],detail:r.d},'Pipeline');return'fail'}await addEv(j,'Gate passed',{gate:g[1],detail:r.d},'Pipeline');s.pipe.i++;if(s.pipe.i>=PIPE.length){await pipeDone(j);return'done'}return'ran'}
+async function pipeApprove(j,by){const s=j.pl.cicd,g=PIPE[s.pipe.i];s.pipe.res[s.pipe.i]={gate:g[1],tier:g[2],ok:true,detail:'Approved by '+by,at:now()};s.pipe.i++;await addEv(j,'Pipeline approval',{gate:g[1],by},by);if(s.pipe.i>=PIPE.length)await pipeDone(j)}
+
+const sampMap=j=>{const st=j.steps||[];return Object.fromEntries(st.map((s,i)=>['s'+(i+1),sampleIn(s,i>0&&isAIstep(st[i-1]))]))};
+const summ=o=>!o?'':o.draft||o.explanation||o.status||Object.entries(o).filter(([k,v])=>typeof v!=='object').map(([k,v])=>k+': '+v).join(' · ')||'ok';
+const SM={mvp:j=>[['Time to an agreed MVP','2 wks','2 d'],['Features in scope',String((j.steps||[]).length)],['BDD scenarios',String(gen('mvp',j,(j.pl.mvp||{}).fx||[]).sc.length)]],
 design:()=>[['Design review cycle','10 d','3 d'],['Non-functional areas covered','7 of 7'],['Threats with mitigations','100%']],
-code:()=>[['PR cycle time','30 h','15 h'],['AI-assisted share of code','0%','≈55%'],['Test coverage','base','+30%','*']],
-test:()=>[['Regression','9 d','4 d, then daily','*'],['Flaky tests','base','−60%','*'],['Test cases drafted by creator agents','0%','50–60%','*']],
-deploy:()=>[['Release cadence','weekly','2× weekly','*'],['Regulated sign-off','3 d','same day','*'],['Change failure rate','15%','8%']],
+code:j=>{const c=genCode(j),m=codeMetrics(c),u=execTests(c,genTests(j),n=>n.startsWith('[unit]'));return[['Lines of code',String(m.loc)],['Complexity per function',String(m.cx)],['Unit tests passing',`${u.filter(x=>x.ok).length} of ${u.length}`],['Test coverage','base','+30%','*']]},
+qa:j=>{const r=(j.pl.qa||{}).results||[];return[['Automated tests passing',r.length?`${r.filter(x=>x.ok).length} of ${r.length}`:'not run'],['Regression','9 d','4 d, then daily','*'],['Flaky tests','base','−60%','*'],['Test cases drafted by creator agents','0%','50–60%','*']]},
+cicd:()=>[['Gates, commit to production',String(PIPE.length)],['Release cadence','weekly','2× weekly','*'],['Regulated sign-off','3 d','same day','*'],['Change failure rate','15%','8%']],
 prod:()=>[['Availability vs 99.9% SLO','—','99.96%'],['MTTR','6 h','2 h'],['NPS','base','+5','*']]};
-function rSec(s){if(s.t==='stmt')return`<div class="lstmt">${s.html}</div>`;if(s.t==='list')return`<ul class="lul">${s.items.map(x=>`<li class="${/not defined|not signed|Fail|quarantined|Not yet/.test(x)?'lbad':''}">${esc(x)}</li>`).join('')}</ul>`;
-if(s.t==='table')return`<div class="tw"><table class="ltb"><tr>${s.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>${s.rows.map(r=>`<tr>${r.map(c=>`<td class="${/^Fail|^640$|^Not tagged$/.test(c)?'lbad':/^Pass|^New$/.test(c)?'lgd':''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+function rSec(s){if(s.t==='stmt')return`<div class="lstmt">${s.html}</div>`;if(s.t==='list')return`<ul class="lul">${s.items.map(x=>`<li class="${/not defined|not signed|Not yet/.test(x)?'lbad':''}">${esc(x)}</li>`).join('')}</ul>`;
+if(s.t==='table')return`<div class="tw"><table class="ltb"><tr>${s.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>${s.rows.map(r=>`<tr>${r.map(c=>`<td class="${/^Fail/.test(c)?'lbad':/^Pass|^New$/.test(c)?'lgd':''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
 if(s.t==='gk')return s.items.map((b,i)=>`<details ${i<1?'open':''}><summary>${esc(b[0])}</summary><div class="gk">${esc(b[1]).replace(/^(Given|When|Then|And)/gm,'<b>$1</b>')}</div></details>`).join('');
-if(s.t==='pipe')return`<div class="pipe">${s.tiers.map((t,i)=>`<div class="tier ${i<s.up?'up':''}"><b>${t[0]}</b><span>score ${t[1]}</span><small>gate ≥ ${t[2]}</small><i>${i<s.up?'✓ promoted':'waiting'}</i></div>`).join('')}</div>`;return''}
-function jL(j){if(!j.pl)j.pl={};let i=j.cs??0;if(!sAvail(j,i))i=0;const S=SDEF[i],k=S.k,s=j.pl[k]||{};const req=S.appr(j);
-const rail=`<div class="srail">${SDEF.map((x,n)=>{const st=sStat(j,n),sc=(j.pl[x.k]||{}).score;return`<button class="sr ${n===i?'on':''} st-${st.replace(' ','')}" data-s="${n}" ${st==='Locked'||(st==='Re-check'&&!sAvail(j,n))?'disabled':''}><i>${st==='Approved'?'✓':n+1}</i><b>${x.n}</b><small>${st==='Locked'?'locked':st==='Ready'?'ready':st==='Re-check'?'re-check':sc!=null?sc+(st==='Approved'?'':' · review'):''}</small></button>`}).join('')}</div>`;
-const R=ST.srub[k];let body;const agSel=`<label class="agp">Agent <select id="lAg" ${canRun(k)?'':'disabled'}>${AGENTS.map(a=>`<option ${a===agentOf(k)?'selected':''}>${a}</option>`).join('')}</select></label>`;const stdL=stdFor(k,j);
-if(!s.run){body=`<div class="sgrid"><div class="card lco"><div class="lh2"><span class="chip c-b">Creator agent</span><h3>${S.n}</h3>${agSel}</div><p class="hint">The creator agent drafts: <b>${S.cr}</b>. The judge agent then scores it against rubric ${S.n} R${R.v} (pass ${R.pass}).</p><button class="btn p" id="lRun" ${canRun(k)?'':deny('run this stage')}>Run creator agent</button><div class="hint" style="margin-top:8px">Stage owner: ${S.own}. Approvers: ${req.join(', ')}.</div></div>${mCard(j,k)}</div>`}
-else{const r=sJudge(j,k),c=r.rec==='Proceed';
-const ap=req.map((role,ri)=>{const a=(s.appr||{})[role],mine=ST.role===role;return`<div class="lap"><b>${role}</b>${a?`<div style="color:${a.d==='Approved'?'var(--g)':'var(--r)'};font-weight:700">${a.d==='Approved'?'✓':'✕'} ${a.d}</div><div class="hint">${esc(a.by)} · “${esc(a.c)}”</div>`:s.done?'':mine?`<textarea id="lc${ri}" placeholder="Comment"></textarea><div class="row"><button class="btn ok" data-ld="Approved" data-r="${ri}" ${r.bl||s.stale?'disabled title="Fix or re-check first"':''}>Approve</button><button class="btn no" data-ld="Not approved" data-r="${ri}">Not approved</button></div>`:`<div class="hint">Waiting. Switch user to decide.</div>`}</div>`}).join('');
-body=`<div class="sgrid"><div class="card lco"><div class="lh2"><span class="chip c-b">Creator agent · v${s.rev}</span><h3>${S.n}</h3>${s.done?'<span class="chip c-g">Approved</span>':''}${agSel}</div>${s.stale?`<div class="stale"><b>Journey changed (${esc(s.stale)}).</b> Re-check this stage against the new version.<button class="btn p" id="lRe" ${canRun(k)?'':deny('re-check this stage')}>Re-check with creator agent</button></div>`:''}<div class="hint" style="font-size:12px">Drafted by: ${esc(s.agent||'Built-in creator agent')}</div><details class="ctx"><summary>Context used (${ctxOf(j,k).length})</summary><ul>${ctxOf(j,k).map(c=>`<li>${esc(c)}</li>`).join('')}</ul></details>${r.g.secs.map(x=>`<div class="lsec"><div class="sec">${esc(x.h)}</div>${rSec(x)}</div>`).join('')}
-${k==='feat'?`<div class="row" style="margin-top:10px"><button class="btn ${ST.wm==='Jira'?'p':'g'}" id="bJira" ${can('backlog')?'':deny('export to backlog')}>Push to Jira (CSV)</button><button class="btn ${ST.wm==='Azure DevOps'?'p':'g'}" id="bAdo" ${can('backlog')?'':deny('export to backlog')}>Push to Azure DevOps (JSON)</button></div>`:''}</div>
-<div class="lside"><div class="card ljd"><div class="hint">Judge agent · rule-based demo · rubric ${S.n} R${R.v}${(s.rv||1)<R.v?' · <b style="color:var(--s)">scored under R'+(s.rv||1)+'</b>':''}</div><div class="stdc">Org standards: ${stdL.map(x=>`<a href="#standards" title="${esc(x.n)}">${x.id}</a>`).join(', ')||'none'}</div><div class="ljg">${gauge(r.t,c?'var(--g)':'var(--r)',96)}<div><span class="rec" style="background:${c?'var(--gs)':'var(--rs)'};color:${c?'var(--g)':'var(--r)'}">${r.bl?'Blocked: fix first':'Recommends: '+r.rec}</span><div class="hint">Pass ${r.pass} · ${s.hist.map(h=>'v'+h.rev+' '+h.score).join(' → ')}</div></div></div>
-${r.d.map(d=>`<div class="ldm"><span>${esc(d.n)}<small>${esc(d.d)}</small></span><b style="color:${scol(d.s)}">${d.s}</b>${d.g.map(o=>`<em class="sev-${o.sev}">${o.sev}: ${esc(o.t)}</em>`).join('')}</div>`).join('')}
-${(s.tasks||[]).length?`<div class="sec">Fix tasks routed to ${esc(s.agent||agentOf(k))}</div>${s.tasks.map(t=>`<div class="ftask"><span>${t.id} · ${esc(t.t)}</span><span class="chip ${t.st==='Done'?'c-g':t.sev==='blocker'?'c-r':'c-o'}">${t.st}</span></div>`).join('')}`:''}${r.open.length&&!s.done?`<button class="btn p" id="lFix" style="margin-top:8px" ${canRun(k)?'':deny('revise this stage')}>Creator agent: fix ${r.open.length} issue${r.open.length>1?'s':''}</button>`:''}</div>
-<div class="card lapc"><div class="sec" style="margin-top:0">Human approval</div>${ap}</div>${mCard(j,k)}</div></div>`}
-const trc=(()=>{const nf=(j.steps||[]).length,nb=gen('bdd',j,(j.pl.bdd||{}).fx||[]).secs[0].items.length;return`<div class="trace"><b>Traceability</b> 1 journey → ${nf} features → ${nb} scenarios → ${nb+(j.steps||[]).length*3} automated tests → 6 quality gates → production <a href="#quality">Quality scorecard</a> · <a href="#security">Security framework</a></div>`})();
-$('j4').innerHTML=rail+body+trc;
+if(s.t==='code')return`<pre class="codev">${esc(s.code).split('\n').map((l,i)=>`<span class="ln">${i+1}</span>${l}`).join('\n')}</pre>`;return''}
+function mCard(j,k){const m=SM[k](j);return`<div class="card lmc"><div class="sec" style="margin-top:0">Stage metrics</div>${m.map(x=>`<div class="lmr"><span>${esc(x[0])}</span><b>${x[2]!=null?`${esc(x[1])} → <em>${esc(x[2])}</em>`:esc(x[1])}${x[3]?'<sup>*</sup>':''}</b></div>`).join('')}<div class="hint" style="font-size:11.5px;margin-top:4px">${m.some(x=>x[3])?'* Sonia Malik’s results at S&amp;P Global. ':''}${k==='code'||k==='qa'?'Code and test figures are measured live from the generated code.':'Other figures are sample targets.'}</div></div>`}
+function dl2(n,c){const t=/\.json$/.test(n)?'application/json':/\.csv$/.test(n)?'text/csv':'text/plain';dl(n,c,t)}
+/* feature demo */
+let DEMO=null;
+function demoMarkup(j,D){const st=j.steps||[],o=D.out||{};const negs=[...new Set((j.guard||[]).map(g=>guardDef(g).neg).filter(Boolean))].map(k=>({k,n:negIn(k,st),g:(j.guard||[]).find(g=>guardDef(g).neg===k)})).filter(x=>x.n);
+return`<div class="demo"><div class="dmh"><b>${esc(j.title)}</b><span class="chip c-g">Running code v${codeVer(j)}</span><span class="hint">the same journey-service.js you can download</span></div>
+<div class="dsteps">${st.map((s,i)=>{const r=o['s'+(i+1)];return`<div class="dstep ${r?(r.ok?'ok':'no'):''}"><div class="dsn"><b>${i+1}. ${esc(s.s)}</b><small>${esc(s.o||'')} · ${esc(s.sys||'')}${s.nw?' · new':''}</small></div><button class="btn ${D.idx===i?'p':'g'}" data-run="${i}" data-testid="run-s${i+1}" aria-label="Run step ${i+1}: ${esc(s.s)}" ${D.idx===i?'':'disabled'}>Run</button><div class="dres" data-testid="result-s${i+1}">${r?(r.ok?'Done · '+esc(summ(r.output)):esc(r.error)):''}</div></div>`}).join('')}</div>
+<div class="dbreak"><select id="dNeg" aria-label="Pick a rule to break">${negs.map(x=>`<option value="${x.k}">Break “${esc(x.g)}”: ${esc(x.n.label)}</option>`).join('')}<option value="bad">Send bad input: ../../etc/passwd</option></select><button class="btn g" id="dTry" aria-label="Try it">Try it</button><button class="btn g" id="dReset" aria-label="Start again">Start again</button></div><div id="dNegOut"></div>
+<details class="ctx" ${(D.audit||[]).length?'open':''}><summary>Audit trail · ${(D.audit||[]).length} records</summary><div class="tw"><table class="ltb"><tr><th>#</th><th>Event</th><th>By</th><th>Hash</th></tr>${(D.audit||[]).map(a=>`<tr><td>${a.seq}</td><td>${esc(a.type==='step'?a.step:'Blocked · '+(a.guard||a.ref))}</td><td>${esc(a.by||'—')}</td><td><code>${a.hash}</code></td></tr>`).join('')}</table></div><button class="btn g" id="dVer" data-testid="audit-verify" aria-label="Verify audit trail">Verify audit trail</button> <span id="dVerOut" class="hint"></span></details></div>`}
+function rDemo(j,el){if(!DEMO||DEMO.jid!==j.id||DEMO.v!==codeVer(j)){const mod=buildSvc(genCode(j));DEMO={jid:j.id,v:codeVer(j),mod,svc:mod.create(),out:{},idx:0,audit:[]}}const S=sampMap(j);el.innerHTML=demoMarkup(j,DEMO);
+el.querySelectorAll('[data-run]').forEach(b=>b.onclick=()=>{const i=+b.dataset.run,id='s'+(i+1),r=DEMO.svc.run(id,S[id]);DEMO.out[id]=r;if(r.ok)DEMO.idx=i+1;DEMO.audit=DEMO.svc.audit();rDemo(j,el)});
+el.querySelector('#dTry').onclick=()=>{const k=el.querySelector('#dNeg').value;let r;if(k==='bad')r=DEMO.mod.create().run('../../etc/passwd',{});else{const n=negIn(k,j.steps),x=DEMO.mod.create();for(const s of DEMO.mod.JOURNEY.steps){if(s.id===n.id)break;x.run(s.id,S[s.id])}r=x.run(n.id,n.inp)}const leak=!r.ok&&/\/srv\/|\.js\b/.test(r.error||'');el.querySelector('#dNegOut').innerHTML=`<div class="dneg ${r.ok||leak?'bad':'good'}">${r.ok?'Allowed: the rule did not hold':esc(r.error)}${leak?' <b>· leaks a server path</b>':!r.ok?' <b>· blocked safely</b>':''}</div>`};
+el.querySelector('#dReset').onclick=()=>{DEMO=null;rDemo(j,el)};el.querySelector('#dVer').onclick=()=>{el.querySelector('#dVerOut').textContent=DEMO.svc.verifyAudit()?`✓ ${DEMO.audit.length} records verified`:'✕ chain broken'}}
+/* pipeline board */
+function pipeBoard(j){const s=j.pl.cicd||{},P=s.pipe||{i:0,res:[]},tiers=['Source','Build','Dev','QA','UAT','Pre-prod','Prod'];const cur=PIPE[P.i];
+return`<div class="card pboard"><div class="lh2"><h3>Pipeline run · code v${codeVer(j)}</h3>${s.done?'<span class="chip c-g">Released to production</span>':''}<span class="agp">${!s.done&&s.pipeOK?(cur&&cur[4]?`<button class="btn ok" id="pAppr" ${ST.role===cur[4]?'':`title="Signed in as ${ST.role}: needs ${cur[4]}"`}>${esc(cur[1])} (${cur[4]})</button>`:`<button class="btn p" id="pRun">${P.i?'Continue pipeline':'Run pipeline'}</button>`):''}</span></div>
+<div class="ptiers">${tiers.map(t=>{const gs=PIPE.map((g,i)=>[g,i]).filter(([g])=>g[2]===t);return`<div class="ptier"><div class="pth">${t}</div>${gs.map(([g,i])=>{const r=P.res[i];const st=r?(r.ok?'ok':'no'):i===P.i&&s.pipeOK&&!s.done?'cur':'';return`<div class="pg ${st}" title="${esc(g[3])}"><i>${r?(r.ok?'✓':'✕'):g[4]?'👤':i+1}</i><span><b>${esc(g[1])}</b><small>${r?esc(r.detail):esc(g[3])}</small></span></div>`}).join('')}</div>`}).join('')}</div>
+${!s.pipeOK?'<div class="hint">Approve the pipeline definition first. Then run it: automated gates run on the real code; approvals stop for the named role.</div>':''}</div>`}
+function wirePipe(j){if($('pRun'))$('pRun').onclick=async()=>{$('pRun').disabled=true;const step=async()=>{const r=await pipeNext(j);persist();counts();jL(j);if(r==='ran')setTimeout(step,260);else if(r==='human')toast(`Waiting for ${PIPE[j.pl.cicd.pipe.i][4]}: ${PIPE[j.pl.cicd.pipe.i][1]}`);else if(r==='fail')toast('A gate failed. The release stops here.');else if(r==='done')toast('Released to production')};step()};
+if($('pAppr'))$('pAppr').onclick=async()=>{const g=PIPE[j.pl.cicd.pipe.i];if(ST.role!==g[4])return toast(`Switch user to ${g[4]}`);await pipeApprove(j,actorName());persist();counts();toast(`${g[1]} approved`);jL(j)}}
+/* stage view */
+function jL(j){if(!j.pl)j.pl={};let i=j.cs??0;if(!sAvail(j,i))i=0;const S=SDEF[i],k=S.k,s=j.pl[k]||{},req=S.appr(j),R=ST.srub[k];
+const rail=`<div class="srail6">${SDEF.map((x,n)=>{const st=sStat(j,n),xs=j.pl[x.k]||{};return`<button class="sr ${n===i?'on':''} st-${st.replace(' ','')}" data-s="${n}" ${st==='Locked'||(st==='Re-check'&&!sAvail(j,n))?'disabled':''}><i>${st==='Approved'?'✓':n+1}</i><b>${x.n}</b><small>${st==='Locked'?'locked':st==='Ready'?'ready':st==='Re-check'?'re-check':xs.scored?xs.score+(st==='Approved'?'':' · review'):'in progress'}</small></button>`}).join('')}</div>`;
+const SUB=[['Draft',s.run],[k==='qa'?'Run tests':'Review',s.reviewed],['Judge score',s.scored],[k==='code'?'QA entry':k==='qa'?'QA exit':k==='cicd'?'Approve and run':k==='prod'?'Verify':'Approve',s.done]];
+const sub=`<div class="substep">${SUB.map((x,n)=>`<span class="${x[1]?'dn':SUB.slice(0,n).every(y=>y[1])?'cu':''}"><i>${x[1]?'✓':n+1}</i>${x[0]}</span>`).join('<em>→</em>')}<span class="agp">${s.run?files(j,k).map(([n])=>`<button class="dlb" data-f="${esc(n)}" title="Download ${esc(n)}">↓ ${esc(n)}</button>`).join(''):''}</span></div>`;
+const agSel=`<label class="agp">Agent <select id="lAg" ${canRun(k)?'':'disabled'}>${AGENTS.map(a=>`<option ${a===agentOf(k)?'selected':''}>${a}</option>`).join('')}</select></label>`,stdL=stdFor(k,j);
+let left,right='';const r=s.run?sJudge(j,k):null,c=r&&r.rec==='Proceed';
+if(!s.run){left=`<div class="card lco"><div class="lh2"><span class="chip c-b">Creator agent</span><h3>${S.n}</h3>${agSel}</div><p class="hint">The creator agent drafts: <b>${S.cr}</b>. Then ${S.rv.toLowerCase()} → judge score against rubric ${S.n} R${R.v} (pass ${R.pass}) → human approval.</p><button class="btn p" id="lRun" ${canRun(k)?'':deny('run this stage')}>Run creator agent</button><div class="hint" style="margin-top:8px">Stage owner: ${S.own}. Approvers: ${req.join(', ')}.</div></div>`;right=mCard(j,k)}
+else{const g=r.g;left=`<div class="card lco"><div class="lh2"><span class="chip c-b">Creator agent · v${s.rev}${k==='code'||k==='qa'?' · code v'+codeVer(j):''}</span><h3>${S.n}</h3>${s.done?'<span class="chip c-g">Approved</span>':''}${agSel}</div>${s.stale?`<div class="stale"><b>Journey changed (${esc(s.stale)}).</b> Re-check this stage.<button class="btn p" id="lRe" ${canRun(k)?'':deny('re-check this stage')}>Re-check</button></div>`:''}<details class="ctx"><summary>Context used (${ctxOf(j,k).length}) · drafted by ${esc(s.agent||'Built-in creator agent')}</summary><ul>${ctxOf(j,k).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>
+${k==='prod'?'<div class="sec">The feature, working</div><div id="demoBox"></div>':''}${g.secs.map(x=>`<div class="lsec"><div class="sec">${esc(x.h)}</div>${rSec(x)}</div>`).join('')}
+${k==='mvp'?`<div class="row" style="margin-top:10px"><button class="btn ${ST.wm==='Jira'?'p':'g'}" id="bJira" ${can('backlog')?'':deny('export to backlog')}>Push to Jira (CSV)</button><button class="btn ${ST.wm==='Azure DevOps'?'p':'g'}" id="bAdo" ${can('backlog')?'':deny('export to backlog')}>Push to Azure DevOps (JSON)</button></div>`:''}</div>`;
+let rev=`<div class="card ljd"><div class="sec" style="margin-top:0">${k==='qa'?'Test run':esc(S.rv)}</div>`;
+if(!s.reviewed)rev+=`<p class="hint">${k==='qa'?'Run every automated test against code v'+codeVer(j)+', live in this browser.':'Review the draft against the standards and the journey.'}</p><button class="btn p" id="lRev" ${canRun(k)?'':deny('run the review')}>${k==='qa'?'Run tests':'Run review'}</button>`;
+else{if(k==='qa'){const res=s.results||[];rev+=`<div class="hint">${res.filter(x=>x.ok).length} of ${res.length} passed · code v${codeVer(j)} · ${esc(s.ranAt||'')}</div>${res.map(x=>`<div class="tres ${x.ok?'ok':'no'}"><i>${x.ok?'✓':'✕'}</i><span>${esc(x.name)}${x.ok?'':`<small>${esc(x.err)}</small>`}</span><em>${x.ms} ms</em></div>`).join('')}`}
+rev+=r.open.length?`${k==='qa'?'<div class="sec">Findings</div>':''}${r.open.map(o=>`<div class="ftask"><span class="sev-${o.sev}" style="border-radius:6px;padding:2px 6px">${o.sev}</span><span style="flex:1">${esc(o.t)}</span></div>`).join('')}${(s.tasks||[]).length?`<div class="hint" style="margin-top:4px">Routed to ${esc(s.agent||agentOf(k))}: ${s.tasks.map(t=>t.id).join(', ')}</div>`:''}`:`<div class="hint" style="margin-top:6px">✓ No open comments.</div>`;
+rev+=`<div class="row" style="margin-top:8px">${r.open.length&&!s.done?`<button class="btn p" id="lFix" ${canRun(k)?'':deny('revise this stage')}>Creator agent: fix ${r.open.length}</button>`:''}${!s.scored&&!s.done?`<button class="btn ${r.open.length?'g':'p'}" id="lScore" ${canRun(k)?'':deny('score this stage')}>Score with judge</button>`:''}</div>`}
+rev+=`</div>`;
+let jd='';if(s.scored){jd=`<div class="card ljd"><div class="hint">Judge agent · rule-based demo · rubric ${S.n} R${R.v}</div><div class="stdc">Org standards: ${stdL.map(x=>`<a href="#standards" title="${esc(x.n)}">${x.id}</a>`).join(', ')||'none'}</div><div class="ljg">${gauge(r.t,c?'var(--g)':'var(--r)',90)}<div><span class="rec" style="background:${c?'var(--gs)':'var(--rs)'};color:${c?'var(--g)':'var(--r)'}">${r.bl?'Blocked: fix first':'Recommends: '+r.rec}</span><div class="hint">Pass ${r.pass} · ${s.hist.map(h=>'v'+h.rev+' '+h.score).join(' → ')}</div></div></div>${r.d.map(d=>`<div class="ldm"><span>${esc(d.n)}<small>${esc(d.d)}</small></span><b style="color:${scol(d.s)}">${d.s}</b>${d.g.map(o=>`<em class="sev-${o.sev}">${o.sev}: ${esc(o.t)}</em>`).join('')}</div>`).join('')}</div>`}
+let crit='';if(k==='code'&&s.scored){const code=genCode(j),u=execTests(code,genTests(j),n=>n.startsWith('[unit]'));const C=[['Design approved',!!(j.pl.design||{}).done],['Unit tests 100% passing',u.every(x=>x.ok)],['Static analysis: no findings',!sastScan(code).length],['No secrets in code',!/(api[_-]?key|password|secret|token)\s*[:=]\s*['"][^'"]{6,}/i.test(code)],[`Code quality score ≥ ${R.pass}`,r.t>=R.pass],['Review comments resolved',!r.open.length]];s.crit=C.every(x=>x[1]);crit=`<div class="card ljd"><div class="sec" style="margin-top:0">QA entry criteria</div>${C.map(x=>`<div class="tres ${x[1]?'ok':'no'}"><i>${x[1]?'✓':'✕'}</i><span>${x[0]}</span></div>`).join('')}</div>`}
+if(k==='qa'&&s.scored){const res=s.results||[];const C=[['Every automated test passing',res.length&&res.every(x=>x.ok)],['DAST negative tests passing',res.filter(x=>/DAST/.test(x.name)).every(x=>x.ok)],['Performance within target',res.filter(x=>/performance/.test(x.name)).every(x=>x.ok)],['Every scenario has a test case',true]];s.crit=C.every(x=>x[1]);crit=`<div class="card ljd"><div class="sec" style="margin-top:0">QA exit criteria</div>${C.map(x=>`<div class="tres ${x[1]?'ok':'no'}"><i>${x[1]?'✓':'✕'}</i><span>${x[0]}</span></div>`).join('')}</div>`}
+let ap='';if(s.scored){const gate=(k==='code'||k==='qa')&&!s.crit;ap=`<div class="card lapc"><div class="sec" style="margin-top:0">${k==='code'?'Approve QA entry':k==='qa'?'Approve QA exit':k==='cicd'?'Approve the pipeline':k==='prod'?'Verify in production':'Human approval'}</div>${req.map((role,ri)=>{const a=(s.appr||{})[role],mine=ST.role===role;return`<div class="lap"><b>${role}</b>${a?`<div style="color:${a.d==='Approved'?'var(--g)':'var(--r)'};font-weight:700">${a.d==='Approved'?'✓':'✕'} ${a.d}</div><div class="hint">${esc(a.by)} · “${esc(a.c)}”</div>`:(s.done||s.pipeOK)?'':mine?`<textarea id="lc${ri}" placeholder="Comment"></textarea><div class="row"><button class="btn ok" data-ld="Approved" data-r="${ri}" ${r.bl||s.stale||gate?'disabled title="Criteria not met: fix first"':''}>Approve</button><button class="btn no" data-ld="Not approved" data-r="${ri}">Not approved</button></div>`:`<div class="hint">Waiting. Switch user to decide.</div>`}</div>`}).join('')}</div>`}
+right=rev+jd+crit+ap+mCard(j,k)}
+const top=`<div class="lctop">${rail}<button class="btn g" id="zipAll" title="Every deliverable produced so far">↓ All deliverables (.zip)</button></div>`;
+$('j4').innerHTML=top+sub+`<div class="sgrid">${left}<div class="lside">${right}</div></div>`+(k==='cicd'&&s.run?pipeBoard(j):'')+(k==='qa'&&s.reviewed?`<div class="card lco" style="margin-top:12px"><div class="sec" style="margin-top:0">Run the feature in QA · code v${codeVer(j)}</div><div id="demoBox"></div></div>`:'')+`<div class="trace"><b>Traceability</b> 1 journey → ${(j.steps||[]).length} features → ${gen('mvp',j,(j.pl.mvp||{}).fx||[]).sc.length} scenarios → ${[...genTests(j).matchAll(/test\(/g)].length} automated tests → ${PIPE.length} pipeline gates → production · <a href="#quality">Quality scorecard</a> · <a href="#security">Security framework</a></div>`;
+if($('demoBox'))rDemo(j,$('demoBox'));if(k==='cicd')wirePipe(j);
 $('j4').querySelectorAll('.sr').forEach(b=>b.onclick=()=>{j.cs=+b.dataset.s;persist();jL(j)});
+$('j4').querySelectorAll('.dlb').forEach(b=>b.onclick=async()=>{const f=files(j,k).find(x=>x[0]===b.dataset.f);if(f){dl2(f[0],f[1]);await addEv(j,'Deliverable downloaded',{stage:S.n,file:f[0]});persist()}});
+$('zipAll').onclick=()=>zipAll(j);
+const own=()=>{if(!canRun(k)){toast('Switch user to '+S.own);return false}return true};
 if($('lAg'))$('lAg').onchange=async e=>{ST.agent=ST.agent||{};ST.agent[k]=e.target.value;await addEv(j,'Agent assigned',{stage:S.n,agent:e.target.value});persist();counts();toast(`${S.n}: ${e.target.value} assigned`)};
-if($('lRe'))$('lRe').onclick=async()=>{if(!canRun(k))return toast('Switch user to '+S.own);const r=await recheck(j,k);persist();counts();toast(`Re-checked. Judge: ${r.t}`);jL(j)};
-if($('lRun'))$('lRun').onclick=async()=>{if(!canRun(k))return toast('Switch user to '+S.own);const r=await runCreator(j,k);persist();counts();toast(`Creator drafted ${S.n}. Judge: ${r.t}${r.bl?' · blocker found':''}`);jL(j)};
-if($('lFix'))$('lFix').onclick=async()=>{if(!canRun(k))return toast('Switch user to '+S.own);const r=await applyFix(j,k);persist();counts();toast(`Creator revised to v${s.rev}. Judge: ${r.t}`);jL(j)};
+if($('lRe'))$('lRe').onclick=async()=>{if(!own())return;await recheck(j,k);persist();counts();toast('Re-check started: run the review');jL(j)};
+if($('lRun'))$('lRun').onclick=async()=>{if(!own())return;await runCreator(j,k);persist();counts();toast(`Creator agent drafted ${S.n}`);jL(j)};
+if($('lRev'))$('lRev').onclick=async()=>{if(!own())return;const r=await runReview(j,k);persist();counts();toast(k==='qa'?`Tests run: ${j.pl.qa.results.filter(x=>x.ok).length} of ${j.pl.qa.results.length} passed`:`Review done: ${r.open.length} comment${r.open.length===1?'':'s'}`);jL(j)};
+if($('lFix'))$('lFix').onclick=async()=>{if(!own())return;const r=await applyFix(j,k);persist();counts();toast(k==='qa'?`Code v${codeVer(j)} committed; tests re-run: ${j.pl.qa.results.filter(x=>x.ok).length} of ${j.pl.qa.results.length} passed`:`Creator revised to v${j.pl[k].rev}; ${r.open.length} comments left`);DEMO=null;jL(j)};
+if($('lScore'))$('lScore').onclick=async()=>{if(!own())return;const r=await runScore(j,k);persist();counts();toast(`Judge: ${r.t} · ${r.bl?'blocked':r.rec}`);jL(j)};
 $('j4').querySelectorAll('[data-ld]').forEach(b=>b.onclick=async()=>{const ri=+b.dataset.r,role=req[ri],d=b.dataset.ld,cm=($('lc'+ri).value||'').trim(),r=sJudge(j,k);
-if(d==='Approved'&&r.bl)return toast('A blocker is open. Fix it first.');if(d==='Approved'&&s.stale)return toast('Re-check this stage first.');if(d==='Approved'&&r.rec!=='Proceed'&&cm.length<15)return toast('Approving below the pass mark needs a reason (15+ characters)');if(d==='Not approved'&&cm.length<10)return toast('Please say why (10+ characters)');
+if(d==='Approved'&&(r.bl||s.stale))return toast('Fix or re-check first');if(d==='Approved'&&(k==='code'||k==='qa')&&!s.crit)return toast('Criteria not met yet');if(d==='Approved'&&r.rec!=='Proceed'&&cm.length<15)return toast('Approving below the pass mark needs a reason (15+ characters)');if(d==='Not approved'&&cm.length<10)return toast('Please say why (10+ characters)');
 if(Object.entries(s.appr||{}).some(([rl,a])=>rl!==role&&a.uid&&ST.user&&a.uid===ST.user.id))return toast('Separation of duties: you already decided in another role');
 s.appr=s.appr||{};s.appr[role]={d,by:actorName(),c:cm||'—',uid:ST.user?ST.user.id:null};await addEv(j,'Stage decision',{stage:S.n,decision:d,judge:r.t,agrees:(d==='Approved')===(r.rec==='Proceed'),comment:cm||'—'});
-if(d==='Not approved'){s.appr={};await addEv(j,'Sent back to creator agent',{stage:S.n,by:role},'System');toast('Sent back to the creator agent')}
-else if(req.every(x=>s.appr[x]&&s.appr[x].d==='Approved')){await stageDone(j,k);toast(k==='deploy'?'Released to production':k==='prod'?'Verified in production. Loop closed.':`${S.n} approved. Next: ${SDEF[i+1].n}`)}
+if(d==='Not approved'){s.appr={};s.scored=false;await addEv(j,'Sent back to creator agent',{stage:S.n,by:role},'System');toast('Sent back to the creator agent')}
+else if(req.every(x=>s.appr[x]&&s.appr[x].d==='Approved')){if(k==='cicd'){s.pipeOK=true;await addEv(j,'Pipeline approved',{gates:PIPE.length},'System');toast('Pipeline approved. Run it.')}else{await stageDone(j,k);toast(k==='prod'?'Verified in production. Loop closed.':k==='code'?'QA entry approved. Next: QA':k==='qa'?'QA exit approved. Next: CI/CD':`${S.n} approved. Next: ${SDEF[i+1].n}`)}}
 else toast('Approval recorded. Next: '+req.filter(x=>!s.appr[x]).join(', '));persist();counts();rJourney()});
-if($('bJira'))$('bJira').onclick=async()=>{if(!can('backlog'))return toast('Your role cannot export');const q=v=>`"${String(v).replace(/"/g,'""')}"`,F=gen('feat',j,s.fx||[]).secs[0].rows,B=gen('bdd',j,(j.pl.bdd||{}).fx||[]).secs[0].items;const rows=[['Issue Type','Summary','Description','Parent','Labels'],['Epic',j.title,j.goal||'','','chartroom '+j.id],...F.map(f=>['Story',f[0],`Step owner: ${f[1]} | KPI: ${f[2]} | WSJF ${f[3]} | ${f[4]} | NFR: ${f[5]}`,j.title,'chartroom '+j.id]),...B.map(b=>['Sub-task','Scenario: '+b[0],b[1],j.title,'chartroom bdd'])];dl(`${j.id}_jira_import.csv`,rows.map(r=>r.map(q).join(',')).join('\n'),'text/csv');await addEv(j,'Exported to backlog',{target:'Jira CSV',items:rows.length-1});persist()};
-if($('bAdo'))$('bAdo').onclick=async()=>{if(!can('backlog'))return toast('Your role cannot export');const F=gen('feat',j,s.fx||[]).secs[0].rows,B=gen('bdd',j,(j.pl.bdd||{}).fx||[]).secs[0].items;dl(`${j.id}_azure_devops.json`,JSON.stringify({epic:{title:j.title,tags:['chartroom',j.id]},features:F.map(f=>({title:f[0],owner:f[1],kpi:f[2],wsjf:+f[3],size:f[4],nfr:f[5]})),scenarios:B.map(b=>({title:b[0],gherkin:b[1]}))},null,2),'application/json');await addEv(j,'Exported to backlog',{target:'Azure DevOps JSON',items:F.length+B.length});persist()}}
-function mCard(j,k){const m=SM[k](j);return`<div class="card lmc"><div class="sec" style="margin-top:0">Stage metrics</div>${m.map(x=>`<div class="lmr"><span>${esc(x[0])}</span><b>${x[2]!=null?`${esc(x[1])} → <em>${esc(x[2])}</em>`:esc(x[1])}${x[3]?'<sup>*</sup>':''}</b></div>`).join('')}${m.some(x=>x[3])?'<div class="hint" style="font-size:11.5px;margin-top:4px">* Sonia Malik’s results at S&amp;P Global. Other figures are sample targets.</div>':'<div class="hint" style="font-size:11.5px;margin-top:4px">Sample targets.</div>'}</div>`}
-async function seedPL(j,upto,runNext){j.pl={};const rr=['Product owner','Engineering lead','Enterprise architect','Compliance partner'];
-for(let i=0;i<upto;i++){const S=SDEF[i],k=S.k;let r=await runCreator(j,k);if(r.rec!=='Proceed'||r.open.some(o=>o.sev!=='minor')||k==='prod')r=await applyFix(j,k);
-const s=j.pl[k];for(const role of S.appr(j)){s.appr[role]={d:'Approved',by:'Sample reviewer · '+role,c:r.open.length?'Approved; minor gap tracked.':'Meets the stage rubric.'};await addEv(j,'Stage decision',{stage:S.n,decision:'Approved',judge:r.t,agrees:r.rec==='Proceed'},'Sample reviewer · '+role)}
-s.done=true;await addEv(j,'Stage approved',{stage:S.n,score:s.score,firstTimeRight:s.ftr},'System');if(k==='deploy')await addEv(j,'Released to production',{tiers:'Dev → SIT → QA → UAT → Pre-prod → Production'},'Pipeline');if(k==='prod'){j.verified=true}}
-j.cs=Math.min(upto,SDEF.length-1);if(runNext&&upto<SDEF.length)await runCreator(j,SDEF[upto].k)}
+if($('bJira'))$('bJira').onclick=async()=>{if(!can('backlog'))return toast('Your role cannot export');const q=v=>`"${String(v).replace(/"/g,'""')}"`,g=gen('mvp',j,s.fx||[]),F=g.secs[2].rows;const rows=[['Issue Type','Summary','Description','Parent','Labels'],['Epic',j.title,j.goal||'','','chartroom '+j.id],...F.map(f=>['Story',f[0],`Owner: ${f[1]} | KPI: ${f[2]} | WSJF ${f[3]} | ${f[4]}`,j.title,'chartroom '+j.id]),...g.sc.map(b=>['Sub-task','Scenario: '+b[0],b[1],j.title,'chartroom bdd'])];dl(`${j.id}_jira_import.csv`,rows.map(r=>r.map(q).join(',')).join('\n'),'text/csv');await addEv(j,'Exported to backlog',{target:'Jira CSV',items:rows.length-1});persist()};
+if($('bAdo'))$('bAdo').onclick=async()=>{if(!can('backlog'))return toast('Your role cannot export');const g=gen('mvp',j,s.fx||[]),F=g.secs[2].rows;dl(`${j.id}_azure_devops.json`,JSON.stringify({epic:{title:j.title,tags:['chartroom',j.id]},features:F.map(f=>({title:f[0],owner:f[1],kpi:f[2],wsjf:+f[3],size:f[4]})),scenarios:g.sc.map(b=>({title:b[0],gherkin:b[1]}))},null,2),'application/json');await addEv(j,'Exported to backlog',{target:'Azure DevOps JSON',items:F.length+g.sc.length});persist()}}
+async function seedPL(j,upto,partial){j.pl={};for(let i=0;i<upto;i++){const S=SDEF[i],k=S.k;await runCreator(j,k);let r=await runReview(j,k);let n=0;while(r.open.length&&n<2&&(r.open.some(o=>o.sev!=='minor')||k==='prod'||k==='code'||k==='qa'||k==='cicd')){r=await applyFix(j,k);n++}r=await runScore(j,k);const s=j.pl[k];
+for(const role of S.appr(j)){s.appr[role]={d:'Approved',by:'Sample reviewer · '+role,c:r.open.length?'Approved; minor gap tracked.':'Meets the stage rubric.'};await addEv(j,'Stage decision',{stage:S.n,decision:'Approved',judge:r.t,agrees:r.rec==='Proceed'},'Sample reviewer · '+role)}
+if(k==='cicd'){s.pipeOK=true;s.pipe={i:0,res:[]};let x;while((x=await pipeNext(j))!=='done'){if(x==='human')await pipeApprove(j,'Sample reviewer · '+PIPE[s.pipe.i][4]);else if(x==='fail')break}}else await stageDone(j,k)}
+j.cs=Math.min(upto,SDEF.length-1);if(partial&&upto<SDEF.length){const k=SDEF[upto].k;await runCreator(j,k);await runReview(j,k)}}
+
 /* ===== C-SUITE QUALITY ===== */
-let qf='all';function rQual(){$('qf').innerHTML=[['all','All'],...Object.entries(PN)].map(([k,v])=>`<button data-f="${k}" class="${k===qf?'on':''}">${v}</button>`).join('');$('qf').onclick=e=>{const b=e.target.closest('button');if(b){qf=b.dataset.f;rQual()}};const L=ST.j.filter(inLC).filter(j=>qf==='all'||j.per===qf),run=[];L.forEach(j=>SDEF.forEach(s=>{const x=(j.pl||{})[s.k];if(x&&x.run)run.push([j,s,x])}));
+let qf='all';function rQual(){$('qf').innerHTML=[['all','All'],...Object.entries(PN)].map(([k,v])=>`<button data-f="${k}" class="${k===qf?'on':''}">${v}</button>`).join('');$('qf').onclick=e=>{const b=e.target.closest('button');if(b){qf=b.dataset.f;rQual()}};const L=ST.j.filter(inLC).filter(j=>qf==='all'||j.per===qf),run=[];L.forEach(j=>SDEF.forEach(s=>{const x=(j.pl||{})[s.k];if(x&&x.scored)run.push([j,s,x])}));
 const qv=L.map(qs).filter(v=>v!=null),Q=qv.length?Math.round(qv.reduce((a,b)=>a+b,0)/qv.length):null;const dn=run.filter(r=>r[2].done),ftr=dn.length?Math.round(dn.filter(r=>r[2].ftr).length/dn.length*100):null;
-const tst=L.filter(j=>(j.pl||{}).test&&j.pl.test.run),secOk=tst.filter(j=>(j.pl.test.fx||[]).includes('t-dast')).length,bl=run.filter(r=>sJudge(r[0],r[1].k).bl&&!r[2].done).length;
+const tst=L.filter(j=>(j.pl||{}).qa&&j.pl.qa.results),secOk=tst.filter(j=>j.pl.qa.results.filter(r=>/DAST/.test(r.name)).every(r=>r.ok)).length,bl=run.filter(r=>sJudge(r[0],r[1].k).bl&&!r[2].done).length;
 const live=L.filter(j=>j.status==='Live').length;let on=0,tot=0;L.filter(j=>j.status==='Live').forEach(j=>(j.kpi||[]).filter(nk).forEach(k=>{const h=health(k,(j.actual||{})[k.n]);if(h[0]!=='No data'){tot++;if(h[0]==='On track')on++}}));
 $('qk').innerHTML=[['Quality score',Q??'—','Judge-scored, journey to production'],['First-time right',ftr!=null?ftr+'%':'—','Stages approved with no rework'],['Security posture',tst.length?`${secOk}/${tst.length}`:'—',`Passed all 4 stages · ${bl} blocker${bl===1?'':'s'} open`],['Released',`${live}/${L.length}`,'Approved journeys now live'],['Customer outcomes',tot?Math.round(on/tot*100)+'%':'—','Live KPIs on track']].map(k=>`<div class="card kp"><div class="m">${k[0]}</div><div class="v">${k[1]}</div><div class="hint" style="font-size:12px">${k[2]}</div></div>`).join('');
-$('qh').innerHTML=`<tr><th>Journey</th><th class="hidem">Journey judge</th>${SDEF.map(s=>`<th>${s.n}</th>`).join('')}<th>Quality</th></tr>`+L.map(j=>`<tr class="rw" data-id="${esc(j.id)}"><td class="t"><b>${esc(j.title)}</b><small>${esc(j.id)}${lcTag(j)}</small></td><td class="hidem"><span class="hc" style="background:${hcol(j.score)}">${j.score??'·'}</span></td>${SDEF.map((s,i)=>{const x=(j.pl||{})[s.k];return`<td><span class="hc" style="background:${x&&x.run?hcol(x.score):'#eef1f5'};${x&&x.run&&!x.done?'outline:2px dashed var(--a);':''}" title="${s.n}: ${sStat(j,i)}">${x&&x.run?x.score:'·'}</span></td>`}).join('')}<td><b style="color:${scol(qs(j)||0)}">${qs(j)??'—'}</b></td></tr>`).join('');
+$('qh').innerHTML=`<tr><th>Journey</th><th class="hidem">Journey judge</th>${SDEF.map(s=>`<th>${s.n}</th>`).join('')}<th>Quality</th></tr>`+L.map(j=>`<tr class="rw" data-id="${esc(j.id)}"><td class="t"><b>${esc(j.title)}</b><small>${esc(j.id)}${lcTag(j)}</small></td><td class="hidem"><span class="hc" style="background:${hcol(j.score)}">${j.score??'·'}</span></td>${SDEF.map((s,i)=>{const x=(j.pl||{})[s.k];return`<td><span class="hc" style="background:${x&&x.scored?hcol(x.score):'#eef1f5'};${x&&x.run&&!x.done?'outline:2px dashed var(--a);':''}" title="${s.n}: ${sStat(j,i)}">${x&&x.scored?x.score:x&&x.run?'…':'·'}</span></td>`}).join('')}<td><b style="color:${scol(qs(j)||0)}">${qs(j)??'—'}</b></td></tr>`).join('');
 qExtra(L);$('qh').onclick=e=>{const r=e.target.closest('tr.rw');if(r){const j=ST.j.find(x=>x.id===r.dataset.id);if(j){ST.cur=j.id;ST.jtab=4;persist();location.hash='journey'}}};
 $('qo').innerHTML=`<tr><th>Stage</th><th>Avg score</th><th>First-time right</th><th>Open issues</th><th class="hidem">Waiting on</th><th class="hidem">Most common issue</th></tr>`+SDEF.map(s=>{const R=run.filter(r=>r[1].k===s.k),av=R.length?Math.round(R.reduce((a,r)=>a+r[2].score,0)/R.length):null,D=R.filter(r=>r[2].done),f=D.length?Math.round(D.filter(r=>r[2].ftr).length/D.length*100)+'%':'—';
 const op=R.filter(r=>!r[2].done).flatMap(r=>sJudge(r[0],s.k).open),all=R.flatMap(r=>gen(s.k,r[0],[]).iss.map(x=>x.t.replace(/“.*?”|PR-\d+|F\d+/g,'…')));const top=all.sort((a,b)=>all.filter(x=>x===b).length-all.filter(x=>x===a).length)[0];
 const wait=R.filter(r=>!r[2].done).flatMap(r=>s.appr(r[0]).filter(x=>!(r[2].appr||{})[x]));return`<tr><td><b>${s.n}</b></td><td style="color:${scol(av||0)};font-weight:700">${av??'—'}</td><td>${f}</td><td>${op.length?`<span class="chip ${op.some(o=>o.sev==='blocker')?'c-r':'c-o'}">${op.length}${op.some(o=>o.sev==='blocker')?' · blocker':''}</span>`:'0'}</td><td class="hidem">${[...new Set(wait)].join(', ')||'—'}</td><td class="hidem hint">${esc(top||'—')}</td></tr>`}).join('')}
 const hcol=v=>v==null?'#eef1f5':v>=90?'#cfe9da':v>=80?'#e3f1e8':v>=60?'#fbf1dc':'#fdecea';
 /* ===== SECURITY ===== */
-function rSecF(){const L=ST.j.filter(inLC);const st=j=>{const p=j.pl||{},c=p.code&&p.code.run,t=p.test&&p.test.run,ok=t&&(p.test.fx||[]).includes('t-dast'),d=p.deploy&&p.deploy.run;return[c?['Pass','c-g']:['Pending','c-m'],t?(ok?['Pass','c-g']:['Fail · fix first','c-r']):['Pending','c-m'],d?['Pass','c-g']:t?['Planned','c-a']:['Pending','c-m'],t?['Pass','c-g']:['Pending','c-m'],isAI(j)?(t?['Pass','c-g']:['Pending','c-m']):['n/a','c-m']]};
+function rSecF(){const L=ST.j.filter(inLC);const st=j=>{const p=j.pl||{},c=p.code&&p.code.scored,q=p.qa&&p.qa.results,dOk=q&&p.qa.results.filter(r=>/DAST/.test(r.name)).every(r=>r.ok),pen=p.cicd&&p.cicd.pipe&&p.cicd.pipe.i>13;return[c?['Pass','c-g']:['Pending','c-m'],q?(dOk?['Pass','c-g']:['Fail · fix first','c-r']):['Pending','c-m'],pen?['Pass','c-g']:q?['Planned','c-a']:['Pending','c-m'],q?['Pass','c-g']:['Pending','c-m'],isAI(j)?(q?['Pass','c-g']:['Pending','c-m']):['n/a','c-m']]};
 $('sm').innerHTML=`<tr><th>Journey</th><th>1 · SAST</th><th>2 · DAST ±</th><th>3 · Pen test</th><th>4 · Ethical hacking</th><th>AI · LLM Top 10</th></tr>`+L.map(j=>`<tr class="rw" data-id="${esc(j.id)}"><td class="t"><b>${esc(j.title)}</b><small>${esc(j.id)}</small></td>${st(j).map(x=>`<td><span class="chip ${x[1]}">${x[0]}</span></td>`).join('')}</tr>`).join('');
-$('sm').onclick=e=>{const r=e.target.closest('tr.rw');if(r){const j=ST.j.find(x=>x.id===r.dataset.id);ST.cur=j.id;ST.jtab=4;j.cs=sAvail(j,sIdx('test'))?sIdx('test'):(j.cs||0);persist();location.hash='journey'}}}
+$('sm').onclick=e=>{const r=e.target.closest('tr.rw');if(r){const j=ST.j.find(x=>x.id===r.dataset.id);ST.cur=j.id;ST.jtab=4;j.cs=sAvail(j,sIdx('qa'))?sIdx('qa'):(j.cs||0);persist();location.hash='journey'}}}
 /* ===== ROADMAP ===== */
 const TEAMS0=[['Advisor workspace','Advisor',82,'P','Volunteered for the pilot'],['Account opening','Advisor',74,'P','Asked for creator agents'],['Investor app','Investor',70,'P','Shares wins in demos'],['Test automation guild','Platform',88,'P','Built the first judge rubric'],['Transitions','Advisor',45,'N','Waiting to see results'],['Institution programs','Institution',40,'N','Interested; short on time'],['Money movement','Investor',38,'N','Wants proof on controls'],['Reporting and data','Institution',35,'N','Unsure where to start'],['Advisor onboarding','Institution',30,'N','Busy with a release'],['Supervision','Institution',15,'D','Scores feel like surveillance'],['Core brokerage','Platform',12,'D','Worried AI code adds risk'],['Release management','Platform',20,'D','Fears more steps in release']];
 const PLAY={P:['Promoters','Empower early','Pilot first, become champions, show results in demos','c-g'],N:['Neutrals','Bring them along','Pair with a champion, quick wins, hands-on training','c-o'],D:['Detractors','Address what holds them back','Listen, fix the friction, prove safety with evidence','c-r']};
@@ -839,14 +1245,14 @@ $('rbl').innerHTML=`<tr><th>What holds teams back</th><th>What we do</th></tr>`+
 
 const AGENTS=['Built-in creator agent','Claude Code','GitHub Copilot','Devin','Your approved agent'];
 const agentOf=k=>(ST.agent||{})[k]||'Built-in creator agent';
-const STD0=[{id:'SEC-1',area:'Security',n:'No high or critical findings at any security stage',stages:['code','test','deploy'],scope:'Org',v:1},{id:'A11Y-1',area:'Accessibility',n:'Meets current WCAG standards',stages:['bdd','test'],scope:'Org',v:1},{id:'DATA-1',area:'Data',n:'Client data classified and masked outside production',stages:['design','test'],scope:'Org',v:1},{id:'AI-1',area:'AI use',n:'Approved models only, through the governed gateway; a human decides',stages:['design','code','test'],scope:'Org',v:1},{id:'REL-1',area:'Reliability',n:'Rollback ready before production',stages:['design','deploy'],scope:'Org',v:1},{id:'OBS-1',area:'Operability',n:'Signals and a runbook for every new service',stages:['design','prod'],scope:'Org',v:1},{id:'TRC-1',area:'Governance',n:'Every feature traces to a journey step and KPI',stages:['mvp','feat'],scope:'Org',v:1},{id:'ADV-COM-1',area:'Communications',n:'Client-facing AI drafts reviewed by the advisor before sending',stages:['bdd','test'],scope:'Advisor division',v:1}];
+const STD0=[{id:'SEC-1',area:'Security',n:'No high or critical findings at any security stage',stages:['code','qa','cicd'],scope:'Org',v:1},{id:'A11Y-1',area:'Accessibility',n:'Meets current WCAG standards',stages:['mvp','qa'],scope:'Org',v:1},{id:'DATA-1',area:'Data',n:'Client data classified and masked outside production',stages:['design','qa'],scope:'Org',v:1},{id:'AI-1',area:'AI use',n:'Approved models only, through the governed gateway; a human decides',stages:['design','code','qa'],scope:'Org',v:1},{id:'REL-1',area:'Reliability',n:'Rollback ready before production',stages:['design','cicd'],scope:'Org',v:1},{id:'OBS-1',area:'Operability',n:'Signals and a runbook for every new service',stages:['design','prod'],scope:'Org',v:1},{id:'TRC-1',area:'Governance',n:'Every feature traces to a journey step and KPI',stages:['mvp'],scope:'Org',v:1},{id:'ADV-COM-1',area:'Communications',n:'Client-facing AI drafts reviewed by the advisor before sending',stages:['mvp','qa'],scope:'Advisor division',v:1}];
 const stdFor=(k,j)=>(ST.std||[]).filter(x=>x.stages.includes(k)&&(x.scope==='Org'||(j&&x.scope.startsWith(PN[j.per]))));
 function ctxOf(j,k){const st=j.steps||[],kp=(j.kpi||[]).filter(nk),c=[`Journey ${j.id} v${j.ver} · ${PN[j.per]}`,`KPIs: ${kp.map(x=>x.n).join(', ')||'none'}`,`Customer evidence: ${(j.voice||[]).length} themes`,`Org standards: ${stdFor(k,j).map(x=>x.id).join(', ')||'none'}`];const nw=st.filter(x=>x.nw).map(x=>x.sys).join(', ')||'none';
-const X={mvp:['Friction points by role'],feat:['Approved MVP scope'],bdd:['Features and guardrails'],design:[`System catalog: ${st.filter(x=>!x.nw).length} existing, new: ${nw}`,'Earlier architecture decisions'],code:['Design doc and BDD scenarios','Past incidents in this area: 2 (timeout at peak; error text exposed a path)'],test:['BDD scenarios and non-functional targets','Past incidents in this area: 2'],deploy:['Test results and change calendar'],prod:['Telemetry, KPI actuals, support themes']};return c.concat(X[k]||[])}
+const X={mvp:['Friction points by role'],design:[`System catalog: ${st.filter(x=>!x.nw).length} existing, new: ${nw}`,'Earlier architecture decisions'],code:['Approved design doc','BDD scenarios','Past incidents in this area: 2 (timeout at peak; error text exposed a path)'],qa:['BDD scenarios and guardrails','Non-functional targets','Past incidents in this area: 2'],cicd:['Org standards mapped to gates','Change calendar'],prod:['Telemetry, KPI actuals, support themes']};return c.concat(X[k]||[])}
 async function routeFix(j,k,r){const s=j.pl[k];if(!r.open.length)return;s.tasks=r.open.map((o,i)=>({id:`FX-${(ST.ev.length+i)%900+100}`,t:o.t,sev:o.sev,st:'Open'}));await addEv(j,'Fix routed to agent',{stage:SDEF[sIdx(k)].n,tasks:s.tasks.length,agent:agentOf(k)},'Automation rule')}
-const FMAP={need:'mvp',goal:'mvp',opp:'mvp',pains:'mvp',kpi:'mvp',per:'mvp',title:'mvp',steps:'mvp',owner:'feat',guard:'bdd',data:'design',nfr:'design',obs:'design'};
+const FMAP={need:'mvp',goal:'mvp',opp:'mvp',pains:'mvp',kpi:'mvp',per:'mvp',title:'mvp',steps:'mvp',owner:'mvp',guard:'mvp',data:'design',nfr:'design',obs:'design'};
 function markStale(j,chg){if(!j.pl||!chg.length)return[];const i0=Math.min(...chg.map(k=>sIdx(FMAP[k]||'mvp')));const out=[];SDEF.forEach((x,i)=>{const s=j.pl[x.k];if(i>=i0&&s&&s.run){s.stale=chg.join(', ');s.done=false;s.appr={};out.push(x.n)}});j.cs=i0;j.verified=false;return out}
-async function recheck(j,k){const s=j.pl[k];s.stale=null;s.rev++;s.appr={};const r=sJudge(j,k);s.score=r.t;s.rv=ST.srub[k].v;s.hist.push({rev:s.rev,score:r.t});await addEv(j,'Creator agent re-checked',{stage:SDEF[sIdx(k)].n,rev:s.rev,agent:agentOf(k)},'Creator agent');await addEv(j,'Judge scored',{stage:SDEF[sIdx(k)].n,score:r.t,rec:r.rec,open:r.open.length},'Judge agent');if(r.open.length)await routeFix(j,k,r);return r}
+async function recheck(j,k){const s=j.pl[k];s.stale=null;s.rev++;s.appr={};s.reviewed=false;s.scored=false;s.pipeOK=false;if(k==='cicd')s.pipe={i:0,res:[]};const r=sJudge(j,k);await addEv(j,'Creator agent re-checked',{stage:SDEF[sIdx(k)].n,rev:s.rev,agent:agentOf(k)},'Creator agent');return r}
 function VOICE(j){const st=j.steps||[],P=j.pains||[],nwI=Math.max(0,st.findIndex(x=>x.nw));const v=P.slice(0,3).map((t,i)=>({i:Math.min(i,st.length-1),t,n:46-i*13,src:i%2?'Support tickets':'Survey comments'}));v.push({i:nwI,t:'Wish this step were faster',n:21,src:'Survey comments'});return v}
 const f$=v=>v>=1e6?'$'+(v/1e6).toFixed(2)+'M':'$'+Math.round(v/1000)+'K';
 function fin(j,buy){const st=j.steps||[],nwc=st.filter(x=>x.nw).length,pts=st.length*3+nwc*8,pr=priority(j),build=pts*6000,run=40000+(isAI(j)?30000:0),val=pr.val*12000;const B=buy?{build:Math.round(build*.45/1000)*1000,run:run+120000,ttv:2}:{build,run,ttv:Math.max(3,2+nwc*2)};const net=val-B.run;return{...B,val,net,pay:net>0?Math.ceil(B.build/(net/12))+B.ttv:null}}
@@ -867,7 +1273,7 @@ function rStd(){const ok=['Enterprise architect','Compliance partner'].includes(
 $('sdK').innerHTML=SDEF.map(x=>`<label class="hint"><input type="checkbox" value="${x.k}"> ${x.n}</label>`).join('');$('sdAdd').disabled=!ok;$('sdNote').textContent=ok?'Adds to every matching stage rubric. Standards can be added, never removed here.':'Use Switch user: the Enterprise architect or Compliance partner adds standards.';
 $('sdAdd').onclick=async()=>{if(!ok)return;const n=$('sdN').value.trim(),ks=[...document.querySelectorAll('#sdK input:checked')].map(x=>x.value);if(n.length<8)return toast('Describe the standard');if(!ks.length)return toast('Pick at least one stage');const a=$('sdA').value,id=a.slice(0,3).toUpperCase()+'-'+(ST.std.length+1);ST.std.push({id,area:a,n,stages:ks,scope:$('sdS').value,v:1});await addEv(null,'Standard added',{id,standard:n,scope:$('sdS').value});persist();counts();toast('Standard '+id+' added');rStd()}}
 window.__cr={st:()=>ST,persist:()=>persist(),qs:j=>qs(j)};
-const TOUR=[['#homePers','1 · Pick the customer','Advisor, institution or investor, or add your own persona.'],['#homeJ','2 · Pick a journey','Existing journeys for that customer. Add more anytime.'],['#whoBox','Your role matters','You are signed in with one role. Friction points and approvals follow your role. Use Switch user to act as another role.'],['#wmBox','Work management','Approved features and scenarios go to Jira or Azure DevOps.'],['#navStd','Org standards','Standards set once apply to every stage rubric, across divisions.'],['#navQ','Quality scorecard','After approval each journey runs MVP → features → BDD → design → code → testing → deploy → production check, each with a creator agent, judge agent, rubric and metrics. Scores roll up here.'],['#side','Governance built in','Portfolio, evidence, outcomes, rubric and integrations.']];
+const TOUR=[['#homePers','1 · Pick the customer','Advisor, institution or investor, or add your own persona.'],['#homeJ','2 · Pick a journey','Existing journeys for that customer. Add more anytime.'],['#whoBox','Your role matters','You are signed in with one role. Friction points and approvals follow your role. Use Switch user to act as another role.'],['#wmBox','Work management','Approved features and scenarios go to Jira or Azure DevOps.'],['#navStd','Org standards','Standards set once apply to every stage rubric, across divisions.'],['#navQ','Quality scorecard','After approval each journey runs MVP → design → code → QA → CI/CD pipeline → production, each drafted, reviewed, scored and approved. Scores roll up here.'],['#side','Governance built in','Portfolio, evidence, outcomes, rubric and integrations.']];
 function tour(i){document.querySelectorAll('.tourHi').forEach(x=>x.classList.remove('tourHi'));if(i>=TOUR.length){$('tbg').style.display='none';$('ttip').style.display='none';ST.toured=true;persist();return}
 if(i===0&&location.hash!=='#home'&&location.hash!==''){location.hash='home'}const[sel,t,d]=TOUR[i],el=document.querySelector(sel);$('tbg').style.display='block';if(!el)return tour(i+1);
 el.classList.add('tourHi');const r=el.getBoundingClientRect(),tp=$('ttip');tp.style.display='block';tp.innerHTML=`<b>${t}</b>${d}<div class="tb"><span class="hint">${i+1} of ${TOUR.length}</span><span><button class="btn g" id="tsk" style="min-height:34px;padding:6px 12px">Skip</button> <button class="btn p" id="tnx" style="min-height:34px;padding:6px 14px">${i===TOUR.length-1?'Start':'Next'}</button></span></div>`;
